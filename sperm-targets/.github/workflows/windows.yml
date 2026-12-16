@@ -1,0 +1,32 @@
+name: Build Windows launcher
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify data and scoring
+        shell: powershell
+        run: |
+          python -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --test tests/model.test.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and verify the embedded page
+        shell: powershell
+        run: ./windows/build.ps1
+      - name: Save Windows download
+        uses: actions/upload-artifact@v7
+        with:
+          name: SpermGenomics-Windows
+          path: dist/SpermGenomics.exe
+          if-no-files-found: error
