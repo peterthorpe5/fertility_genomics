@@ -147,5 +147,56 @@ class OfflineTests(unittest.TestCase):
                             self.assertEqual(ref, f"B5:{last}{count + 5}")
 
 
+    def test_weight_help(self) -> None:
+        """Exercise each pop-up in both modes and verify the ranking is unchanged."""
+        page = self.page
+        for mode, count in (("genes", 13), ("transcripts", 12)):
+            page.click("#" + mode)
+            page.eval_on_selector_all("#sliders details", "els => els.forEach(e => e.open = true)")
+            page.click("#tabs [data-tab=points]")
+            original = page.inner_text("#rankTable tbody")
+            for region in (".slider", "#profile"):
+                buttons = page.locator(f"{region} button[data-explain]")
+                self.assertEqual(buttons.count(), count)
+                for button in buttons.all():
+                    key = button.get_attribute("data-explain")
+                    button.click()
+                    title = page.inner_text("#weight-tip-title")
+                    self.assertEqual(title, page.get_attribute("#w-" + key, "aria-label"))
+                    self.assertIn("point", page.inner_text("#weight-example"))
+                    self.assertEqual(button.get_attribute("aria-expanded"), "true")
+                    page.keyboard.press("Escape")
+                    self.assertEqual(button.get_attribute("aria-expanded"), "false")
+            self.assertEqual(original, page.inner_text("#rankTable tbody"))
+            page.click("[data-explain=location]")
+            self.assertTrue(page.is_checked("#useLocation"))
+            page.click(".wh-close")
+            page.click(".toggle")
+            self.assertTrue(page.is_disabled("#w-surface"))
+            page.click(".slider [data-explain=surface]")
+            self.assertIn("off", page.inner_text("#weight-note"))
+            page.click("#reset")
+            self.assertFalse(page.is_visible("#weight-tip"))
+
+    def test_live_help(self) -> None:
+        """Check that the candidate example responds to the active slider."""
+        page = self.page
+        button = page.locator(".slider [data-explain=membrane]")
+        button.press("Enter")
+        self.assertIn("CATSPERZ · 0.75 points", page.inner_text("#weight-example"))
+        page.press("#w-membrane", "ArrowRight")
+        self.assertEqual(page.inner_text("#weight-setting"), "2.5")
+        self.assertIn("0.9375 points", page.inner_text("#weight-example"))
+        page.keyboard.press("Escape")
+        self.assertTrue(button.evaluate("el => document.activeElement === el"))
+        page.set_viewport_size({"width": 390, "height": 844})
+        button.click()
+        bounds = page.locator("#weight-tip").bounding_box()
+        self.assertTrue(0 <= bounds["x"] < bounds["x"] + bounds["width"] <= 390)
+        self.assertTrue(0 <= bounds["y"] < bounds["y"] + bounds["height"] <= 844)
+        button.click()
+        self.assertFalse(page.is_visible("#weight-tip"))
+
+
 if __name__ == "__main__":
     unittest.main()

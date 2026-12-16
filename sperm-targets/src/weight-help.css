@@ -1,0 +1,22 @@
+/* Contextual help in the scoring controls and candidate breakdown. */
+.wh-label,.wh-switch{display:flex;align-items:center;gap:3px;min-width:0}
+.wh-switch{font-weight:700}
+.wh-switch label{cursor:pointer}
+.wh-switch .switch,.wh-switch .toggle{margin:0 0 0 auto;flex:none}
+.weight-help{display:inline-flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;padding:0;background:transparent;vertical-align:middle}
+.weight-help span,.keyrow .weight-help span,.kv .weight-help span{display:grid;place-items:center;width:17px;height:17px;border:1px solid #94c5bf;border-radius:50%;font-size:12px;font-weight:700;line-height:1;color:#08675f;background:#eff9f6}
+.weight-help:is(:hover,:focus-visible,[aria-expanded=true]) span{background:#096e65;color:#fff;border-color:#096e65}
+.weight-help[aria-expanded=true]{box-shadow:0 0 0 2px #c6e6df}
+#weight-tip{position:fixed;inset:auto;z-index:1001;margin:0;padding:15px 17px 16px;width:min(348px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 22px);max-height:calc(100dvh - 22px);overflow:auto;overscroll-behavior:contain;border-radius:13px;border:1px solid #abcfc9;box-shadow:0 12px 38px #0a304c28,0 2px 8px #16344914;color:#15344a;background:white;font-size:13px;font-weight:400;line-height:1.5;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#weight-tip .wh-heading{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:8px}
+#weight-tip h3{font-size:17px;line-height:1.25;margin:0;letter-spacing:-.02em}
+#weight-tip .wh-close{flex:none;background:#f0f5f6;border-radius:50%;width:27px;height:27px;font-size:20px;line-height:1;color:#31566b;font-weight:400}
+#weight-tip .wh-close:hover{background:#d9eee9;color:#004e47}
+#weight-tip p{font:inherit;margin:0 0 9px;color:#304d60}
+#weight-tip p#weight-rule{color:#3f5b6c}
+#weight-tip .wh-example{padding:9px 11px;border-radius:9px;background:#eef8f5;color:#084e49;font-size:12.5px}
+#weight-tip .wh-settings{display:flex;flex-wrap:wrap;gap:8px 22px}
+#weight-tip .wh-settings strong{margin-left:4px}
+#weight-example:not([hidden]){display:block;border-top:1px solid #cee7e1;margin-top:6px;padding-top:6px}
+#weight-note{font-size:12px;color:#3a605d;margin-top:2px}
+@media(pointer:coarse){.weight-help{width:30px;height:30px}.weight-help span,.keyrow .weight-help span,.kv .weight-help span{width:19px;height:19px;font-size:13px}#weight-tip .wh-close{width:32px;height:32px}}

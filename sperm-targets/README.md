@@ -2,6 +2,8 @@
 
 **Open `index.html` in a desktop browser.** The file contains the data, charts, scoring code, fonts and Excel templates. You can send just that file to a colleague. Download it first if a mail client, cloud drive or repository preview shows the source. No Python, Streamlit, server or network connection is needed to use it.
 
+Select the **?** beside any slider or in **Score breakdown** to see what the weight means, its study and current settings, and how many points the selected candidate earns. Move the slider with the explanation open to see the points update. Press Escape or select the question mark again to close it. Both **Genes** and **Transcripts** have their own explanations.
+
 ## An example for a group meeting
 
 Start in **Genes → Core candidates**. Click **Use localisation** to switch it off, then select **Rank changes** above the plot. The 770 genes stay in the comparison. This removes the cell-surface, secreted and membrane terms, as well as any extra transmembrane (TM) points. Protein class and Open Targets weights remain active. Click **Reset** to restore the study weights.

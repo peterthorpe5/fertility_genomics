@@ -74,7 +74,8 @@ summary::-webkit-details-marker{display:none}
 #sliders details[open] summary svg{transform:rotate(180deg)}
 #sliders summary svg{color:#6b8290}
 #sliders details.off{background:#f7f9fa}
-#sliders details.off .slider{opacity:.56}
+#sliders details.off .slider :is(input,label){opacity:.6}
+#localisationTip{display:inline-flex}
 .section-hint{color:var(--muted);margin:-4px 0 15px}
 .slider{padding:0 0 13px}
 .slider-top{justify-content:space-between;font-size:13px;gap:5px}

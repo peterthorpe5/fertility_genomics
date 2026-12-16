@@ -220,10 +220,11 @@ def build(*, destination: Path, tissue_file: Path | None = None) -> None:
     source = ROOT / "src"
     html = (source / "page.html").read_text(encoding="utf-8")
     css = (source / "style.css").read_text(encoding="utf-8")
+    css += "\n" + (source / "weight-help.css").read_text(encoding="utf-8")
     for weight in ("400Regular", "700Bold"):
         font = (ROOT / f"assets/DMSans_{weight}.ttf").read_bytes()
         css = css.replace(f"@@{weight}@@", base64.b64encode(font).decode("ascii"))
-    scripts = ["model.js", "workbook.js", "plots.js", "app.js"]
+    scripts = ["model.js", "workbook.js", "plots.js", "weight-help.js", "app.js"]
     code = "\n".join(
         (source / script).read_text(encoding="utf-8") for script in scripts
     )

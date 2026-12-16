@@ -36,6 +36,12 @@
     transcripts:setup("transcripts","review","ENSG00000186298","usage")
   };
   const active=()=>Model.applied(s.weights,s.useLocation);
+  const weightHelp=WeightHelp.install({read:()=>{
+    const weights=active(),record=selected?.row;
+    return {mode,controls:Model.controls(mode),weights,location:s.useLocation,record,
+      points:record?Model.contributions(record,mode,weights):{}};
+  }});
+  $("localisationTip").innerHTML=WeightHelp.button("location","Use localisation");
   const changed=()=>Model.controls(mode).some(([k,,original])=>active()[k]!==original);
   const cohortLabel=()=>Model.sets[mode].find(c=>c[0]===s.cohort)[1];
   const info=message=>{
@@ -67,6 +73,7 @@
       <p>Transcripts opens on the 198 review candidates from the public study. Choose Any sperm evidence to see all 207 supported genes, including the nine without a qualifying tractability or localisation flag. All strict transcripts includes the full set of 371.</p>
       <p>To remove the influence of localisation on both selection and scoring in the transcript view, choose <b>Any sperm evidence</b> and switch off <b>Use localisation</b>.</p>
       <h3>Change the ranking</h3>
+      <p>Select the <b>?</b> beside a weight or a row in <b>Score breakdown</b>. The box explains the term, shows the original and current weights and gives the points for the selected candidate. Click elsewhere or press Escape to close it.</p>
       <p>Neither study requires a transmembrane (TM) feature. Switch off Use localisation to remove the points for cell surface, secretion and membrane evidence. The protein class and Open Targets weights still apply. For transcripts, the joint protein and modality bonus has its own control.</p>
       <p>To use TM as the only localisation term, keep localisation on, set the first three sliders to zero and raise the extra TM points. This optional bonus adds the value shown for each explicitly annotated gene. Both study scores set the bonus to zero.</p>
       <p>The selected set stays fixed. Rank gain compares each candidate with its position under the original weights in that same set. A positive number indicates a move towards rank 1. Reset restores the study weights.</p>
@@ -106,7 +113,7 @@
         <summary>${group.label}${icon("down",15)}</summary>
         ${group.hint?`<p class="section-hint">${group.hint}</p>`:""}
         ${group.controls.map(([key,label,base,max,step=.5])=>`<div class="slider" id="box-${key}">
-          <div class="slider-top"><label for="w-${key}">${label}</label>
+          <div class="slider-top"><div class="wh-label"><label for="w-${key}">${label}</label>${WeightHelp.button(key,label)}</div>
           <input type="number" id="num-${key}" min="0" max="${max}" step="${step}" aria-label="${label} weight" title="Study weight ${base}"></div>
           <input type="range" id="w-${key}" min="0" max="${max}" step="${step}" aria-label="${label}"></div>`).join("")}
       </details>`;
@@ -234,7 +241,7 @@
     $("rankNote").textContent=changed()?
       `${fmt(changedScores)} scores changed · ${fmt(moved)} of ${fmt(pool.length)} ranks changed · ${retained} of the original top ${top} remain in the top ${top}.`:
       "Study weights · Rank gain compares positions in the full set.";
-    renderTable();renderDetail();plot();
+    renderTable();renderDetail();plot();weightHelp.refresh();
   }
 
   function changeBadge(n) {
@@ -331,7 +338,8 @@
     }
     if(s.tab==="points") {
       const per=Model.contributions(r,mode,active());
-      const content=Model.controls(mode).map(([key,label])=>kv(label,points(per[key]),per[key]?"positive":"")).join("");
+      const content=Model.controls(mode).map(([key,label])=>
+        `<div class="kv ${per[key]?"positive":""}"><span class="wh-label">${escape(label)}${WeightHelp.button(key,label)}</span><b>${points(per[key])}</b></div>`).join("");
       $("profile").innerHTML=`<div class="kv-list">${kv("Original rank → current rank",selected.baseline+" → "+selected.rank)}
         ${content}${kv("Total",points(selected.score),"total")}</div>`;
       return;

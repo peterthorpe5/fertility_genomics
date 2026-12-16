@@ -41,7 +41,9 @@
     <aside class="card" id="sidebar" aria-label="Scoring options">
       <div class="side-title"><h2><span data-icon="weights"></span>Score weights</h2><button class="link" id="reset" title="Restore manuscript weights"><span data-icon="undo"></span>Reset</button></div>
       <div id="locationSetting">
-        <label class="toggle">Use localisation<input type="checkbox" role="switch" id="useLocation" checked><span></span></label>
+        <div class="wh-switch"><label for="useLocation">Use localisation</label><span id="localisationTip"></span>
+          <label class="toggle"><input type="checkbox" role="switch" id="useLocation" aria-label="Use localisation" checked><span></span></label>
+        </div>
         <p id="locationHelp"></p>
       </div>
       <div id="sliders"></div>

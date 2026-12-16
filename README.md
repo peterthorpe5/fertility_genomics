@@ -1,373 +1,82 @@
-# PT_fertility_genomics
+# Sperm genomics
 
-# Multi-omics identification of high-confidence testis-specific and sperm-retained fertility genes
+We identified **770 genes** with both RNA and protein evidence in human sperm and their highest median expression in the testis. The **Target explorer** lets you examine the evidence for each gene and rank candidates for studies of male infertility or non-hormonal contraception.
 
-## Overview
+**[Download Sperm_Genomics.html](https://github.com/peterthorpe5/fertility_genomics/blob/main/Sperm_Genomics.html?raw=true)** and open the saved file in a browser on macOS, Windows or Linux. It works offline. You only need the HTML file.
 
-This repository contains a reproducible pipeline to prioritise **high-confidence male fertility candidate genes** by integrating:
+If GitHub displays a preview, open the [file page](./Sperm_Genomics.html) and select **Download raw file**.
 
-- GTEx v11 tissue RNA-seq (testis specificity)
-- Human sperm RNA-seq (GSE40181 TPM)
-- ClinVar gene/variant evidence
-- Human Phenotype Ontology (HPO) male infertility phenotypes
-- Proteomics evidence (internal data) (optional)
-- Functional annotation (MyGene.info; optional, requires internet)
+## Explore a gene
 
-The goal is to identify genes that are **testis-enriched**, **retained/expressed in sperm**, and **supported by clinical and/or phenotype evidence**.
+1. In **Genes**, start with the 770 **Core candidates** or choose **All sperm genes** to search all 8,171 genes.
+2. Search for a gene symbol such as `CATSPERZ`. Select a point or a row, then choose **View all 68 tissues** to see its expression profile. **Evidence** shows the annotations and **Score breakdown** shows how each contributed to the ranking.
+3. Use **Filters** to set a minimum testis expression or tissue specificity, or choose a sperm RNA cut-off. **Heatmap** compares the first ten matching genes in the current table order.
+4. Select **Export Excel** to save all matching rows, including those on other pages. The workbook contains the ranking, your settings, the points awarded for each component and the expression measurements.
 
-All tabular outputs are **tab-separated (TSV)**.
+**Filters change which rows you see and export. The sliders change the ranking.** Ranks always refer to the full candidate set you selected.
 
----
+## How much should protein localisation count?
 
-## Inputs
+A researcher looking for an antibody that binds to intact sperm might prioritise proteins exposed on the cell surface. Someone studying intracellular enzymes involved in sperm motility might give more weight to tissue specificity.
 
-You will need the following inputs available locally (downloaded by `download_data.sh` or manually where noted):
+**A transmembrane annotation is optional.** Of the 770 core genes, 115 encode proteins with an explicit UniProt transmembrane (TM) feature. The broader membrane annotation covers 264, including those 115. Neither annotation alone establishes that an antibody can reach the protein on an intact sperm cell.
 
-### GTEx v11
-- Gene TPM GCT (RNASeQC) file (e.g. `GTEx_Analysis_*_gene_tpm.gct`)
-- SampleAttributesDS metadata file
+To see how these choices affect the ranking, start with **Genes → Core candidates** and clear any filters.
 
-### HGNC
-- `hgnc_complete_set.txt` (for mapping Ensembl and Entrez IDs to approved HGNC symbols)
+- Switch off **Use localisation** and choose **Rank changes** above the plot. All 770 genes remain in the comparison. Removing location points changes 283 scores, and 13 of the original top 20 genes remain in the top 20. Protein class and Open Targets weights still apply.
+- To use an explicit TM feature as the only evidence of localisation, switch localisation back on. Set **Cell surface**, **Secreted** and **Membrane** to zero, then increase **Extra points for a TM feature**. This extra weight starts at zero.
+- Select **Reset** to restore the study weights. A positive **Rank gain** means the gene moved closer to first place. Tied gene scores are ordered by gene symbol.
 
-### Sperm RNA-seq (GSE40181)
-- TPM matrix file (gzipped TSV)
+## How the gene sets were defined
 
-### ClinVar
-- `tab_delimited/variant_summary.txt.gz`
-- `tab_delimited/gene_condition_source_id` (uncompressed)
+The public sperm RNA and protein datasets contained 4,306 and 5,893 genes respectively. They shared 2,028 genes, giving 8,171 distinct genes in total. **All sperm protein detections and peptide evidence in the two studies and the explorer come from the public proteome [PXD037531](https://www.ebi.ac.uk/pride/archive/projects/PXD037531).**
 
-### HPO (for male infertility phenotype extraction)
-- HPO ontology files and `genes_to_phenotype.txt` (exact filenames depend on your HPO download)
+| Gene set | Genes | Selection criteria |
+| --- | ---: | --- |
+| Core candidates | 770 | Both RNA and protein detected in sperm, with the highest median tissue expression in the testis |
+| Strict candidates | 199 | Core genes with tissue specificity (τ) ≥ 0.99 and a log₂ ratio of testis expression to the highest other tissue ≥ 5 |
+| Tractable candidates | 609 | Core genes with an Open Targets flag for small molecules, antibodies or targeted protein degradation |
+| Strict and tractable | 106 | Genes meeting both criteria |
+| Testis-enriched RNA | 901 | Sperm RNA detected, highest expression in testis, τ ≥ 0.95 and median testis expression ≥ 5 TPM, regardless of protein detection |
+| Additional candidates | 90 | Genes meeting the strict, tractable and testis-enriched RNA criteria that fell outside the reproductive reference |
 
-### Proteomics (optional)
-- Proteomics Excel, containing a gene symbol column and sample presence columns
+The reproductive reference combines the Human Phenotype Ontology (HPO), ClinVar and selected publications. We used it to assess how often the candidate sets recovered known reproductive associations. Some genes outside the reference already have published evidence of a role in reproduction.
 
----
+### Expression data
 
-## Quick start
+- **[GTEx v11](https://www.gtexportal.org/home/downloads/adult-gtex/overview)** supplies the median gene expression values for all 68 tissue categories. Higher values of τ indicate expression concentrated in fewer tissues.
+- **[GSE40181](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40181)** supplies the processed sperm RNA measurements from a single donor library, [GSM987942](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM987942). We counted RNA as detected when its abundance exceeded 0.1 transcripts per million (TPM). Within the core set, 304 genes exceed 0.5 TPM and 177 exceed 1 TPM.
 
-A typical run consists of:
+### Transcript view
 
-1. Download inputs
-2. Build ClinVar male infertility tiers (HPO + ClinVar)
-3. Identify GTEx testis-specific genes and intersect with sperm expression
-4. Add annotations (ClinVar / HPO / proteomics / MyGene)
-5. Build final summary tables and plots
+A gene expressed in several tissues may produce a different mix of transcripts in the testis. The **Transcripts** view contains 371 testis-preferred protein-coding transcripts, one per gene. Of these genes, 207 had sperm RNA or protein evidence and 198 also had a qualifying tractability or localisation annotation.
 
+Choose **Any sperm evidence** and switch off **Use localisation** to explore all 207 without using localisation to select or rank them. Transcript usage is the fraction of a gene's RNA accounted for by that transcript. The transcript view shows the leading tissues and testis for each measure. Sperm detection of the parent gene alone cannot tell us which protein isoform is present.
 
+## Data, code and reproducibility
 
-## Requirements
+| Where to look | What you will find |
+| --- | --- |
+| [Gene table](./sperm-targets/data/genes.tsv) · [Transcript table](./sperm-targets/data/transcripts.tsv) | Measurements, annotations, candidate membership and original scores |
+| [Gene expression matrix](./sperm-targets/data/gene_medians.tsv.gz) · [Source checksums](./sperm-targets/data/sources.tsv) | Gene medians by tissue and SHA-256 checksums of the study inputs |
+| [Explorer guide](./sperm-targets/README.md) · [Scoring code](./sperm-targets/src/model.js) · [Tests](./sperm-targets/tests/) | Full scoring rules, tie handling, build instructions and checks against the study results |
+| [RNA analysis](./RNAseq/) · [Phenotype and variant analysis](./find_male_phenotypic_disease/) · [Genomic analysis](./Genomic_interogation/) · [Figures](./figures/) | Earlier project scripts retained for reference |
 
-This pipeline combines Bash and Python scripts 
+To reproduce the gene-level paper's full analyses and figures, use the accompanying **version 2.0.0 reproducibility package**. The earlier project scripts have different inputs and defaults. The commands below rebuild the explorer from the supplied study tables.
 
-### System requirements
+### Rebuild and test the explorer
 
+From the repository root, use Python 3.10 or later for the build and Python tests. The JavaScript tests use Node.js 20 or later. Neither step requires additional packages.
 
-- Python ≥ 3.9 (tested with Python 3.9)
-
----
-
-### Python dependencies
-
-The following Python packages are required:
-
-- pandas
-- numpy
-- requests
-- openpyxl (for proteomics Excel files)
-- tqdm (optional but useful for progress bars if added later)
-
-
-
-```bash
-pip install pandas numpy requests openpyxl
-
+```sh
+cd sperm-targets
+python3 build.py
+python3 -m unittest discover -s tests -v
+node --test tests/model.test.cjs
 ```
 
-or conda:
+The build writes `sperm-targets/index.html`. After checking a new build, copy it to `Sperm_Genomics.html` in the repository root to update the standalone download.
 
-```bash
-conda create -n fertility_pipeline python=3.9 pandas numpy requests openpyxl
-conda activate fertility_pipeline
-```
+## Licence
 
----
-
-## Pipeline 1: Testis specificity + sperm integration (GTEx + GSE40181)
-
-https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40181
-https://www.gtexportal.org/home/downloads/adult-gtex/overview
-
-
-This is driven by `find_testis_expression.sh` and calls the scripts below in order.
-
-### Step 1. Compute testis specificity from GTEx
-
-- **Script:** `scripts/gtex_testis_specificity_logged.py`
-- **What it does:**
-  - Loads GTEx gene TPM from a GCT file
-  - Maps samples to tissues using SampleAttributesDS
-  - Computes per-gene tissue median TPM values
-  - Calculates tissue-specificity metrics per gene, including:
-    - tau (0–1; higher = more tissue-specific)
-    - log2 enrichment of testis median TPM vs maximum non-testis median TPM
-    - fraction of testis samples where TPM passes a minimum threshold
-    - top tissues by median TPM
-  
-Tau reference:  https://pubmed.ncbi.nlm.nih.gov/15388519/   
-
-- **Key outputs:**
-  - Ranked per-gene table (TSV)
-  - Gene × tissue median TPM matrix (TSV)
-
-### Step 2. Add HGNC-approved symbols (Ensembl → HGNC)
-
-- **Script:** `scripts/add_hgnc_symbols.py`
-- **What it does:**
-  - Reads the ranked GTEx output (indexed by Ensembl gene IDs)
-  - Strips Ensembl version suffixes (e.g. `.1`)
-  - Joins against HGNC complete set to add a `hgnc_symbol` column
-- **Key output:**
-  - GTEx ranked table with HGNC symbols (TSV)
-
-### external proteomics data:
-
-wget https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/11/PXD014618/DBsearchpsm.csv
-
-### Step 3. Annotate GTEx genes with ClinVar gene/condition evidence
-
-- **Script:** `RNAseq/annotate_testis_genes_with_clinvar.py`
-- **What it does:**
-  - Adds ClinVar gene-condition associations from `gene_condition_source_id`
-  - Optionally parses `variant_summary.txt.gz` and adds per-gene variant counts by clinical significance
-  - Normalises gene symbols for robust joins
-- **Key output:**
-  - GTEx ranked table with ClinVar annotations (TSV)
-
-### Step 4. Map sperm Entrez IDs to HGNC and intersect with GTEx
-
-- **Script:** `RNAseq/map_sperm_entrez_to_hgnc_and_intersect.py`
-- **What it does:**
-  - Loads sperm TPM matrix (Entrez GeneID-based)
-  - Uses HGNC complete set to map Entrez IDs → HGNC symbols
-  - Computes sperm evidence columns such as:
-    - `sperm_present_any` (TPM > threshold in at least one sample)
-    - `sperm_present_frac`
-    - `sperm_tpm_mean`, `sperm_tpm_median`
-  - Merges sperm evidence onto the GTEx ranked table via HGNC symbol
-- **Key outputs:**
-  - Mapped sperm TPM table (TSV)
-  - GTEx ranked table annotated with sperm evidence (TSV)
-
-### Step 5. Extract a high-confidence testis+sperm gene set
-
-- **Script:** `RNAseq/extract_high_confidence_testis_sperm_genes.py`
-- **What it does:**
-  - Filters the GTEx+sperm annotated table using configurable thresholds, typically:
-    - `min_tau` (default 0.95)
-    - `min_testis_tpm` (default 5)
-    - `min_sperm_tpm` (default 0.1)
-- **Key output:**
-  - High-confidence gene set (TSV)
-
-### Optional Step 6. Add functional annotation (MyGene.info)
-
-- **Script:** `RNAseq/add_functional_annotation_mygene.py`
-- **What it does:**
-  - Queries MyGene.info in batches using HGNC symbols
-  - Adds fields such as gene name, summary, gene type, GO terms
-  - Supports a JSONL cache to avoid repeated queries
-- **Key output:**
-  - Functionally annotated GTEx+sperm table (TSV)
-
----
-
-## Pipeline 2: Male infertility clinical tiers (HPO + ClinVar)
-
-This is driven by `identify_genes_to_infertility.sh` and creates a ClinVar evidence set focused on male infertility phenotypes.
-
-### Step 1. Extract male infertility genes from HPO
-
-- **Script:** `extract_male_infertility_genes_hpo_ontology.py`
-- **What it does:**
-  - Traverses HPO ontology to collect genes associated with male infertility phenotypes
-  - Can require “male” context and include disease terms depending on flags
-- **Key outputs:**
-  - HPO-derived gene summary tables (TSV)
-
-### Step 2. Create a clean gene list from HPO outputs
-
-- **Script:** `extract_gene_list_from_hpo_outputs.py`
-- **What it does:**
-  - Extracts unique gene symbols and Entrez IDs
-  - Writes:
-    - `male_infertility_gene_symbols.tsv`
-    - `male_infertility_entrez_ids.tsv`
-    - `male_infertility_gene_list.tsv` (combined)
-- **Key outputs:**
-  - Gene list TSVs for filtering ClinVar
-
-### Step 3. Filter ClinVar variant_summary by the HPO-derived gene list
-
-- **Script:** `filter_clinvar_variant_summary_by_gene_list.py`
-- **What it does:**
-  - Streams `variant_summary.txt.gz` and keeps only rows whose `GeneSymbol` matches the HPO-derived gene list
-  - Writes counts by ClinicalSignificance and ReviewStatus
-- **Key outputs:**
-  - Filtered ClinVar subset (TSV)
-  - Summary counts (TSV)
-
-### Step 4. Restrict ClinVar variants to male infertility phenotype terms
-
-- **Script:** `filter_clinvar_filtered_by_phenotype.py`
-- **What it does:**
-  - Filters ClinVar rows by keyword matching against `PhenotypeList`
-  - Uses include and exclude keyword sets to avoid female-only contexts
-  - Produces both full and minimal meeting-ready outputs
-- **Key outputs:**
-  - `male_infertility_clinvar_variants_by_phenotype.tsv`
-  - `male_infertility_clinvar_variants_by_phenotype_minimal.tsv`
-  - Summary counts TSV
-
-### Step 5. Collapse to a single best record per variant
-
-- **Script:** `collapse_clinvar_variants_to_best.py`
-- **What it does:**
-  - Groups by `AlleleID` (default) and selects one “best” record per variant using a rank:
-    - Prefer GRCh38 over GRCh37
-    - Prefer stronger ReviewStatus
-    - Prefer more clinically relevant ClinicalSignificance
-- **Key outputs:**
-  - Best-per-variant TSV
-  - Best-per-variant pathogenic-only TSV
-  - Counts summary TSV
-
-### Step 6. Define high-confidence ClinVar sets
-
-- **Script:** `filter_clinvar_best_high_confidence.py`
-- **What it does:**
-  - Filters to high-confidence review categories, such as:
-    - practice guideline
-    - reviewed by expert panel
-    - criteria provided, multiple submitters, no conflicts
-  - Creates:
-    - all high-confidence rows
-    - high-confidence + pathogenic/likely pathogenic subset
-  - Writes summary counts
-- **Key outputs:**
-  - `male_infertility_clinvar_variants_high_confidence.tsv`
-  - `male_infertility_clinvar_variants_high_confidence_pathogenic.tsv`
-  - Counts TSV
-
-### Step 7. Produce concise ClinVar report tables
-
-- **Script:** `make_clinvar_high_confidence_report.py`
-- **What it does:**
-  - Writes a boss-ready report table from the high-confidence pathogenic subset
-  - Writes per-gene summaries with phenotype strings and review statuses
-- **Key outputs:**
-  - Concise report TSV
-  - Per-gene summary TSV
-
----
-
-## Pipeline 3: Overlap and tiering between testis+sperm genes and ClinVar infertility genes
-
-- **Script:** `overlap_testis_specific_with_clinvar_tiers.py`
-- **What it does:**
-  - Intersects:
-    - high-confidence testis+sperm gene set
-    - ClinVar male infertility genes (best-per-variant tables)
-  - Assigns tiers based on ReviewStatus and ClinicalSignificance (e.g. high-confidence pathogenic vs other)
-  - Writes:
-    - overlap table with per-gene evidence counts
-    - testis-only gene list
-    - ClinVar-only gene list
-    - optional long-form evidence table
-
----
-
-## Optional annotations
-
-These can be applied to the GTEx+sperm table before extracting final gene sets.
-
-### HPO gene-to-phenotype annotation
-- **Script:** `add_hpo_annotation.py`
-- **What it does:**
-  - Joins HPO gene-to-phenotype associations onto the gene table
-  - Summarises:
-    - total HPO term count
-    - reproductive-related term count (regex-based)
-    - lists of HPO terms, IDs, and disease IDs
-
-### Proteomics annotation
-- **Script:** `add_proteomics_annotation.py`
-- **What it does:**
-  - Reads a proteomics Excel export and summarises evidence per gene
-  - Supports filtering by:
-    - FDR confidence (default “High”)
-    - species (default “Homo sapiens”)
-    - minimum unique peptides
-  - Adds presence across “Found in Sample:” columns and accession summaries
-
-### Functional annotation (MyGene.info)
-- **Script:** `add_functional_annotation_mygene.py`
-- **What it does:**
-  - Adds names, summaries, gene types, GO terms via MyGene.info
-  - Uses batching, retry logic, and an optional JSONL cache
-
----
-
-## Outputs and results
-
-At the end of the pipeline you should have:
-
-### Core tables
-- GTEx testis specificity ranked table (per-gene tau and enrichment metrics)
-- GTEx ranked table with HGNC symbols
-- GTEx ranked table annotated with:
-  - ClinVar gene-condition summaries and optional variant counts
-  - sperm TPM evidence columns (presence, mean/median)
-  - optional HPO term summaries
-  - optional proteomics evidence
-  - optional functional annotation
-
-### High-confidence gene sets
-- `high_confidence_testis_sperm_genes.tsv`
-- (optionally) `high_confidence_testis_sperm_genes_function.tsv` (if you re-filter after MyGene annotation)
-
-### ClinVar male infertility tiers
-- Best-per-variant and high-confidence subsets for male infertility phenotype-associated variants
-- Gene-level summaries of high-confidence pathogenic variants
-
-### Overlap summaries
-- Intersection between the testis+sperm gene set and ClinVar male infertility tiers
-- Testis-only and ClinVar-only gene lists
-- Tiered overlap tables with per-gene evidence counts
-
----
-
-##  notes
-
-- All outputs are TSV (tab-separated).
-- Scripts accept named CLI arguments; thresholds are configurable.
-- Several scripts write logs to `logs/` when `--log_path` is provided.
-- ClinVar filtering steps are designed to stream large inputs efficiently (no need to fully decompress variant_summary).
-
----
-
-##  run order
-
-1. `download_data.sh`
-2. `identify_genes_to_infertility.sh`
-3. `find_testis_expression.sh`
-4. `mk_final_results.sh`
-
-If you run things manually, follow the step order described above.
-
----
-
-## Citation and licensing
-
-See `LICENSE` for repository licensing terms.
+See the [MIT licence](./LICENSE) for the code and the [SIL Open Font Licence](./sperm-targets/assets/OFL.txt) for DM Sans. The source datasets retain their respective terms of use.

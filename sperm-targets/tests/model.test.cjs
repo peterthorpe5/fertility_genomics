@@ -194,3 +194,57 @@ test("the plot geometry, tissue ordering, usage percentages and missing values a
     }
   }
 });
+
+test("Weight help keeps the pop-up in the viewport and escapes its button label",()=>{
+  const help = require("../src/weight-help.js");
+  assert.match(help.button("test","A < B"),/Explain A &lt; B/);
+  assert.throws(()=>help.explain({mode:"other",key:"rna"}));
+  assert.throws(()=>help.explain({mode:"isoforms",key:"missing"}));
+  const defaults = {anchor:{top:24,left:111,width:24,height:24},row:{top:20,bottom:60},
+    width:316,height:280,viewportWidth:1280,viewportHeight:751};
+  const right = help.position({...defaults,panel:{left:0,right:270}});
+  const left = help.position({...defaults,panel:{left:800,right:1280}});
+  const phone = help.position({...defaults,viewportWidth:342,panel:{left:0,right:342}});
+  assert.equal(right.left,282);
+  assert.equal(left.left,472);
+  assert.equal(right.top,10);
+  assert.equal(phone.top,70);
+  assert.ok(phone.left>=10 && phone.left+316<=332);
+  const bottom = help.position({...defaults,viewportWidth:342,panel:{left:0,right:342},
+    row:{top:645,bottom:679},anchor:{top:645,left:102,width:20,height:20}});
+  assert.ok(bottom.top+280<645);
+});
+
+test("All gene and combined transcript weights have mode-specific explanations",()=>{
+  const help = require("../src/weight-help.js");
+  for(const [mode, dataRows, expected] of [["genes",genes,13],["transcripts",tx,12]]){
+    const controls=model.controls(mode);
+    assert.equal(controls.length,expected);
+    const defaults=model.defaults(mode);
+    for(const location of [true,false]){
+      const weights=model.applied(defaults,location);
+      const inputs={controls,mode,location,weights};
+      assert.equal(help.details({...inputs,key:"location"}).setting,location?"On":"Off");
+      for(const [key,title] of controls){
+        const card=help.details({...inputs,key});
+        assert.equal(card.title,title);
+        assert.ok(card.meaning.length>35 && card.rule.length>32);
+        assert.equal(card.example,"");
+        for(const record of [dataRows[0],dataRows.at(-1), dataRows.find(r=>r.tm)]){
+          const points=model.contributions(record,mode,weights);
+          const info=help.details({...inputs,key,record,points});
+          assert.ok(info.example.startsWith(record.symbol+" · "));
+          assert.ok(info.example.includes(points[key].toLocaleString("en-GB",{maximumFractionDigits:6})));
+          assert.doesNotMatch(JSON.stringify(info),/undefined|NaN|Infinity/);
+        }
+      }
+    }
+  }
+  const rule=(mode,key)=>help.explain({mode,key})[1];
+  assert.match(rule("genes","surface"),/3\/8/);
+  assert.match(rule("transcripts","surface"),/alongside/);
+  assert.match(rule("genes","contrast"),/32-fold/);
+  assert.match(rule("transcripts","tx_score"),/breaks ties/);
+  assert.equal(help.evidence({key:"membrane",record:{surface:true,membrane:true},
+    mode:"genes",weights,location:true}),"Cell surface takes priority for this gene.");
+});
