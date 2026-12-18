@@ -1,6 +1,8 @@
 # Explore human sperm genes and testis transcripts
 
-Download **[index.html](../index.html)** using the raw download button, save it and open it in a current desktop browser with gzip decompression support on Windows, macOS or Linux. The approximately 14 MB file contains the data, scripts, fonts and workbook templates. No Python installation, server or executable is needed. Everything runs locally. Only links to external references need a connection.
+**[Download the offline explorer (ZIP, 5.9 MB)](https://github.com/peterthorpe5/fertility_genomics/raw/refs/heads/main/Fertility_explorer.zip)** and extract it. Open the extracted `index.html` in a current browser on macOS, Windows or Linux. It contains the data, scripts, fonts and workbook templates. No Python installation or server is needed. Only links to external references need a connection.
+
+If you see code or a long string of characters, the browser is displaying the source. Close the tab and open the extracted HTML from your computer. You can also [download the whole project](https://github.com/peterthorpe5/fertility_genomics/archive/refs/heads/main.zip), unzip it and open the top-level `index.html`. See the [Mac and Windows instructions](../README.md#open-the-explorer).
 
 ## Start with CAPZB
 
@@ -47,6 +49,10 @@ node --test tests/model.test.cjs
 ```
 
 The source folders contain packaged datasets with checksums. The comparison inputs in `data/` are derived from the research pipeline. To update the study, regenerate the measurements and check the explicit denominator guards before rebuilding. Do not serve the full research archive as a single web page. Only the root HTML is required for viewing.
+
+### Updating the download
+
+When publishing a new explorer, update both top-level HTML copies. From the repository root, run `python3 -m zipfile -c Fertility_explorer.zip index.html` to package the current file. Extract the ZIP into an empty directory and check that it contains only `index.html`. Test that copy offline and refresh the affected entries in `SHA256SUMS` before publishing.
 
 ## Rebuilding the genome and isoform snapshot
 

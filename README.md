@@ -2,11 +2,21 @@
 
 A gene can be active in many tissues while one of its transcripts is used preferentially in the testis. Which candidates would we miss if we looked only at total gene expression? This repository brings together the gene and transcript screens, the comparison between them and an independent check using tissue RNA sequencing from the Human Protein Atlas.
 
-**[Download the offline explorer](https://github.com/peterthorpe5/fertility_genomics/blob/main/index.html?raw=true)** · [Browse the results](supplementary/) · [Reproduce the analyses](analysis/README.md) · [Find an original script](original/README.md)
+## Open the explorer
+
+**[Download the offline explorer (ZIP, 5.9 MB)](https://github.com/peterthorpe5/fertility_genomics/raw/refs/heads/main/Fertility_explorer.zip)**
+
+1. Save the ZIP file. It contains a single file named `index.html`, with the data for both the gene and transcript analyses.
+2. On a **Mac**, double-click the ZIP if Safari has not already unpacked it. On **Windows**, right-click the ZIP and choose **Extract All**. On **Linux**, choose **Extract Here**.
+3. Open the extracted `index.html` in a current web browser. You should see **Sperm multi-omics** and the **Genes** tab. You can move the HTML file anywhere and use it offline. No installation is needed.
+
+**Seeing a page of code or random characters?** Close that tab. Your browser is displaying the file contents. Use the ZIP link above, then open the extracted file from your computer. If it opens in a text editor, right-click it and choose **Open With** and your browser.
+
+If the small download is blocked, use **Code → Download ZIP** at the top of the repository or [download the full project](https://github.com/peterthorpe5/fertility_genomics/archive/refs/heads/main.zip). Unzip it and open `index.html` directly inside `fertility_genomics-main`.
+
+[Browse the results](supplementary/) · [Reproduce the analyses](analysis/README.md) · [Find an original script](original/README.md)
 
 ## Try it with CAPZB
-
-Save [index.html](index.html) and open the downloaded file in a current browser on macOS, Windows or Linux. If GitHub shows a file preview, choose **Download raw file**. The single HTML file includes the data. You can use it offline without installing Python.
 
 Select **Try an example → CAPZB**. In GTEx the gene’s median expression is highest in whole blood. Open **Isoforms** and compare the selected transcript with the other forms of the same gene. In the independent tissue series, it accounts for 27.0% of *CAPZB* RNA in testis and 2.9% in thymus, the next highest tissue. The transcript with the largest share of *CAPZB* RNA is a different one. A transcript can therefore be particularly favoured in testis even when another transcript is more abundant there.
 
@@ -68,7 +78,7 @@ For the complete analyses, dependencies, tests and 18 publication PDFs, follow t
 
 All 83 scripts and workflow files from `fertility_genomics` and all 45 from `PT_fertility_genomics_transcript` are preserved in [original/](original/README.md). They include the cluster jobs, annotation and plotting tools, scoring code, launchers and tests. Their paths relative to each project are unchanged. The [inventory](original/SCRIPTS.tsv) records each source commit, path, file mode and SHA-256 digest.
 
-Use the archive to inspect the upstream methods. Earlier runs used different inputs, thresholds and selection rules. Their summary exports have been superseded by the [public study tables](supplementary/). The older `RUN_ALL.sh` is a cluster workflow and cannot reproduce the combined paper from this download. The original `Sperm_Genomics.html` download address now serves an identical copy of the combined [index.html](index.html).
+Use the archive to inspect the upstream methods. Earlier runs used different inputs, thresholds and selection rules. Their summary exports have been superseded by the [public study tables](supplementary/). The older `RUN_ALL.sh` is a cluster workflow and cannot reproduce the combined paper from this download. The files `Sperm_Genomics.html` and `index.html` are identical. Either opens the combined explorer once saved locally.
 
 ## Data reuse and attribution
 
