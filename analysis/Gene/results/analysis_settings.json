@@ -1,0 +1,39 @@
+{
+  "analysis_version": "2.0.0",
+  "public_molecular_universe": 8171,
+  "set_names": {
+    "public_proteome": "Public proteome",
+    "sperm_rna": "Sperm RNA",
+    "testis_enriched_rna": "Testis-enriched RNA",
+    "core_candidates": "Core candidates",
+    "strict_candidates": "Strict candidates",
+    "tractable_candidates": "Tractable candidates",
+    "additional_candidates": "Additional candidates",
+    "reproductive_reference": "Reproductive reference",
+    "clinvar_high_confidence": "ClinVar high confidence",
+    "clinvar_high_confidence_pathogenic": "ClinVar high confidence pathogenic"
+  },
+  "set_sizes": {
+    "public_proteome": 5893,
+    "sperm_rna": 4306,
+    "testis_enriched_rna": 901,
+    "core_candidates": 770,
+    "strict_candidates": 199,
+    "tractable_candidates": 609,
+    "additional_candidates": 90,
+    "reproductive_reference": 283,
+    "clinvar_high_confidence": 44,
+    "clinvar_high_confidence_pathogenic": 19
+  },
+  "testis_dominant": 2341,
+  "public_proteome_accession": "PXD037531",
+  "rna_accession": "GSE40181",
+  "rna_library": "GSM987942",
+  "n_permutations": 10000,
+  "seed": 20261106,
+  "matching": "chromosome and 10 log10-length quantile bins",
+  "null": "conditional labels, all eligible genes, no replacement within a draw",
+  "ranking": "RNA+public protein+4SM+2AB+2degradation+3(accessibility/8)",
+  "reproductive_reference_total": 283,
+  "reproductive_reference_observed": 208
+}

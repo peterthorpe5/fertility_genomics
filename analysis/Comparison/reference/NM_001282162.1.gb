@@ -1,0 +1,258 @@
+LOCUS       NM_001282162            2109 bp    mRNA    linear   PRI 20-APR-2019
+DEFINITION  Homo sapiens capping actin protein of muscle Z-line subunit beta
+            (CAPZB), transcript variant 4, mRNA.
+ACCESSION   NM_001282162 NR_038125
+VERSION     NM_001282162.1
+KEYWORDS    RefSeq.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+REFERENCE   1  (bases 1 to 2109)
+  AUTHORS   Jung YS, Wang W, Jun S, Zhang J, Srivastava M, Kim MJ, Lien EM,
+            Shang J, Chen J, McCrea PD, Zhang S and Park JI.
+  TITLE     Deregulation of CRAD-controlled cytoskeleton initiates mucinous
+            colorectal cancer via beta-catenin
+  JOURNAL   Nat. Cell Biol. 20 (11), 1303-1314 (2018)
+   PUBMED   30361697
+REFERENCE   2  (bases 1 to 2109)
+  AUTHORS   Soto-Pedre E, Siddiqui MK, Doney AS, Palmer CNA, Pearson ER and
+            Leese GP.
+  TITLE     Replication confirms the association of loci in FOXE1, PDE8B, CAPZB
+            and PDE10A with thyroid traits: a Genetics of Diabetes Audit and
+            Research Tayside study (GoDARTS)
+  JOURNAL   Pharmacogenet. Genomics 27 (10), 356-362 (2017)
+   PUBMED   28727628
+  REMARK    GeneRIF: replication confirmed at genome-wide significance the
+            association of loci at FOXE1 with hypothyroidism, and PDE8B, CAPZB
+            and PDE10A with serum TSH. A total of 12 SNPs seemed to explain
+            nearly 7% of the serum TSH variation
+REFERENCE   3  (bases 1 to 2109)
+  AUTHORS   di Pietro F, Valon L, Li Y, Goiame R, Genovesio A and Morin X.
+  TITLE     An RNAi Screen in a Novel Model of Oriented Divisions Identifies
+            the Actin-Capping Protein Z beta as an Essential Regulator of
+            Spindle Orientation
+  JOURNAL   Curr. Biol. 27 (16), 2452-2464 (2017)
+   PUBMED   28803871
+  REMARK    GeneRIF: CAPZB controls spindle orientation independently of its
+            classical role in the actin cytoskeleton by regulating the
+            assembly, stability, and motor activity of the dynein/dynactin
+            complex at the cell cortex, as well as the dynamics of mitotic
+            microtubules.
+REFERENCE   4  (bases 1 to 2109)
+  AUTHORS   Rainger J, Williamson KA, Soares DC, Truch J, Kurian D,
+            Gillessen-Kaesbach G, Seawright A, Prendergast J, Halachev M,
+            Wheeler A, McTeir L, Gill AC, van Heyningen V, Davey MG and
+            FitzPatrick DR.
+  CONSRTM   UK10K
+  TITLE     A recurrent de novo mutation in ACTG1 causes isolated ocular
+            coloboma
+  JOURNAL   Hum. Mutat. 38 (8), 942-946 (2017)
+   PUBMED   28493397
+REFERENCE   5  (bases 1 to 2109)
+  AUTHORS   Wells CD, Fawcett JP, Traweger A, Yamanaka Y, Goudreault M, Elder
+            K, Kulkarni S, Gish G, Virag C, Lim C, Colwill K, Starostine A,
+            Metalnikov P and Pawson T.
+  TITLE     A Rich1/Amot complex regulates the Cdc42 GTPase and apical-polarity
+            proteins in epithelial cells
+  JOURNAL   Cell 125 (3), 535-548 (2006)
+   PUBMED   16678097
+REFERENCE   6  (bases 1 to 2109)
+  AUTHORS   Yang C, Pring M, Wear MA, Huang M, Cooper JA, Svitkina TM and
+            Zigmond SH.
+  TITLE     Mammalian CARMIL inhibits actin filament capping by capping protein
+  JOURNAL   Dev. Cell 9 (2), 209-221 (2005)
+   PUBMED   16054028
+REFERENCE   7  (bases 1 to 2109)
+  AUTHORS   Olavesen MG, Bentley E, Mason RV, Stephens RJ and Ragoussis J.
+  TITLE     Fine mapping of 39 ESTs on human chromosome 6p23-p25
+  JOURNAL   Genomics 46 (2), 303-306 (1997)
+   PUBMED   9417921
+REFERENCE   8  (bases 1 to 2109)
+  AUTHORS   Kuhlman PA and Fowler VM.
+  TITLE     Purification and characterization of an alpha 1 beta 2 isoform of
+            CapZ from human erythrocytes: cytosolic location and inability to
+            bind to Mg2+ ghosts suggest that erythrocyte actin filaments are
+            capped by adducin
+  JOURNAL   Biochemistry 36 (44), 13461-13472 (1997)
+   PUBMED   9354614
+REFERENCE   9  (bases 1 to 2109)
+  AUTHORS   Hart MC, Korshunova YO and Cooper JA.
+  TITLE     Vertebrates have conserved capping protein alpha isoforms with
+            specific expression patterns
+  JOURNAL   Cell Motil. Cytoskeleton 38 (2), 120-132 (1997)
+   PUBMED   9331217
+REFERENCE   10 (bases 1 to 2109)
+  AUTHORS   Barron-Casella EA, Torres MA, Scherer SW, Heng HH, Tsui LC and
+            Casella JF.
+  TITLE     Sequence analysis and chromosomal localization of human Cap Z.
+            Conserved residues within the actin-binding domain may link Cap Z
+            to gelsolin/severin and profilin protein families
+  JOURNAL   J. Biol. Chem. 270 (37), 21472-21479 (1995)
+   PUBMED   7665558
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AK301442.1, BC107752.1,
+            BC008095.1 and BQ773230.1.
+            
+            [WARNING] On Jun 1, 2019 this sequence was replaced by
+            NM_001282162.2.
+            
+            On Aug 21, 2013 this sequence version replaced NR_038125.1.
+            
+            Summary: This gene encodes the beta subunit of the barbed-end actin
+            binding protein, which belongs to the F-actin capping protein
+            family. The capping protein is a heterodimeric actin capping
+            protein that blocks actin filament assembly and disassembly at the
+            fast growing (barbed) filament ends and functions in regulating
+            actin filament dynamics as well as in stabilizing actin filament
+            lengths in muscle and nonmuscle cells. A pseudogene of this gene is
+            located on the long arm of chromosome 2. Multiple alternatively
+            spliced transcript variants encoding different isoforms have been
+            found.[provided by RefSeq, Aug 2013].
+            
+            Transcript Variant: This variant (4) uses an alternate 5' terminal
+            exon, and thus differs in the 5' UTR and 5' coding region, compared
+            to variant 1. These differences cause translation initiation at an
+            alternate AUG and result in an isoform (4) with a longer and
+            distinct N-terminus, compared to isoform 1.
+            
+            Publication Note:  This RefSeq record includes a subset of the
+            publications that are available for this gene. Please see the Gene
+            record to access additional publications.
+            
+            ##Evidence-Data-START##
+            Transcript exon combination :: AK301442.1 [ECO:0000332]
+            RNAseq introns              :: single sample supports all introns
+                                           SAMEA1966682, SAMEA1968189
+                                           [ECO:0000348]
+            ##Evidence-Data-END##
+            COMPLETENESS: complete on the 3' end.
+PRIMARY     REFSEQ_SPAN         PRIMARY_IDENTIFIER PRIMARY_SPAN        COMP
+            1-391               AK301442.1         2-392
+            392-590             AK301442.1         394-592
+            591-1504            BC107752.1         125-1038
+            1505-2085           BC008095.1         416-996
+            2086-2109           BQ773230.1         1-24                c
+FEATURES             Location/Qualifiers
+     source          1..2109
+                     /organism="Homo sapiens"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9606"
+                     /chromosome="1"
+                     /map="1p36.13"
+     gene            1..2109
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /note="capping actin protein of muscle Z-line subunit
+                     beta"
+                     /db_xref="GeneID:832"
+                     /db_xref="HGNC:HGNC:1491"
+                     /db_xref="MIM:601572"
+     exon            1..518
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /inference="alignment:Splign:2.1.0"
+     misc_feature    351..353
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /note="upstream in-frame stop codon"
+     CDS             429..1334
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /note="isoform 4 is encoded by transcript variant 4;
+                     F-actin-capping protein subunit beta; capZ beta;
+                     epididymis secretory sperm binding protein; capping
+                     protein (actin filament) muscle Z-line, beta; capping
+                     actin protein of muscle Z-line beta subunit"
+                     /codon_start=1
+                     /product="F-actin-capping protein subunit beta isoform 4"
+                     /protein_id="NP_001269091.1"
+                     /db_xref="CCDS:CCDS72718.1"
+                     /db_xref="GeneID:832"
+                     /db_xref="HGNC:HGNC:1491"
+                     /db_xref="MIM:601572"
+                     /translation="MHPSRRSLPFPLNCQLARVGTADYGSPSDQSDQQLDCALDLMRR
+                     LPPQQIEKNLSDLIDLVPSLCEDLLSSVDQPLKIARDKVVGKDYLLCDYNRDGDSYRS
+                     PWSNKYDPPLEDGAMPSARLRKLEVEANNAFDQYRDLYFEGGVSSVYLWDLDHGFAGV
+                     ILIKKAGDGSKKIKGCWDSIHVVEVQEKSSGRTAHYKLTSTVMLWLQTNKSGSGTMNL
+                     GGSLTRQMEKDETVSDCSPHIANIGRLVEDMENKIRSTLNEIYFGKTKDIVNGLRSVQ
+                     TFADKSKQEALKNDLVEALKRKQQC"
+     exon            519..608
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /inference="alignment:Splign:2.1.0"
+     exon            609..730
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /inference="alignment:Splign:2.1.0"
+     exon            731..844
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /inference="alignment:Splign:2.1.0"
+     exon            845..986
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /inference="alignment:Splign:2.1.0"
+     exon            987..1103
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /inference="alignment:Splign:2.1.0"
+     exon            1104..1169
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /inference="alignment:Splign:2.1.0"
+     exon            1170..1246
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /inference="alignment:Splign:2.1.0"
+     exon            1247..2091
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+                     /inference="alignment:Splign:2.1.0"
+     regulatory      2064..2069
+                     /regulatory_class="polyA_signal_sequence"
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+     polyA_site      2091
+                     /gene="CAPZB"
+                     /gene_synonym="CAPB; CAPPB; CAPZ"
+ORIGIN      
+        1 tcagggtcct gccccctgcc tggtgcacga cccagggtcc ccttccctgt acctggggcg
+       61 cgccttcttt gcagcctttg gggagcgagg ggagctctcc atcagggatg gggtggtccc
+      121 ggtgctgtgc cttctcagtt gccgcttcta gggaggccgc ctaggagcca gcgagggaag
+      181 ggcgggcatc ggtgtgccca gaaggcagcg cgctgctctg cgggcccttc tcgaggctgc
+      241 cgccgtgggt gctgtgcgtg cgaagcattc tgcagggcag gccggggtcc acggcgcccg
+      301 ggcctgagtg ggagccgagg ggcgaggatg ggtggcccac aggacaagga tgaacgcaca
+      361 atcgcccttg tgaggccgtg gccttggggg gccaccaggc cctggatcca gcatatggcc
+      421 tggacacgat gcacccaagc aggcgcagcc tccccttccc tctgaactgt cagcttgcaa
+      481 gggttggaac tgctgattat ggaagtccct cggatcagag tgatcagcag ctggactgtg
+      541 ccttggacct aatgaggcgc ctgcctcccc agcaaatcga gaaaaacctc agcgacctga
+      601 tcgacctggt ccccagtcta tgtgaggatc tcctgtcttc tgttgaccag ccactgaaaa
+      661 ttgccagaga caaggtggtg ggaaaggatt accttttgtg tgactacaac agagatgggg
+      721 actcctatag gtcaccatgg agtaacaagt atgaccctcc cttggaggat ggggccatgc
+      781 cgtcagctcg gctgagaaag ctggaggtgg aagccaacaa tgcctttgac cagtatcgag
+      841 acctgtattt tgaaggtggc gtctcatctg tctacctctg ggatctggat catggctttg
+      901 ctggagtgat cctcataaag aaggctggag atggatcaaa gaagatcaaa ggctgctggg
+      961 attccatcca cgtggtagaa gtgcaggaga aatccagcgg tcgcaccgcc cattacaagt
+     1021 tgacctccac ggtgatgctg tggctgcaga ccaacaaatc tggctctggc accatgaacc
+     1081 tcggaggcag ccttaccaga cagatggaga aggatgaaac tgtgagtgac tgctccccac
+     1141 acatagccaa catcgggcgc ctggtagagg acatggaaaa taaaatcaga agtacgctga
+     1201 acgagatcta ctttggaaaa acaaaggata tcgtcaatgg gctgaggtct gtgcagactt
+     1261 ttgcagacaa atcaaaacaa gaagctctga agaatgacct ggtggaggct ttgaagagaa
+     1321 agcagcaatg ctaaacctct gtttcatgct aaccagacac gccgtgcact cgttagattc
+     1381 ctttcttaga aaactcgttt tctgctccct tccctcgtcc cttccctccc cgacaggtca
+     1441 cataacagct gcatcattga ccgcacagcg ccatctctcc ctgagaataa agccgatagc
+     1501 caccctcctc cggctccgag cctgcttctg ccacacctcg ctctcagttc tctccacatt
+     1561 tccatagaga ccgtgtggtt tttgttcacc cgggcccccc gtcttcctcc ctgtcccccc
+     1621 atttataggc ataaaatcca ctgtctgcca gcctcccttc cctcccacct ttttggtaca
+     1681 ttggtgtaaa aaatgtaaaa caaaaaaatt ttatgaacta actgtggtgt gtgaaagaga
+     1741 gaagaaaaac tggaaatctt attccgtgtg tgtttgggag ttgcttgggg ttgggggtcg
+     1801 tggggacagg ggacagctct gggagcagag gtggccctcg gtgccgtcct gcgcagactc
+     1861 tcccgtccca cggaggccgc ggggtggggg ctgggggggg tgccgccgac cgttccgctc
+     1921 ttccggccag gtgcttttct gtcaatttct atggaatgca aaaggaggtt tttgttttat
+     1981 tttgtttttt tgtaaagctt aagaaaaaaa tctacatctt atacttgagc ctccatactt
+     2041 aaaaaaagaa aagaaaagaa atcaataaaa agaaactggg gcgcagttag caaaaaaaaa
+     2101 aaaaaaaaa
+//
+

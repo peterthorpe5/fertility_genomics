@@ -1,0 +1,55 @@
+{
+  "analysis_version": "2.0.0",
+  "inputs": [
+    {
+      "path": "inputs/GSE40181_norm_counts_TPM_GRCh38.p13_NCBI.tsv.gz",
+      "sha256": "2a7da1c36171b5556d9a019f40cc136339f579b9eba50458671498421bc54761",
+      "size_bytes": 217352
+    },
+    {
+      "path": "inputs/catsperz_tissue_medians.json",
+      "sha256": "efcc913e543e76361dbd14112b84eca07a16cf618759f8a90f9deaaf37fad331",
+      "size_bytes": 3361
+    },
+    {
+      "path": "inputs/clinvar_gene_lists.json",
+      "sha256": "3f961c2def097694d1d83ee79f526540eb71bfb70821de33199244bac765a194",
+      "size_bytes": 920
+    },
+    {
+      "path": "inputs/genomic_universe.tsv.gz",
+      "sha256": "30b2fe69f399c69344dcf0145600d74d02471aac8f60621437794a2a13f2aeec",
+      "size_bytes": 14236350
+    },
+    {
+      "path": "inputs/go/GO_Biological_Process_2025.gmt.gz",
+      "sha256": "35e46655d7d10384273f7e5be83013d19a665a934baa26cb5533449912d90c84",
+      "size_bytes": 478583
+    },
+    {
+      "path": "inputs/go/GO_Cellular_Component_2025.gmt.gz",
+      "sha256": "c9606b0015b5cf6505feec432770f2e688cbe437e097f91dbd09dedb047e69ed",
+      "size_bytes": 102357
+    },
+    {
+      "path": "inputs/go/GO_Molecular_Function_2025.gmt.gz",
+      "sha256": "71cf7b8a02f94a240f3e4ecf7bfcdef9e78b973e7f35bf4d0af4b2f4720e8d2b",
+      "size_bytes": 108928
+    },
+    {
+      "path": "inputs/go/sources.json",
+      "sha256": "4c45835028b50c72a4d0e1f16b5d21efb511fa1aa2c7e3f86a69fca5b00eba41",
+      "size_bytes": 947
+    },
+    {
+      "path": "inputs/public_observations.tsv.gz",
+      "sha256": "645612059cd494dee2e374142dfb6775933e62da7c8e1e0111ba0dcbe7281175",
+      "size_bytes": 2665329
+    },
+    {
+      "path": "inputs/reproductive_reference.tsv",
+      "sha256": "6ffd5d505e26fac5ab95806ae30c5eac47123d1f1ea7596864834de5dd07e309",
+      "size_bytes": 6449
+    }
+  ]
+}

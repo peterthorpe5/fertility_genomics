@@ -1,0 +1,29 @@
+{
+  "doi": "10.1093/nar/gkac1000",
+  "title": "The STRING database in 2023: protein–protein association networks and functional enrichment analyses for any sequenced genome of interest",
+  "journal": "Nucleic Acids Research",
+  "volume": "51",
+  "pages": "D638-D646",
+  "first_author": {
+    "given": "Damian",
+    "family": "Szklarczyk",
+    "sequence": "first",
+    "affiliation": [
+      {
+        "name": "Department of Molecular Life Sciences, University of Zurich , 8057 Zurich, Switzerland"
+      },
+      {
+        "name": "SIB Swiss Institute of Bioinformatics , 1015 Lausanne, Switzerland"
+      }
+    ],
+    "role": [
+      {
+        "vocabulary": "crossref",
+        "role": "author"
+      }
+    ]
+  },
+  "crossref_url": "https://api.crossref.org/works/10.1093/nar/gkac1000",
+  "resource_references_url": "https://version-12-0.string-db.org/cgi/about?footer_active_subpage=references",
+  "verified_utc": "2026-11-07"
+}

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ttf binary
+*.xlsx binary
+*.gz binary
+
+# Preserve the original font licence bytes used by the release manifest.
+assets/OFL.txt -text

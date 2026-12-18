@@ -1,0 +1,26 @@
+{
+  "version": "12.0",
+  "combined_score_threshold": 700,
+  "input_genes": 199,
+  "mapped_genes": 184,
+  "unmapped_genes": 15,
+  "ambiguous_genes": 0,
+  "genes_with_edges": 44,
+  "isolated_mapped_genes": 140,
+  "unique_edges": 33,
+  "connected_components_including_isolates": 153,
+  "largest_component_genes": [
+    "AKAP14",
+    "AKAP3",
+    "AKAP4",
+    "CABYR",
+    "ODF1",
+    "PRKACG",
+    "ROPN1",
+    "ROPN1B",
+    "SUN3",
+    "SUN5",
+    "TTC29"
+  ],
+  "inference": "Descriptive functional associations; no network enrichment P value"
+}

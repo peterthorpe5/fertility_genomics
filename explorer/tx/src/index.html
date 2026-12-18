@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d44">
+<title>Transcript explorer · Sperm genomics</title>
+<link rel="icon" href="data:,">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <div class="brand">
+    <svg viewBox="0 0 42 42" width="39" height="39" aria-hidden="true">
+      <rect width="42" height="42" fill="#b5f1df" rx="12"/>
+      <g stroke="#0b4f59" stroke-width="1.85" fill="none" stroke-linecap="round">
+        <path d="M6 21H13C20 21 18 11 25 11H36 M13 21C20 21 18 31 25 31H36M11 21H31"/>
+        <path stroke-width="5.8" d="M8 21H12 M26 11H30 M22 21H25 M28 31H34"/>
+      </g>
+    </svg><span>Sperm genomics</span><span class="slash">/</span><span class="mutebrand">Transcript explorer</span>
+  </div>
+  <div class="navbtns">
+    <button id="help" data-help="start"><i data-icon="help"></i>Guide</button>
+    <button id="weights" class="outline weightBtn"><i data-icon="sliders"></i>Score weights<span id="modified" class="editFlag" hidden>Edited</span></button>
+    <button id="export" class="mint"><i data-icon="download"></i><span id="exportText">Export Excel</span></button>
+  </div>
+</div></header>
+<noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript>
+<div id="notice" role="alert" hidden></div>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>Testis-preferred transcripts</h1><p>Explore which transcript a gene favours in the testis and what the sperm data tell us.</p></div>
+    <div class="searchbox">
+      <label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="Find a gene, ID or peptide in this set" autocomplete="off" placeholder="Search gene, ID or peptide" spellcheck="false"></label>
+      <button id="filters" class="border"><i data-icon="filter"></i><span id="filterLabel">Filters</span></button>
+    </div>
+  </section>
+  <div class="setbar"><nav id="sets" aria-label="Candidate sets"></nav><button data-help="sets" class="square" title="How were these sets defined?" aria-label="How were these sets defined?"><i data-icon="help"></i></button></div>
+  <div class="setnote"><span id="setHint"></span><span id="activeChips"></span></div>
+  <div class="grid">
+    <section class="card plot">
+      <div class="row">
+        <div class="flex"><h2 id="plotHeading">Transcript usage</h2><button id="plotHelp" data-help="usage" class="hint" aria-label="How to read this plot"><i data-icon="help"></i></button></div>
+        <div class="flex"><select id="plotMode" aria-label="Plot type">
+          <option value="usage">Usage</option><option value="tpm">Abundance</option>
+          <option value="contrast">Gene vs transcript</option><option value="ranks">Rank changes</option>
+        </select><button id="savePlot" class="square" title="Download plot as SVG" aria-label="Download plot as SVG"><i data-icon="download"></i></button></div>
+      </div>
+      <div id="legend"></div>
+      <div id="chart"></div>
+      <div class="footnote" id="plotNote"></div>
+    </section>
+    <section class="card detail" aria-label="Selected transcript">
+      <div id="identity"></div>
+      <nav id="tabs" aria-label="Selected transcript details">
+        <button data-tab="profile">Expression</button>
+        <button data-tab="structure">Structure</button>
+        <button data-tab="peptides">Peptides</button>
+        <button data-tab="evidence">Evidence</button>
+        <button data-tab="points">Score</button>
+      </nav>
+      <div id="detail"></div>
+    </section>
+  </div>
+  <section class="card tableCard">
+    <div class="row tableTop">
+      <div><div class="flex"><h2>Candidate ranking</h2><span class="count" id="total" aria-live="polite"></span><button class="hint" data-help="score" aria-label="Ranking explained"><i data-icon="help"></i></button></div>
+      <p id="rankInfo"></p></div>
+      <div class="tableActions">
+        <button id="clear" class="text" hidden>Clear filters</button>
+        <button id="fig5" class="border" title="Compare the 159 coding differences with the original CDS top 20"><i data-icon="layers"></i>CDS top 20</button>
+        <button id="find" class="border"><i data-icon="focus"></i><span id="findName">Find selected</span></button>
+        <button id="tsv" class="border" title="Save filtered ranking as tab-separated text"><i data-icon="download"></i>TSV</button>
+      </div>
+    </div>
+    <div class="scrollTable"><table id="ranking"><thead></thead><tbody></tbody></table></div>
+    <div id="pager" class="row"></div>
+  </section>
+  <footer class="row"><span>GTEx v11 &nbsp;·&nbsp; GENCODE v47 &nbsp;·&nbsp; GSE40181 &nbsp;·&nbsp; PXD037531</span>
+  <button data-help="sources" class="text">Data and methods <i data-icon="arrow"></i></button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="row modalHead"><h2 id="modalTitle"></h2><button id="close" class="square" aria-label="Close window"><i data-icon="close"></i></button></div>
+  <div id="modalBody"></div>
+</dialog>
+<div id="tooltip" hidden></div><div id="toast" hidden role="status"></div>
+<!-- @@LICENCE@@ -->
+<script id="data" type="application/json">@@STUDY@@</script>
+<script id="template" type="application/json">@@TEMPLATE@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

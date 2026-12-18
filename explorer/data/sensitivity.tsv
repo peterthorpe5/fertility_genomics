@@ -1,0 +1,4 @@
+sperm_tpm_gt	dual_genes	core	restricted	dual_panel	in_core	outside_core	both_elsewhere	both_testis	gene_only_testis	sum_only_testis	dual_after_le_twofold	core_union_panel
+0.1	2028	770	199	79	14	65	49	11	3	16	78	835
+0.5	610	304	104	30	7	23	19	4	3	4	30	327
+1.0	336	177	73	8	2	6	6	1	1	0	8	183

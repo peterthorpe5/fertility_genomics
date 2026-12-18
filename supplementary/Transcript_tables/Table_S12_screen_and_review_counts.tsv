@@ -1,0 +1,21 @@
+set	count
+Tier 1: protein-coding isoform rescue	371
+Tier 2: rescue; non-coding or uncertain	510
+Tier 3: protein-coding; not broad-gene rescue	511
+Tier 4: other testis-preferential transcript	3066
+representatives	4458
+strict	371
+public_sperm_support	207
+review	198
+different_cds	159
+same_cds_exon_difference	38
+same_intervals_distinct	0
+no_distinct_comparator	1
+distinct_comparator	197
+any_peptide	143
+distinguishing_candidates	8
+peptide_rows	1857
+distinguishing_rows	16
+rna_only_in_review	54
+protein_only_in_review	66
+both_assays_in_review	78

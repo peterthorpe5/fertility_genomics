@@ -1,0 +1,9 @@
+file	sha256	origin
+public_genes_master.tsv.gz	9d345ce1c16d5135d6a1f0068d0de80fd455cdeb60f599d33e96f2a4999b8ff9	Public study inputs, see SOURCES.md
+Table_S1_strict_candidates.tsv	d1a723ee7a965fe2e52eed3a703941308bb6f55691ae5273edea964a6805c7c1	Public study inputs, see SOURCES.md
+Table_S3_review_with_structure_and_peptides.tsv	eb5106ab94502f3b49646c96525c677fabd6da7dd7d705289f0c3e3fbb3eb0e5	Public study inputs, see SOURCES.md
+gtex_v11_tissue_medians.tsv.zip	16b85de1a9c12497d9d5c0aac5eca646f435d2d0c78a941ef855b693c0025de5	Public study inputs, see SOURCES.md
+hpa.zip	ad97531c8bcae937e36f8a3bbe5adbd971a670b7326c6732c424ce1cc4a7fed0	https://www.proteinatlas.org/download/tsv/transcript_rna_tissue.tsv.zip
+hpa_samples.zip	7be5eaa7789fcf186c870115816530e21cf0e6c6ae3bbfb3e2e41acd9bd7a834	https://www.proteinatlas.org/download/tsv/rna_tissue_hpa_samples.tsv.zip
+gencode.v43.gtf.gz	ca1fe6ce076135126f194380bd625d14e1edc2015baf0cb52aec2d50bedb964c	https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_43/gencode.v43.primary_assembly.annotation.gtf.gz
+gencode.v47.gtf.gz	f02ee3e1c8e7fd9be264be6d0b974feb225a1e9d6c81915ee271804b060bd8c0	https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_47/gencode.v47.primary_assembly.annotation.gtf.gz

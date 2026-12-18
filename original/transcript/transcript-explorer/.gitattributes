@@ -1,0 +1,11 @@
+# Keep checksummed input bytes intact even on systems using automatic CRLF.
+data/* -text
+assets/*.xlsx binary
+assets/*.ttf binary
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.cjs text eol=lf
+*.md text eol=lf
+assets/OFL.txt text eol=lf

@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1200pt" height="840pt" viewBox="0 0 1200 840" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T17:13:45.736374</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 840 
+L 1200 840 
+L 1200 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-size: 26.25px; font-family: 'Liberation Sans'; text-anchor: start; fill: #20252c" x="36" y="44.598047" transform="rotate(-0 36 44.598047)">Figure S6. Selection and review of testis-preferential isoforms</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; text-anchor: start; fill: #586575" x="37.5" y="92.712891" transform="rotate(-0 37.5 92.712891)">One representative transcript is retained per Ensembl gene before evidence review.</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 45 163.5 
+L 345 163.5 
+L 345 349.5 
+L 45 349.5 
+z
+" clip-path="url(#p4d32c33eba)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.875; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 21.75px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #0072b2" x="195" y="195.566953" transform="rotate(-0 195 195.566953)">GTEx v11</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(104.529785 256.962891)">RSEM transcript TPM</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(112.675781 277.838379)">across adult tissues</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 450 163.5 
+L 750 163.5 
+L 750 349.5 
+L 450 349.5 
+z
+" clip-path="url(#p4d32c33eba)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.875; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 21.75px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #0072b2" x="600" y="195.566953" transform="rotate(-0 600 195.566953)">Within-gene usage</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(491.633789 256.962891)">Transcript TPM divided by</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(518.367188 277.838379)">summed gene TPM</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 855 163.5 
+L 1155 163.5 
+L 1155 349.5 
+L 855 349.5 
+z
+" clip-path="url(#p4d32c33eba)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 1.875; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 21.75px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #0072b2" x="1005" y="195.566953" transform="rotate(-0 1005 195.566953)">Testis screen</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(910.293457 256.962891)">TPM ≥ 1; usage ≥ 0.25</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(943.050293 277.838379)">usage ratio ≥ 2</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(943.050293 298.713867)">usage rank ≤ 3</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 855 385.5 
+L 1155 385.5 
+L 1155 571.5 
+L 855 571.5 
+z
+" clip-path="url(#p4d32c33eba)" style="fill: #ffffff; stroke: #7a5195; stroke-width: 1.875; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 21.75px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #7a5195" x="1005" y="417.471797" transform="rotate(-0 1005 417.471797)">One per gene</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(914.846191 478.962891)">4,458 representatives</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(907.584961 499.838379)">across four priority tiers</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 450 385.5 
+L 750 385.5 
+L 750 571.5 
+L 450 571.5 
+z
+" clip-path="url(#p4d32c33eba)" style="fill: #ffffff; stroke: #7a5195; stroke-width: 1.875; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 21.75px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #7a5195" x="600" y="417.566953" transform="rotate(-0 600 417.566953)">GENCODE v47</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(490.557129 478.962891)">Protein-coding annotation,</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(496.82959 499.838379)">exons and CDS intervals</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 45 385.5 
+L 345 385.5 
+L 345 571.5 
+L 45 571.5 
+z
+" clip-path="url(#p4d32c33eba)" style="fill: #ffffff; stroke: #009e73; stroke-width: 1.875; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 21.75px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #009e73" x="195" y="417.566953" transform="rotate(-0 195 417.566953)">Strict candidate set</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(112.164551 478.962891)">371 transcripts from</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(100.157227 499.838379)">371 Ensembl gene IDs</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 345 256.5 
+L 450 256.5 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 450 256.5 
+L 440.021307 261.695016 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 450 256.5 
+L 440.021307 251.304984 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 750 256.5 
+L 855 256.5 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 855 256.5 
+L 845.021307 261.695016 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 855 256.5 
+L 845.021307 251.304984 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 1005 349.5 
+L 1005 385.5 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 1005 385.5 
+L 999.804984 375.521307 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 1005 385.5 
+L 1010.195016 375.521307 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 855 478.5 
+L 750 478.5 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 750 478.5 
+L 759.978693 473.304984 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 750 478.5 
+L 759.978693 483.695016 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 450 478.5 
+L 345 478.5 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 345 478.5 
+L 354.978693 473.304984 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 345 478.5 
+L 354.978693 483.695016 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 45 613.5 
+L 345 613.5 
+L 345 793.5 
+L 45 793.5 
+z
+" clip-path="url(#p4d32c33eba)" style="fill: #ffffff; stroke: #e69f00; stroke-width: 1.875; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 21.75px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #e69f00" x="195" y="645.566953" transform="rotate(-0 195 645.566953)">Review set</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(106.945312 706.962891)">Public sperm support</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(128.816895 727.838379)">and targetability</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(131.412598 748.713867)">198 candidates</text>
+   </g>
+   <g id="line2d_16">
+    <path d="M 195 571.5 
+L 195 613.5 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 195 613.5 
+L 189.804984 603.521307 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 195 613.5 
+L 200.195016 603.521307 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 450 613.5 
+L 750 613.5 
+L 750 793.5 
+L 450 793.5 
+z
+" clip-path="url(#p4d32c33eba)" style="fill: #ffffff; stroke: #009e73; stroke-width: 1.875; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 21.75px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #009e73" x="600" y="645.566953" transform="rotate(-0 600 645.566953)">CDS comparison</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(528.771973 706.962891)">159 with different</text>
+    <text style="font-size: 18.75px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(498.386719 727.838379)">annotated CDS intervals</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 855 613.5 
+L 1155 613.5 
+L 1155 793.5 
+L 855 793.5 
+z
+" clip-path="url(#p4d32c33eba)" style="fill: #ffffff; stroke: #7a5195; stroke-width: 1.875; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 21.75px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #7a5195" x="1005" y="645.566953" transform="rotate(-0 1005 645.566953)">Peptide matching</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 17.25px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(898.087734 705.785859)">143 with sequence matches</text>
+    <text style="font-size: 17.25px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(912.944297 724.991309)">8 distinguish candidates</text>
+    <text style="font-size: 17.25px; font-family: 'Liberation Sans'; fill: #20252c" transform="translate(923.497793 744.196758)">within the same gene</text>
+   </g>
+   <g id="line2d_19">
+    <path d="M 345 690 
+L 450 690 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 450 690 
+L 440.021307 695.195016 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_21">
+    <path d="M 450 690 
+L 440.021307 684.804984 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 363.75 690 
+L 363.75 592.5 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #9ca5b2; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_23">
+    <path d="M 363.75 592.5 
+L 1005 592.5 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #9ca5b2; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_24">
+    <path d="M 1005 592.5 
+L 1005 613.5 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_25">
+    <path d="M 1005 613.5 
+L 999.804984 603.521307 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 1005 613.5 
+L 1010.195016 603.521307 
+" clip-path="url(#p4d32c33eba)" style="fill: none; stroke: #8b96a6; stroke-width: 2.25"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4d32c33eba">
+   <rect x="0" y="0" width="1200" height="840"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,10 @@
+accession	species	gene	form	length_aa	record_url	sequence_source_url
+NP_001231903.1	Homo sapiens	PPP1CC	PP1gamma2	337	https://www.ncbi.nlm.nih.gov/protein/NP_001231903.1	https://www.genscript.com/gene/homo-sapiens/5501/ppp1cc.html
+XP_006530263.1	Mus musculus	Ppp1cc	PP1gamma2, archived translation	337	https://www.ncbi.nlm.nih.gov/protein/XP_006530263.1	https://www.qa.genscript.com/gene/mus-musculus/19047/ppp1cc.html
+NP_002701.1	Homo sapiens	PPP1CC	PP1gamma1	323	https://www.ncbi.nlm.nih.gov/protein/NP_002701.1	https://www.genscript.com/gene/homo-sapiens/5501/ppp1cc.html
+NP_038664.2	Mus musculus	Ppp1cc	PP1gamma1	323	https://www.ncbi.nlm.nih.gov/protein/NP_038664.2	https://www.qa.genscript.com/gene/mus-musculus/19047/ppp1cc.html
+XP_005274495.1	Homo sapiens	PRDX4	Alternative first exon, 257 residues, archived prediction	257	https://www.ncbi.nlm.nih.gov/protein/XP_005274495.1	https://www.genscript.com/gene/homo-sapiens/10549/prdx4.html
+XP_011246146.1	Mus musculus	Prdx4	Alternative first exon, 257 residues	257	https://www.ncbi.nlm.nih.gov/protein/XP_011246146.1	https://www.genscript.com/gene/other/53381/prdx4.html
+NP_006397.1	Homo sapiens	PRDX4	Conventional precursor	271	https://www.ncbi.nlm.nih.gov/protein/NP_006397.1	https://www.genscript.com/gene/homo-sapiens/10549/prdx4.html
+XP_016884720.1	Homo sapiens	PRDX4	Additional longer alternative first exon prediction	336	https://www.ncbi.nlm.nih.gov/protein/XP_016884720.1	https://www.genscript.com/gene/homo-sapiens/10549/prdx4.html
+NP_058044.1	Mus musculus	Prdx4	Conventional precursor	274	https://www.ncbi.nlm.nih.gov/protein/NP_058044.1	https://www.genscript.com/gene/other/53381/prdx4.html

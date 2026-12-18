@@ -1,0 +1,36 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+
+# Local runs and independent builds
+**/node_modules/
+*.log
+Thumbs.db
+.env
+*.pem
+/rerun/
+/redrawn/
+/explorer/index.html
+/explorer/genes/index.html
+/explorer/tx/Transcript_Isoforms.html
+/original/gene/sperm-targets/index.html
+/original/transcript/transcript-explorer/Transcript_Isoforms.html
+/analysis/Gene/rerun*/
+/analysis/Gene/string_downloads/
+/analysis/Transcript/rebuilt/
+/analysis/Transcript/fresh_plots/
+/analysis/Comparison/rerun*/
+/analysis/Comparison/recomputed_*.tsv
+/analysis/Sequence_check/confirmed/
+
+# Do not reintroduce older working exports
+SUMMARY_fertility_evidence*.xlsx
+Literature_Functional_Genes.xlsx
+infertility_gene_enrichment_statistics.tsv
+curated_male_infertility_reference_genes.tsv
+/original/gene/data/*.xlsx
+/original/gene/data/*.tsv
+/data/

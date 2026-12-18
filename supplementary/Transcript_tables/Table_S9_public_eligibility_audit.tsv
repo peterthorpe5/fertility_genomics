@@ -1,0 +1,372 @@
+gene_symbol	gene_id	transcript_id_with_version	public_match	in_sperm_rna	in_public_proteome	sperm_tpm	ot_any_small_molecule_tractable	ot_any_antibody_tractable	ot_any_protac_tractable	is_cell_surface_candidate	is_secreted	is_membrane	public_sperm_support	targetability_or_accessibility	review_member
+CLEC3B	ENSG00000163815	ENST00000428034.1	gene_symbol	True	True	0.5313	True	True	False	False	True	False	True	True	True
+IQGAP2	ENSG00000145703	ENST00000502745.5	gene_symbol	True	True	0.7867	True	True	True	True	False	True	True	True	True
+SPATA20	ENSG00000006282	ENST00000634597.1	gene_symbol	True	True	1.454	False	True	True	False	True	False	True	True	True
+ACSL1	ENSG00000151726	ENST00000504342.5	gene_symbol	True	True	0.3146	True	True	True	False	False	True	True	True	True
+EIF4H	ENSG00000106682	ENST00000678341.1	gene_symbol	True	True	1.462	True	False	True	False	False	True	True	True	True
+ANO1	ENSG00000131620	ENST00000530676.5	gene_symbol	True	True	0.5639	True	True	True	True	False	True	True	True	True
+RETREG1	ENSG00000154153	ENST00000683539.1	gene_symbol	True	True	0.2427	False	True	True	False	False	True	True	True	True
+RIOK3	ENSG00000101782	ENST00000581585.5	gene_symbol	True	True	0.1221	True	True	True	False	False	False	True	True	True
+GFRA2	ENSG00000168546	ENST00000517892.5	gene_symbol	False	True	0.02446	False	True	True	True	True	True	True	True	True
+HK1	ENSG00000156515	ENST00000436817.6	gene_symbol	True	True	0.3158	True	True	True	False	False	True	True	True	True
+SYNJ2	ENSG00000078269	ENST00000367122.6	gene_symbol	True	True	0.5886	True	True	True	False	False	True	True	True	True
+PLS1	ENSG00000120756	ENST00000497002.1	gene_symbol	False	True	0.01663	False	True	True	True	False	True	True	True	True
+IL4I1	ENSG00000104951	ENST00000341114.7	gene_symbol	False	True	0.09315	True	True	True	False	True	False	True	True	True
+ATL3	ENSG00000184743	ENST00000538786.1	gene_symbol	True	True	0.6649	True	True	True	False	False	True	True	True	True
+DDX3Y	ENSG00000067048	ENST00000360160.8	gene_symbol	True	True	0.7994	False	False	True	False	False	True	True	True	True
+LPGAT1	ENSG00000123684	ENST00000366996.1	gene_symbol	True	True	0.127	False	True	True	False	False	True	True	True	True
+CPT1B	ENSG00000205560	ENST00000405237.7	gene_symbol	True	True	0.2899	True	True	True	False	False	True	True	True	True
+FAM8A1	ENSG00000137414	ENST00000685064.1	gene_symbol	True	True	0.1067	False	True	True	False	False	True	True	True	True
+PRKAR1A	ENSG00000108946	ENST00000586397.5	gene_symbol	True	True	0.8328	True	True	True	False	False	True	True	True	True
+CALM3	ENSG00000160014	ENST00000391918.6	gene_symbol	True	True	1.2	True	True	True	False	False	True	True	True	True
+PSMA6	ENSG00000100902	ENST00000540871.5	gene_symbol	True	True	0.1278	True	False	True	False	False	False	True	True	True
+BZW1	ENSG00000082153	ENST00000452790.6	gene_symbol	True	True	0.2078	False	False	True	False	False	True	True	True	True
+MAGI1	ENSG00000151276	ENST00000621418.4	gene_symbol	False	True	0.084	True	True	True	False	False	False	True	True	True
+TUBA4A	ENSG00000127824	ENST00000392088.6	gene_symbol	True	True	0.4113	True	True	True	False	False	False	True	True	True
+WDR1	ENSG00000071127	ENST00000502702.6	gene_symbol	True	True	0.6954	False	True	True	True	False	True	True	True	True
+LASP1	ENSG00000002834	ENST00000419929.1	gene_symbol	True	True	0.3802	False	True	True	False	False	False	True	True	True
+TOR1AIP1	ENSG00000143337	ENST00000447964.1	gene_symbol	True	True	0.4324	False	True	True	False	False	True	True	True	True
+WDR37	ENSG00000047056	ENST00000436154.2	gene_symbol	True	True	0.571	False	False	True	False	False	False	True	True	True
+MAF1	ENSG00000179632	ENST00000715465.1	gene_symbol	True	True	0.1002	False	True	True	False	False	True	True	True	True
+PPP1CC	ENSG00000186298	ENST00000340766.9	gene_symbol	False	True	0.06765	True	False	True	False	False	True	True	True	True
+AK1	ENSG00000106992	ENST00000223836.10	gene_symbol	True	True	0.1694	True	False	True	False	False	False	True	True	True
+TMBIM6	ENSG00000139644	ENST00000552370.5	gene_symbol	True	True	0.4342	False	True	True	False	False	True	True	True	True
+RAD21	ENSG00000164754	ENST00000687358.1	gene_symbol	True	True	1.355	True	False	True	False	False	True	True	True	True
+PNMA5	ENSG00000198883	ENST00000535214.6	gene_symbol	False	True	0.01489	False	False	True	False	False	False	True	True	True
+CEP170	ENSG00000143702	ENST00000490813.5	gene_symbol	True	True	0.2378	False	False	True	False	False	False	True	True	True
+PSMD8	ENSG00000099341	ENST00000215071.9	gene_symbol	True	True	0.1489	True	False	True	False	False	False	True	True	True
+RAPGEF6	ENSG00000158987	ENST00000512052.5	gene_symbol	True	True	0.709	False	True	True	False	False	True	True	True	True
+PRKAA1	ENSG00000132356	ENST00000354209.7	gene_symbol	False	True	0.02384	True	False	True	False	False	True	True	True	True
+DDX19B	ENSG00000157349	ENST00000563206.5	gene_symbol	False	True	0.0349	True	False	True	False	False	True	True	True	True
+MAP1LC3A	ENSG00000101460	ENST00000397709.1	gene_symbol	True	True	0.6404	True	False	True	False	False	True	True	True	True
+SMIM22	ENSG00000267795	ENST00000589721.5	gene_symbol	False	True	0.02754	False	True	False	False	False	True	True	True	True
+NDRG3	ENSG00000101079	ENST00000422536.2	gene_symbol	False	True	0.08799	False	False	True	False	False	False	True	True	True
+RAB28	ENSG00000157869	ENST00000288723.9	gene_symbol	False	True	0.07298	True	True	True	False	False	True	True	True	True
+SLC22A23	ENSG00000137266	ENST00000490273.5	gene_symbol	False	True	0.04242	False	True	True	False	False	True	True	True	True
+SMAP1	ENSG00000112305	ENST00000439432.1	gene_symbol	False	True	0.02162	False	True	True	False	False	True	True	True	True
+PPP2R1B	ENSG00000137713	ENST00000311129.9	gene_symbol	False	True	0.07443	False	True	True	False	False	True	True	True	True
+UBXN11	ENSG00000158062	ENST00000374221.7	gene_symbol	True	True	0.1825	False	True	True	False	False	False	True	True	True
+CSNK2B	ENSG00000204435	ENST00000375885.8	gene_symbol	False	True	0.04049	True	True	True	False	False	False	True	True	True
+MLEC	ENSG00000110917	ENST00000535656.1	gene_symbol	False	True	0.04719	True	True	True	False	False	True	True	True	True
+ECRG4	ENSG00000119147	ENST00000409944.5	gene_symbol	True	False	0.5487	False	True	False	True	True	True	True	True	True
+TMEM219	ENSG00000149932	ENST00000566848.5	gene_symbol	True	True	0.2383	False	True	True	False	False	True	True	True	True
+ATP11B	ENSG00000058063	ENST00000484691.1	gene_symbol	True	True	0.2625	False	True	True	False	False	True	True	True	True
+GCA	ENSG00000115271	ENST00000414723.1	gene_symbol	False	True	0.0139	True	True	True	True	False	True	True	True	True
+CCR6	ENSG00000112486	ENST00000643861.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+C2orf74	ENSG00000237651	ENST00000432605.3	gene_symbol	True	True	0.9701	False	True	False	False	False	True	True	True	True
+MAP7	ENSG00000135525	ENST00000611373.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+DHRS9	ENSG00000073737	ENST00000450153.1	gene_symbol	True	True	0.1532	False	True	True	False	False	True	True	True	True
+USP46	ENSG00000109189	ENST00000508499.5	gene_symbol	True	True	0.1126	False	False	True	False	False	False	True	True	True
+ZFYVE1	ENSG00000165861	ENST00000555072.1	gene_symbol	False	True	0.06136	False	False	True	False	False	True	True	True	True
+MTA1	ENSG00000182979	ENST00000406191.5	gene_symbol	False	True	0.07257	True	False	True	False	False	False	True	True	True
+PLEKHA1	ENSG00000107679	ENST00000368988.5	gene_symbol	False	True	0.06414	False	True	True	True	False	True	True	True	True
+SAR1B	ENSG00000152700	ENST00000509730.5	gene_symbol	False	True	0.04144	True	True	True	False	False	True	True	True	True
+PGR	ENSG00000082175	ENST00000534013.5	unobserved	False	False		True	True	True	False	False	False	False	True	False
+ENAH	ENSG00000154380	ENST00000635051.1	gene_symbol	True	True	1.467	True	True	True	False	False	True	True	True	True
+RCC1	ENSG00000180198	ENST00000373831.7	gene_symbol	True	True	0.6317	True	False	True	False	False	False	True	True	True
+MAPRE3	ENSG00000084764	ENST00000402218.1	gene_symbol	True	True	0.3359	True	False	True	False	False	False	True	True	True
+CLIC1	ENSG00000213719	ENST00000395892.5	gene_symbol	True	True	0.1744	True	True	True	True	False	True	True	True	True
+MPP7	ENSG00000150054	ENST00000375719.7	gene_symbol	False	True	0.06174	False	True	True	False	False	True	True	True	True
+DHRS4	ENSG00000157326	ENST00000559975.1	gene_symbol	False	True	0.03418	True	False	True	False	False	True	True	True	True
+AGT	ENSG00000135744	ENST00000681269.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+FHL5	ENSG00000112214	ENST00000326771.2	gene_symbol	False	True	0.08692	False	False	True	False	False	False	True	True	True
+PDE4A	ENSG00000065989	ENST00000344979.7	gene_symbol	True	False	0.2705	True	True	True	False	False	True	True	True	True
+PRSS3	ENSG00000010438	ENST00000429677.8	gene_symbol	False	True	0.08569	True	True	True	False	False	False	True	True	True
+LTN1	ENSG00000198862	ENST00000389194.7	gene_symbol	True	True	0.6911	False	False	True	False	False	False	True	True	True
+CD47	ENSG00000196776	ENST00000398258.7	gene_symbol	False	True	0.01392	False	True	True	True	False	True	True	True	True
+CYSTM1	ENSG00000120306	ENST00000644078.1	gene_symbol	True	False	0.2611	False	True	True	True	False	True	True	True	True
+VANGL1	ENSG00000173218	ENST00000310260.7	unobserved	False	False		True	True	True	False	False	False	False	True	False
+AASDHPPT	ENSG00000149313	ENST00000524411.5	gene_symbol	True	True	0.2394	True	False	True	False	False	False	True	True	True
+PRDX4	ENSG00000123131	ENST00000379349.5	gene_symbol	False	True	0.0	True	True	True	False	True	False	True	True	True
+LRRC37B	ENSG00000185158	ENST00000341671.12	gene_symbol	True	True	0.6388	False	True	True	False	False	True	True	True	True
+AQP7	ENSG00000165269	ENST00000625032.1	gene_symbol	True	True	0.3772	True	True	False	False	False	True	True	True	True
+CDC40	ENSG00000168438	ENST00000368930.5	gene_symbol	True	True	0.3771	True	False	True	False	False	False	True	True	True
+CDYL	ENSG00000153046	ENST00000328908.9	gene_symbol	True	False	0.3045	True	False	True	False	False	False	True	True	True
+METAP1	ENSG00000164024	ENST00000510133.5	gene_symbol	True	True	0.4011	True	True	True	False	False	False	True	True	True
+CCDC88B	ENSG00000168071	ENST00000359902.2	gene_symbol	True	True	0.3318	False	True	True	False	False	True	True	True	True
+DOCK8	ENSG00000107099	ENST00000682249.1	gene_symbol	False	True	0.07129	False	True	True	False	False	True	True	True	True
+FHIP2A	ENSG00000151553	ENST00000369250.7	gene_symbol	False	True	0.03933	False	False	True	False	False	False	True	True	True
+GSTCD	ENSG00000138780	ENST00000360505.9	gene_symbol	True	True	0.2582	False	False	True	False	False	False	True	True	True
+RAD51D	ENSG00000185379	ENST00000587405.6	gene_symbol	True	False	0.1207	True	False	True	False	False	False	True	True	True
+DYNLT3	ENSG00000165169	ENST00000432389.2	gene_symbol	False	True	0.04261	False	False	True	False	False	False	True	True	True
+TOP1MT	ENSG00000184428	ENST00000521193.5	gene_symbol	True	False	0.1236	True	False	True	False	False	False	True	True	True
+ASB5	ENSG00000164122	ENST00000512254.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+GSKIP	ENSG00000100744	ENST00000554182.5	gene_symbol	True	True	0.1362	False	False	True	False	False	False	True	True	True
+BPI	ENSG00000101425	ENST00000417318.3	gene_symbol	True	True	0.1924	True	True	True	False	False	False	True	True	True
+CTNNA2	ENSG00000066032	ENST00000361291.8	gene_symbol	True	True	0.2221	False	True	True	False	False	True	True	True	True
+ARID3A	ENSG00000116017	ENST00000587532.5	gene_symbol	True	True	0.6115	False	False	True	False	False	True	True	True	True
+CAST	ENSG00000310517	ENST00000515663.5	gene_symbol	True	True	0.9434	False	False	False	False	False	True	True	True	True
+RGS8	ENSG00000135824	ENST00000367557.8	unobserved	False	False		True	True	True	False	False	False	False	True	False
+UTRN	ENSG00000152818	ENST00000455022.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+KLK11	ENSG00000167757	ENST00000594768.5	gene_symbol	True	True	0.1176	False	True	True	False	True	False	True	True	True
+SERINC3	ENSG00000132824	ENST00000411544.5	gene_symbol	False	True	0.0751	False	True	True	False	False	True	True	True	True
+FRMD6	ENSG00000139926	ENST00000553556.2	gene_symbol	True	False	0.1063	False	True	True	False	False	True	True	True	True
+BRD8	ENSG00000112983	ENST00000254900.10	gene_symbol	False	True	0.04902	False	False	True	False	False	False	True	True	True
+CYB5D1	ENSG00000182224	ENST00000571846.5	gene_symbol	True	True	0.6141	True	False	True	False	False	False	True	True	True
+TGFBR1	ENSG00000106799	ENST00000549021.6	unobserved	False	False		True	True	True	False	False	False	False	True	False
+ERO1B	ENSG00000086619	ENST00000687487.1	gene_symbol	False	True	0.01256	False	True	False	False	False	True	True	True	True
+MARCHF8	ENSG00000165406	ENST00000395769.6	gene_symbol	True	False	0.1952	False	True	False	False	False	True	True	True	True
+MC1R	ENSG00000258839	ENST00000555427.1	gene_symbol	True	False	0.1257	True	True	True	False	False	True	True	True	True
+ZNF706	ENSG00000120963	ENST00000518336.5	gene_symbol	True	False	1.331	False	True	True	False	False	False	True	True	True
+GPR18	ENSG00000125245	ENST00000397473.7	gene_symbol	True	False	0.74	True	True	True	False	False	True	True	True	True
+KIF17	ENSG00000117245	ENST00000400463.8	gene_symbol	True	True	0.3111	False	True	True	False	False	True	True	True	True
+GOSR1	ENSG00000108587	ENST00000467337.6	gene_symbol	False	True	0.02984	False	True	True	False	False	True	True	True	True
+CLIP4	ENSG00000115295	ENST00000401605.5	gene_symbol	True	False	0.2765	False	False	True	False	False	False	True	True	True
+ZBTB32	ENSG00000011590	ENST00000392197.7	gene_symbol	True	False	3.907	False	False	False	False	False	False	True	False	False
+RAB27B	ENSG00000041353	ENST00000592334.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+SYPL1	ENSG00000008282	ENST00000706299.1	gene_symbol	False	True	0.0145	False	True	True	True	False	True	True	True	True
+TPI1	ENSG00000111669	ENST00000613953.4	gene_symbol	True	True	1.075	True	False	True	False	False	False	True	True	True
+SOCS7	ENSG00000274211	ENST00000613678.5	gene_symbol	True	False	0.2671	False	True	False	False	False	True	True	True	True
+LYRM7	ENSG00000186687	ENST00000510516.5	gene_symbol	False	True	0.0129	False	False	True	False	False	True	True	True	True
+AOC1	ENSG00000002726	ENST00000493429.5	unobserved	False	False		True	True	True	False	False	False	False	True	False
+SERPINB6	ENSG00000124570	ENST00000380529.5	gene_symbol	True	True	0.2271	False	True	True	True	False	True	True	True	True
+SFT2D2	ENSG00000213064	ENST00000630869.1	gene_symbol	False	True	0.03425	False	True	True	False	False	True	True	True	True
+KIF5C	ENSG00000168280	ENST00000679129.1	gene_symbol	True	True	1.575	False	False	True	False	False	False	True	True	True
+LRRC8B	ENSG00000197147	ENST00000439853.6	gene_symbol	True	False	0.1424	False	True	True	False	False	True	True	True	True
+SHBG	ENSG00000129214	ENST00000575729.5	unobserved	False	False		True	True	True	False	False	False	False	True	False
+PDYN	ENSG00000101327	ENST00000651328.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+RAI14	ENSG00000039560	ENST00000506376.1	gene_symbol	True	False	0.4289	False	False	True	False	False	False	True	True	True
+STAT5B	ENSG00000173757	ENST00000415845.2	gene_symbol	False	True	0.04278	True	False	True	False	False	False	True	True	True
+DPYSL5	ENSG00000157851	ENST00000401478.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+PFKP	ENSG00000067057	ENST00000413079.1	gene_symbol	False	True	0.06946	True	False	True	False	False	True	True	True	True
+KCND3	ENSG00000171385	ENST00000315987.6	unobserved	False	False		True	True	True	False	False	False	False	True	False
+MBD2	ENSG00000134046	ENST00000583046.1	unobserved	False	False		True	False	True	False	False	False	False	True	False
+CAPZB	ENSG00000077549	ENST00000433834.5	gene_symbol	True	True	0.2831	True	False	True	False	False	True	True	True	True
+PLBD2	ENSG00000151176	ENST00000545182.6	gene_symbol	True	True	0.5706	False	True	True	False	True	False	True	True	True
+CYP51A1	ENSG00000001630	ENST00000450723.5	gene_symbol	True	True	0.1344	True	True	True	False	False	True	True	True	True
+BVES	ENSG00000112276	ENST00000446408.2	unobserved	False	False		False	True	False	False	False	False	False	True	False
+DHRS4L2	ENSG00000187630	ENST00000560276.1	unobserved	False	False		False	True	True	False	False	False	False	True	False
+RAB43	ENSG00000172780	ENST00000476465.5	gene_symbol	False	True	0.01959	True	False	True	False	False	True	True	True	True
+TNFAIP8L1	ENSG00000185361	ENST00000536716.1	gene_symbol	True	True	0.2482	False	False	True	False	False	False	True	True	True
+OXR1	ENSG00000164830	ENST00000442977.6	gene_symbol	True	True	0.118	False	False	True	False	False	False	True	True	True
+HSD11B1L	ENSG00000167733	ENST00000577257.5	gene_symbol	True	False	0.1109	False	True	False	False	True	False	True	True	True
+MMS22L	ENSG00000146263	ENST00000369251.6	gene_symbol	False	True	0.0293	False	False	True	False	False	False	True	True	True
+SLC36A1	ENSG00000123643	ENST00000520701.5	gene_symbol	False	True	0.06716	False	True	True	False	False	True	True	True	True
+PPP2R2C	ENSG00000074211	ENST00000506140.5	gene_symbol	False	True	0.04787	False	False	True	False	False	False	True	True	True
+NXT2	ENSG00000101888	ENST00000218004.5	gene_symbol	False	True	0.01852	False	False	True	False	False	False	True	True	True
+CA10	ENSG00000154975	ENST00000575097.1	unobserved	False	False		True	False	False	False	False	False	False	True	False
+TEAD2	ENSG00000074219	ENST00000377214.8	gene_symbol	True	False	3.376	True	False	True	False	False	False	True	True	True
+ALCAM	ENSG00000170017	ENST00000486979.6	gene_symbol	False	True	0.02701	False	True	True	True	False	True	True	True	True
+ANAPC11	ENSG00000141552	ENST00000392376.7	gene_symbol	True	False	0.135	False	False	True	False	False	False	True	True	True
+AFG2A	ENSG00000145375	ENST00000675612.1	gene_symbol	False	True	0.01604	False	False	True	False	False	False	True	True	True
+CD37	ENSG00000104894	ENST00000594743.1	gene_symbol	True	False	0.2591	False	True	True	True	False	True	True	True	True
+URI1	ENSG00000105176	ENST00000585655.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+OPRL1	ENSG00000125510	ENST00000349451.3	unobserved	False	False		True	True	True	False	False	False	False	True	False
+CNTN4	ENSG00000144619	ENST00000397459.6	unobserved	False	False		False	True	True	False	False	False	False	True	False
+BRI3BP	ENSG00000184992	ENST00000672415.1	unobserved	False	False		False	True	True	False	False	False	False	True	False
+NXPE1	ENSG00000095110	ENST00000536312.5	unobserved	False	False		False	True	False	False	False	False	False	True	False
+CCDC186	ENSG00000165813	ENST00000428953.1	gene_symbol	True	True	0.3773	False	False	True	False	False	False	True	True	True
+IL37	ENSG00000125571	ENST00000311328.2	unobserved	False	False		False	True	False	False	False	False	False	True	False
+ZBTB37	ENSG00000185278	ENST00000695459.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+RDH10	ENSG00000121039	ENST00000519380.1	gene_symbol	True	False	0.1592	False	True	True	False	False	True	True	True	True
+SELENOS	ENSG00000131871	ENST00000531964.5	gene_symbol	False	True	0.02788	True	True	True	False	False	True	True	True	True
+HYCC1	ENSG00000122591	ENST00000409763.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+ZFY	ENSG00000067646	ENST00000625061.3	unobserved	False	False		False	False	True	False	False	False	False	True	False
+DHFR2	ENSG00000178700	ENST00000496983.1	unobserved	False	False		True	False	True	False	False	False	False	True	False
+PPP2R2B	ENSG00000156475	ENST00000508545.6	unobserved	False	False		False	False	True	False	False	False	False	True	False
+IDE	ENSG00000119912	ENST00000496903.5	gene_symbol	False	True	0.01217	True	True	True	True	False	True	True	True	True
+CLDN12	ENSG00000157224	ENST00000416322.5	unobserved	False	False		False	True	True	False	False	False	False	True	False
+CREBBP	ENSG00000005339	ENST00000572134.1	gene_symbol	True	False	0.2461	True	False	True	False	False	False	True	True	True
+CAB39L	ENSG00000102547	ENST00000425242.5	gene_symbol	True	True	0.512	False	False	True	False	False	False	True	True	True
+LECT2	ENSG00000145826	ENST00000512872.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+MAOA	ENSG00000189221	ENST00000542639.6	gene_symbol	False	True	0.01896	True	True	True	False	False	True	True	True	True
+TM4SF20	ENSG00000168955	ENST00000449706.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+PROX1	ENSG00000117707	ENST00000435016.2	unobserved	False	False		False	False	True	False	False	False	False	True	False
+BAZ1A	ENSG00000198604	ENST00000358716.8	gene_symbol	True	False	0.7651	True	False	True	False	False	False	True	True	True
+TGFA	ENSG00000163235	ENST00000418333.6	unobserved	False	False		False	True	False	False	False	False	False	True	False
+GCNT2	ENSG00000111846	ENST00000410107.5	unobserved	False	False		False	True	True	False	False	False	False	True	False
+PIERCE2	ENSG00000261652	ENST00000570794.2	gene_symbol	False	True	0.0	True	False	False	False	False	False	True	True	True
+SMIM27	ENSG00000235453	ENST00000450093.3	unobserved	False	False		False	False	False	False	False	False	False	False	False
+RGR	ENSG00000148604	ENST00000497161.1	unobserved	False	False		True	True	False	False	False	False	False	True	False
+WNT3	ENSG00000108379	ENST00000706485.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+TMEM109	ENSG00000110108	ENST00000715796.1	gene_symbol	True	True	0.635	False	True	True	False	False	True	True	True	True
+ADAT1	ENSG00000065457	ENST00000307921.7	gene_symbol	True	False	0.143	False	False	True	False	False	False	True	True	True
+STAT4	ENSG00000138378	ENST00000358470.8	gene_symbol	False	True	0.08305	False	False	True	False	False	False	True	True	True
+PDE11A	ENSG00000128655	ENST00000409504.5	unobserved	False	False		True	False	True	False	False	False	False	True	False
+ZFPM2	ENSG00000169946	ENST00000520027.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+CD48	ENSG00000117091	ENST00000368045.3	unobserved	False	False		False	True	True	False	False	False	False	True	False
+TMEM144	ENSG00000164124	ENST00000505189.5	unobserved	False	False		False	True	False	False	False	False	False	True	False
+IAPP	ENSG00000121351	ENST00000539393.5	unobserved	False	False		True	True	True	False	False	False	False	True	False
+STK33	ENSG00000130413	ENST00000396672.5	gene_symbol	False	True	0.05992	True	False	True	False	False	False	True	True	True
+C10orf90	ENSG00000154493	ENST00000284694.11	gene_symbol	True	False	0.1497	False	False	True	False	False	False	True	True	True
+BNC1	ENSG00000169594	ENST00000569704.2	gene_symbol	True	False	0.1059	False	False	False	False	False	False	True	False	False
+ZEB1	ENSG00000148516	ENST00000542815.7	gene_symbol	True	False	0.423	False	False	True	False	False	False	True	True	True
+XIRP2	ENSG00000163092	ENST00000409043.5	unobserved	False	False		False	True	True	False	False	False	False	True	False
+NSA2	ENSG00000164346	ENST00000296802.9	unobserved	False	False		True	False	True	False	False	False	False	True	False
+FAM217B	ENSG00000196227	ENST00000358293.7	unobserved	False	False		False	False	True	False	False	False	False	True	False
+PI4KB	ENSG00000143393	ENST00000455060.5	unobserved	False	False		True	True	True	False	False	False	False	True	False
+AKAP12	ENSG00000131016	ENST00000359755.5	gene_symbol	True	True	0.1063	False	True	True	False	False	True	True	True	True
+KATNAL2	ENSG00000167216	ENST00000588433.6	gene_symbol	False	True	0.03017	False	False	True	False	False	False	True	True	True
+LRRC3B	ENSG00000179796	ENST00000456208.2	unobserved	False	False		False	True	False	False	False	False	False	True	False
+CYP11B1	ENSG00000160882	ENST00000517471.5	unobserved	False	False		True	True	True	False	False	False	False	True	False
+EEF1AKMT3	ENSG00000123427	ENST00000333012.5	gene_symbol	True	False	0.4257	True	False	False	False	False	False	True	True	True
+IGLL5	ENSG00000254709	ENST00000531372.1	unobserved	False	False		False	True	True	False	False	False	False	True	False
+TIPARP	ENSG00000163659	ENST00000481853.5	gene_symbol	True	False	0.2392	True	False	True	False	False	False	True	True	True
+WEE1	ENSG00000166483	ENST00000527848.1	unobserved	False	False		True	False	True	False	False	False	False	True	False
+KCNAB2	ENSG00000069424	ENST00000378097.6	unobserved	False	False		True	True	True	False	False	False	False	True	False
+PFDN6	ENSG00000204220	ENST00000374606.10	gene_symbol	True	True	0.124	True	False	True	False	False	False	True	True	True
+CDKN2A	ENSG00000147889	ENST00000479692.2	gene_symbol	True	False	0.1018	False	False	False	False	False	False	True	False	False
+KLHDC10	ENSG00000128607	ENST00000468226.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+OSGIN2	ENSG00000164823	ENST00000297438.6	gene_symbol	True	False	0.172	False	False	True	False	False	False	True	True	True
+DACH1	ENSG00000276644	ENST00000706275.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+KNSTRN	ENSG00000128944	ENST00000249776.13	gene_symbol	True	True	1.206	False	True	True	False	False	True	True	True	True
+KIF21B	ENSG00000116852	ENST00000360529.9	gene_symbol	True	False	0.9538	False	True	True	False	False	False	True	True	True
+GPR182	ENSG00000166856	ENST00000556850.1	unobserved	False	False		True	True	False	False	False	False	False	True	False
+ANKRD12	ENSG00000101745	ENST00000577992.1	gene_symbol	True	False	0.1801	False	False	True	False	False	False	True	True	True
+ARPP19	ENSG00000128989	ENST00000564163.5	gene_symbol	True	False	0.2181	False	False	True	False	False	False	True	True	True
+TNRC18	ENSG00000182095	ENST00000440081.2	gene_symbol	True	False	0.9548	False	False	True	False	False	True	True	True	True
+NBN	ENSG00000104320	ENST00000697292.1	unobserved	False	False		True	False	True	False	False	False	False	True	False
+ITPRID1	ENSG00000180347	ENST00000319386.7	unobserved	False	False		False	False	False	False	False	False	False	False	False
+SBDS	ENSG00000126524	ENST00000697897.1	gene_symbol	True	True	0.3907	False	False	True	False	False	False	True	True	True
+CHST8	ENSG00000124302	ENST00000262622.4	unobserved	False	False		False	True	False	False	False	False	False	True	False
+GDPGP1	ENSG00000183208	ENST00000558017.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+ERICH6B	ENSG00000165837	ENST00000298738.3	gene_symbol	True	False	0.217	False	False	True	False	False	False	True	True	True
+AKNA	ENSG00000106948	ENST00000307564.8	gene_symbol	True	False	0.7869	False	False	True	False	False	True	True	True	True
+NUB1	ENSG00000013374	ENST00000460712.1	gene_symbol	False	True	0.06743	True	False	True	False	False	False	True	True	True
+EDARADD	ENSG00000186197	ENST00000439430.5	unobserved	False	False		False	False	False	False	False	False	False	False	False
+RFFL	ENSG00000092871	ENST00000581039.1	gene_symbol	True	True	0.1266	False	True	True	False	False	True	True	True	True
+TIMM8B	ENSG00000150779	ENST00000541231.1	unobserved	False	False		False	True	True	False	False	False	False	True	False
+AHRR	ENSG00000063438	ENST00000510400.5	unobserved	False	False		False	False	False	False	False	False	False	False	False
+RGS4	ENSG00000117152	ENST00000527809.5	unobserved	False	False		True	True	True	False	False	False	False	True	False
+NRSN2	ENSG00000125841	ENST00000714404.1	unobserved	False	False		False	True	True	False	False	False	False	True	False
+EPC1	ENSG00000120616	ENST00000480402.1	unobserved	False	False		True	False	True	False	False	False	False	True	False
+GINS1	ENSG00000101003	ENST00000484893.2	unobserved	False	False		True	False	True	False	False	False	False	True	False
+THAP5	ENSG00000177683	ENST00000313516.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+STMN2	ENSG00000104435	ENST00000518491.1	unobserved	False	False		False	True	True	False	False	False	False	True	False
+CBLL1	ENSG00000105879	ENST00000222597.7	unobserved	False	False		False	False	True	False	False	False	False	True	False
+	ENSG00000260861	ENST00000566961.2	unobserved	False	False		False	False	False	False	False	False	False	False	False
+RET	ENSG00000165731	ENST00000684216.2	unobserved	False	False		True	True	True	False	False	False	False	True	False
+WT1	ENSG00000184937	ENST00000379079.8	unobserved	False	False		False	False	True	False	False	False	False	True	False
+EEF1E1	ENSG00000124802	ENST00000488226.2	gene_symbol	True	True	0.1148	True	False	True	False	False	False	True	True	True
+KRT86	ENSG00000170442	ENST00000423955.7	unobserved	False	False		False	False	True	False	False	False	False	True	False
+TMEM150C	ENSG00000249242	ENST00000515780.6	unobserved	False	False		False	True	True	False	False	False	False	True	False
+PEMT	ENSG00000133027	ENST00000395782.5	gene_symbol	False	True	0.02174	False	True	False	False	False	True	True	True	True
+NRG1	ENSG00000157168	ENST00000650980.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+GNPNAT1	ENSG00000100522	ENST00000557604.1	gene_symbol	False	True	0.06157	True	True	True	False	False	True	True	True	True
+ATXN7	ENSG00000163635	ENST00000522345.2	gene_symbol	True	False	0.1027	False	False	True	False	False	False	True	True	True
+FGF2	ENSG00000138685	ENST00000608478.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+SPAG1	ENSG00000104450	ENST00000520508.5	gene_symbol	False	True	0.01412	False	False	True	False	False	False	True	True	True
+IPP	ENSG00000197429	ENST00000359942.8	unobserved	False	False		True	False	True	False	False	False	False	True	False
+ACER3	ENSG00000078124	ENST00000533873.1	unobserved	False	False		True	True	False	False	False	False	False	True	False
+MDM4	ENSG00000198625	ENST00000444261.1	unobserved	False	False		True	False	True	False	False	False	False	True	False
+CDIN1	ENSG00000186073	ENST00000562489.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+MTMR9	ENSG00000104643	ENST00000526292.1	gene_symbol	False	True	0.05545	False	True	True	False	False	True	True	True	True
+MSMB	ENSG00000263639	ENST00000663171.1	gene_symbol	False	True	0.04639	False	True	False	False	True	False	True	True	True
+GJC1	ENSG00000182963	ENST00000330514.4	unobserved	False	False		False	True	True	False	False	False	False	True	False
+KLHL28	ENSG00000179454	ENST00000355081.3	unobserved	False	False		True	False	True	False	False	False	False	True	False
+AP1AR	ENSG00000138660	ENST00000512741.1	gene_symbol	True	False	0.1353	False	False	True	False	False	False	True	True	True
+SYNRG	ENSG00000275066	ENST00000621136.4	gene_symbol	False	True	0.03033	False	True	True	False	False	True	True	True	True
+GALNT8	ENSG00000130035	ENST00000535354.1	gene_symbol	True	False	0.933	False	True	False	False	False	True	True	True	True
+PAIP1	ENSG00000172239	ENST00000338972.8	gene_symbol	False	True	0.03168	False	True	True	False	False	False	True	True	True
+VTCN1	ENSG00000134258	ENST00000359008.8	unobserved	False	False		False	True	False	False	False	False	False	True	False
+FRMD1	ENSG00000153303	ENST00000440994.6	unobserved	False	False		False	False	False	False	False	False	False	False	False
+SNX31	ENSG00000174226	ENST00000428383.6	unobserved	False	False		False	False	False	False	False	False	False	False	False
+COLGALT2	ENSG00000198756	ENST00000367520.3	unobserved	False	False		False	True	False	False	False	False	False	True	False
+GTF2IRD2B	ENSG00000174428	ENST00000651028.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+TRIM69	ENSG00000185880	ENST00000329464.9	gene_symbol	False	True	0.06573	False	False	False	False	False	False	True	False	False
+NEDD1	ENSG00000139350	ENST00000557644.5	gene_symbol	True	True	0.12	False	False	True	False	False	False	True	True	True
+CREB1	ENSG00000118260	ENST00000448277.5	gene_symbol	True	False	0.1088	False	False	True	False	False	False	True	True	True
+ADTRP	ENSG00000111863	ENST00000506810.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+RGS6	ENSG00000182732	ENST00000406236.8	unobserved	False	False		False	True	True	False	False	False	False	True	False
+TRPS1	ENSG00000104447	ENST00000518018.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+RIMBP2	ENSG00000060709	ENST00000688340.1	unobserved	False	False		False	True	True	False	False	False	False	True	False
+CIMAP1B	ENSG00000177989	ENST00000329363.9	gene_symbol	True	True	0.6969	False	False	False	False	False	False	True	False	False
+TCEANC2	ENSG00000116205	ENST00000371331.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+CEP63	ENSG00000182923	ENST00000683190.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+RBFOX2	ENSG00000100320	ENST00000397303.6	unobserved	False	False		False	False	True	False	False	False	False	True	False
+C1orf226	ENSG00000239887	ENST00000426197.2	unobserved	False	False		False	False	True	False	False	False	False	True	False
+ZFP64	ENSG00000020256	ENST00000361387.6	unobserved	False	False		False	False	True	False	False	False	False	True	False
+TNRC6B	ENSG00000100354	ENST00000402203.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+ZNF2	ENSG00000275111	ENST00000617923.4	unobserved	False	False		False	True	True	False	False	False	False	True	False
+DUSP19	ENSG00000162999	ENST00000342619.10	unobserved	False	False		False	False	False	False	False	False	False	False	False
+ATF7IP	ENSG00000171681	ENST00000540793.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+GOLPH3L	ENSG00000143457	ENST00000427665.1	gene_symbol	False	True	0.03027	False	True	True	False	False	True	True	True	True
+RHBDD1	ENSG00000144468	ENST00000392062.7	unobserved	False	False		False	True	True	False	False	False	False	True	False
+MSRA	ENSG00000175806	ENST00000518255.5	gene_symbol	False	True	0.008602	False	False	True	False	False	True	True	True	True
+MDM1	ENSG00000111554	ENST00000303145.11	unobserved	False	False		False	False	True	False	False	False	False	True	False
+TLCD3A	ENSG00000167695	ENST00000577008.1	gene_symbol	False	True	0.0655	False	True	False	False	False	True	True	True	True
+PPP2R5D	ENSG00000112640	ENST00000461010.5	gene_symbol	False	True	0.06131	False	False	True	False	False	False	True	True	True
+CBX5	ENSG00000094916	ENST00000550411.5	gene_symbol	False	True	0.0763	False	False	True	False	False	False	True	True	True
+ZMYND11	ENSG00000015171	ENST00000558098.4	unobserved	False	False		False	False	True	False	False	False	False	True	False
+LY6G6C	ENSG00000204421	ENST00000495859.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+FAM78A	ENSG00000126882	ENST00000464831.1	gene_symbol	True	True	0.1182	False	False	True	False	False	False	True	True	True
+ILRUN	ENSG00000196821	ENST00000374021.1	gene_symbol	True	False	0.6373	False	False	True	False	False	False	True	True	True
+HMGA2	ENSG00000149948	ENST00000393577.7	unobserved	False	False		False	False	True	False	False	False	False	True	False
+MAP3K13	ENSG00000073803	ENST00000454237.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+VASH1	ENSG00000071246	ENST00000554237.1	gene_symbol	True	False	0.4352	True	True	True	False	False	False	True	True	True
+SHOX2	ENSG00000168779	ENST00000389589.8	gene_symbol	True	False	0.4552	False	False	False	False	False	False	True	False	False
+ANKRD44	ENSG00000065413	ENST00000424317.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+ANKRD30A	ENSG00000148513	ENST00000374660.7	unobserved	False	False		False	False	True	False	False	False	False	True	False
+LDB3	ENSG00000122367	ENST00000477489.1	unobserved	False	False		True	False	True	False	False	False	False	True	False
+PGAP4	ENSG00000165152	ENST00000374851.1	unobserved	False	False		False	True	True	False	False	False	False	True	False
+NAA38	ENSG00000183011	ENST00000333775.9	gene_symbol	True	False	3.709	True	False	True	False	False	False	True	True	True
+PIK3CG	ENSG00000105851	ENST00000440650.6	gene_symbol	True	False	0.1882	True	True	True	False	False	True	True	True	True
+HAUS6	ENSG00000147874	ENST00000415524.1	gene_symbol	True	True	0.129	False	False	True	False	False	False	True	True	True
+PGPEP1L	ENSG00000183571	ENST00000535714.2	unobserved	False	False		False	False	False	False	False	False	False	False	False
+CARF	ENSG00000138380	ENST00000428585.5	unobserved	False	False		False	False	False	False	False	False	False	False	False
+CAPSL	ENSG00000152611	ENST00000397367.6	unobserved	False	False		False	True	False	False	False	False	False	True	False
+ZNF514	ENSG00000144026	ENST00000447814.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+RDH8	ENSG00000080511	ENST00000587782.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+SANBR	ENSG00000162929	ENST00000295031.9	unobserved	False	False		False	False	True	False	False	False	False	True	False
+HIPK1	ENSG00000163349	ENST00000369559.8	gene_symbol	True	False	0.9262	True	False	True	False	False	False	True	True	True
+LIN54	ENSG00000189308	ENST00000505397.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+CD24	ENSG00000272398	ENST00000619869.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+DAZ1	ENSG00000188120	ENST00000405239.6	unobserved	False	False		False	False	True	False	False	False	False	True	False
+ASAP1	ENSG00000153317	ENST00000519483.5	gene_symbol	True	False	0.5922	False	True	True	False	False	True	True	True	True
+AKAP6	ENSG00000151320	ENST00000554740.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+DEPDC7	ENSG00000121690	ENST00000311388.7	gene_symbol	True	False	0.5288	False	False	True	False	False	False	True	True	True
+PAIP2	ENSG00000120727	ENST00000510080.1	gene_symbol	True	False	0.3311	False	False	True	False	False	False	True	True	True
+RGPD6	ENSG00000183054	ENST00000329516.8	unobserved	False	False		False	False	False	False	False	False	False	False	False
+MAP3K9	ENSG00000006432	ENST00000553414.5	gene_symbol	True	False	0.1068	True	False	True	False	False	False	True	True	True
+MZT2B	ENSG00000152082	ENST00000425361.5	gene_symbol	True	False	0.25	False	False	True	False	False	False	True	True	True
+UNC45B	ENSG00000141161	ENST00000591048.2	unobserved	False	False		False	False	False	False	False	False	False	False	False
+MB	ENSG00000198125	ENST00000447607.5	unobserved	False	False		True	False	True	False	False	False	False	True	False
+ATF5	ENSG00000169136	ENST00000596658.1	gene_symbol	True	False	1.941	False	False	True	False	False	False	True	True	True
+DAZ3	ENSG00000187191	ENST00000446723.4	unobserved	False	False		False	False	True	False	False	False	False	True	False
+NODAL	ENSG00000156574	ENST00000414871.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+SUFU	ENSG00000107882	ENST00000369899.6	gene_symbol	True	False	0.1224	True	False	True	False	False	False	True	True	True
+FICD	ENSG00000198855	ENST00000549641.1	gene_symbol	True	False	0.3238	True	True	False	False	False	True	True	True	True
+SAMD8	ENSG00000156671	ENST00000671730.1	unobserved	False	False		True	True	True	False	False	False	False	True	False
+GEMIN7	ENSG00000142252	ENST00000270257.9	unobserved	False	False		False	False	False	False	False	False	False	False	False
+PKNOX2	ENSG00000165495	ENST00000531212.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+NRIP3	ENSG00000175352	ENST00000525100.1	gene_symbol	True	False	0.1093	False	False	False	False	False	False	True	False	False
+COA4	ENSG00000181924	ENST00000545127.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+LRRC7	ENSG00000033122	ENST00000415775.2	unobserved	False	False		False	False	False	False	False	False	False	False	False
+C19orf81	ENSG00000235034	ENST00000458538.1	unobserved	False	False		False	False	False	False	False	False	False	False	False
+BOLA2B	ENSG00000169627	ENST00000305321.4	unobserved	False	False		False	False	True	False	False	False	False	True	False
+PTPRN2	ENSG00000155093	ENST00000648371.1	unobserved	False	False		False	True	True	False	False	False	False	True	False
+TMC7	ENSG00000170537	ENST00000569532.5	unobserved	False	False		False	True	True	False	False	False	False	True	False
+PDE1C	ENSG00000154678	ENST00000396182.6	unobserved	False	False		True	False	True	False	False	False	False	True	False
+TBC1D3B	ENSG00000274808	ENST00000611257.5	unobserved	False	False		False	True	True	False	False	False	False	True	False
+FAM178B	ENSG00000168754	ENST00000490605.3	gene_symbol	True	False	0.101	False	False	True	False	False	False	True	True	True
+GALNT15	ENSG00000131386	ENST00000437509.3	unobserved	False	False		False	True	False	False	False	False	False	True	False
+RFX8	ENSG00000196460	ENST00000646893.2	unobserved	False	False		False	False	False	False	False	False	False	False	False
+TMEM176B	ENSG00000106565	ENST00000450753.2	unobserved	False	False		False	True	True	False	False	False	False	True	False
+EGR3	ENSG00000179388	ENST00000522910.1	gene_symbol	True	False	2.322	False	False	False	False	False	False	True	False	False
+FAM72A	ENSG00000196550	ENST00000431655.2	unobserved	False	False		False	True	True	False	False	False	False	True	False
+KIAA0753	ENSG00000198920	ENST00000576281.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+UHRF1	ENSG00000276043	ENST00000612630.4	unobserved	False	False		True	False	True	False	False	False	False	True	False
+CMC4	ENSG00000182712	ENST00000369479.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+BEND3	ENSG00000178409	ENST00000429433.3	unobserved	False	False		False	False	True	False	False	False	False	True	False
+C5orf46	ENSG00000178776	ENST00000318315.5	unobserved	False	False		False	True	False	False	False	False	False	True	False
+LAMP3	ENSG00000078081	ENST00000466939.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+GTF2IRD2	ENSG00000196275	ENST00000651129.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+ANKRD36	ENSG00000135976	ENST00000420699.9	gene_symbol	True	False	0.3061	False	False	True	False	False	False	True	True	True
+HAS3	ENSG00000103044	ENST00000219322.7	unobserved	False	False		False	True	True	False	False	False	False	True	False
+ZNF782	ENSG00000196597	ENST00000535338.5	gene_symbol	True	False	0.2085	False	False	True	False	False	False	True	True	True
+ZCCHC14	ENSG00000140948	ENST00000561928.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+RIC1	ENSG00000107036	ENST00000251879.10	unobserved	False	False		False	False	True	False	False	False	False	True	False
+ZNF177	ENSG00000188629	ENST00000590616.2	unobserved	False	False		False	False	True	False	False	False	False	True	False
+SOSTDC1	ENSG00000171243	ENST00000396652.1	unobserved	False	False		False	True	False	False	False	False	False	True	False
+RIMS3	ENSG00000117016	ENST00000372683.1	unobserved	False	False		False	False	True	False	False	False	False	True	False
+WDR89	ENSG00000140006	ENST00000267522.7	unobserved	False	False		False	False	True	False	False	False	False	True	False
+FSD1L	ENSG00000106701	ENST00000481272.6	unobserved	False	False		False	True	True	False	False	False	False	True	False
+CFAP144	ENSG00000186973	ENST00000409396.5	unobserved	False	False		True	False	False	False	False	False	False	True	False
+MGAT4C	ENSG00000182050	ENST00000620241.5	unobserved	False	False		False	True	False	False	False	False	False	True	False
+SGO1	ENSG00000129810	ENST00000421451.5	unobserved	False	False		False	False	True	False	False	False	False	True	False
+DUSP4	ENSG00000120875	ENST00000240101.2	unobserved	False	False		False	False	True	False	False	False	False	True	False
+ZKSCAN7	ENSG00000196345	ENST00000341840.7	unobserved	False	False		False	False	True	False	False	False	False	True	False
+DBNDD2	ENSG00000244274	ENST00000357275.6	unobserved	False	False		False	False	False	False	False	False	False	False	False
+LHX6	ENSG00000106852	ENST00000482062.1	gene_symbol	True	False	0.1173	False	False	False	False	False	False	True	False	False
+ATOSB	ENSG00000005238	ENST00000605244.5	unobserved	False	False		False	False	False	False	False	False	False	False	False
+MYL11	ENSG00000180209	ENST00000568749.5	unobserved	False	False		False	False	False	False	False	False	False	False	False

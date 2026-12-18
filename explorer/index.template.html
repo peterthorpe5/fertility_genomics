@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sperm multi-omics | Genes, transcripts and tissue expression</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:DM;src:url(data:font/ttf;base64,@@REG@@);font-display:swap}
+@font-face{font-family:DM;src:url(data:font/ttf;base64,@@BOLD@@);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#153345;background:#f4f7f8;font:14px/1.43 DM,Arial,sans-serif;display:flex;height:100vh;height:100dvh;flex-direction:column;font-variant-numeric:tabular-nums}
+header{background:#102e42;color:white}
+.head,main{width:min(94%,1600px);margin:auto}
+.head,nav,.row,.tools,.line,.jump{display:flex;align-items:center}
+.head{gap:42px;min-height:64px}
+.brand{font-size:21px;letter-spacing:-.7px;font-weight:700;display:flex;gap:10px;align-items:center}
+button,input,select{color:inherit;font:inherit;border:1px solid #cedce1;background:white;min-height:36px;border-radius:7px;padding:7px 12px}
+button,select{cursor:pointer}
+button{font-weight:700;line-height:1.25}
+button:hover{background:#e8f6f4;color:#055549}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #36a8e8;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+nav{align-self:stretch;gap:14px}
+nav button{color:#d2e0ea;border:0;border-radius:0;background:none;height:100%;border-bottom:3px solid transparent;padding-top:10px;font-size:15px}
+nav button.active{color:#a0f2d8;border-color:#83e9c8}
+nav button:hover{background:#213e52;color:white}
+#examples{margin-left:auto;background:#213f53;color:white;border-color:#4e6575}
+iframe,main{width:100%;border:0;flex:1;min-height:0;overflow:auto}
+iframe{display:block}
+[hidden]{display:none!important}
+article{width:min(94%,1500px);margin:26px auto 52px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px;line-height:1.2}
+h2{font-size:20px;letter-spacing:-.5px}h3{font-size:16px}
+p,small,summary{color:#526a7a}summary{font-weight:bold;cursor:pointer}
+.row{justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tools,.jump{gap:8px;flex-wrap:wrap}
+.tools{margin:19px 0 10px;align-items:end}
+.tools label{display:grid;gap:4px;font-size:13px;color:#415c6a}
+.tools select,.tools input{font-size:14px;color:#142e42;max-width:100%;min-width:0}
+input{width:200px}
+#total{font-weight:bold;color:#007567}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);margin:17px 0 18px;gap:12px}
+.cards>button{display:flex;text-align:left;align-items:center;gap:15px;padding:14px 18px;white-space:normal;font-size:14px;line-height:1.4}
+.cards b{font-size:30px;color:#00796b;letter-spacing:-1px}
+.cards .on{background:#e7f6f0;border-color:#49aa90}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin:10px 0 16px}
+.box{border:1px solid #d7e2e7;border-radius:12px;background:white;min-width:0;overflow:hidden}
+#detail{padding:19px 22px}
+#detail p{margin:6px 0 12px}
+.scroll{overflow:auto;max-height:660px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:13px;white-space:nowrap}
+th{position:sticky;top:0;color:#496071;background:#edf3f6}
+td,th{padding:9px 11px;border-bottom:1px solid #e4eaed}
+tr:hover td,tr.selected{background:#e5f5ef}
+th:first-child,td:first-child{text-align:left}
+td button{color:#075f60;background:none;border:0;min-height:28px;padding:3px}
+.primary{color:white;background:#087667;border-color:#087667}
+.line{display:grid;grid-template-columns:minmax(110px,1fr) 2fr 54px;gap:12px;margin-top:7px;font-size:13px}
+.line strong{text-align:right}
+.line div{height:10px;background:#edf2f4;border-radius:3px}
+.line i{display:block;height:100%;border-radius:3px;background:#6c7da6}
+.line i.focus{background:#018472}
+.block{border-top:1px solid #dce6ea;padding-top:14px;margin-top:16px}
+details{margin-top:14px;line-height:1.6}
+a{color:#006e61;word-break:break-word}
+#list tr{cursor:pointer}
+#detail .label{font-size:12px;color:#5b6d78;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+#bars{max-height:270px;overflow-y:auto;padding-right:10px}
+@media(max-width:950px){.head{gap:8px;flex-wrap:wrap;padding-top:8px}.brand{font-size:18px}nav{order:3;flex-basis:100%;gap:5px}nav button{min-height:41px;font-size:14px;padding-inline:8px}#examples{font-size:12px;max-width:144px}.grid{grid-template-columns:1fr}.cards{gap:5px}.cards>button{display:block;padding:9px;font-size:12px}.cards b{display:block;font-size:25px}#detail{grid-row:1}.scroll{max-height:420px}.box{max-width:100%}.tools label{max-width:100%}.line{gap:5px}.tools input{width:100%}h1{font-size:26px}}
+@media(max-width:400px){#examples{max-width:112px}.brand{font-size:16px;gap:5px}nav button{font-size:13px;padding:6px}.head{gap:5px}}
+@@ATLAS_CSS@@
+</style></head>
+<body>
+<header><div class="head"><div class="brand">
+<svg width="32" height="33" viewBox="0 0 37 37" aria-hidden="true"><path d="M2 29C14 29 12 8 25 9M3 11C12 11 15 28 28 26" fill="none" stroke="#91efcd" stroke-width="2.3"/><ellipse cx="28" cy="9" rx="6" ry="3.7" fill="#91efcd" transform="rotate(-18 28 9)"/><ellipse cx="30" cy="26" rx="5.5" ry="3.5" fill="white" transform="rotate(-13 30 26)"/></svg>Sperm multi-omics</div>
+<nav aria-label="Study views"><button data-tab="genes" class="active" aria-pressed="true">Genes</button><button data-tab="tx" aria-pressed="false">Transcripts</button><button data-tab="compare" aria-pressed="false">Compare evidence</button><button data-tab="genome" aria-pressed="false">Genome</button><button data-tab="iso" aria-pressed="false">Isoforms</button></nav>
+<select id="examples" aria-label="Explore a worked example"><option value="">Try an example</option><option>CAPZB</option><option>PPP1CC</option><option>PRDX4</option><option>PFKP</option><option>NXT2</option><option>BRD8</option><option>NDRG3</option><option>C2orf74</option></select>
+</div></header>
+<iframe id="genes" title="Gene rankings and tissue expression"></iframe><iframe id="tx" hidden title="Transcript rankings and peptide evidence"></iframe>
+<main id="compare" hidden>
+<article><div class="row"><div><h1>What does transcript usage add?</h1>
+<p>Compare the same genes across both sperm assays, then check the transcript pattern in a second tissue collection.</p></div><button id="export" class="primary">Export comparison TSV</button></div>
+<div class="tools">
+<label>Sperm RNA cut-off<select id="limit"><option value="0.1">&gt; 0.1 TPM</option><option value="0.5">&gt; 0.5 TPM</option><option value="1">&gt; 1 TPM</option></select></label>
+<label>Comparison group<select id="group"><option value="same">Both measures peak elsewhere</option><option value="out">Outside the gene core</option><option value="dual">Both sperm assays</option><option value="in">Inside the gene core</option><option value="mixed">Measures disagree</option><option value="all">All 371 transcripts</option><option value="pep">Distinguishing peptides</option></select></label>
+<label>Human Protein Atlas (HPA)<select id="rule"><option value="">Any outcome</option><option value="pass">Meets all usage criteria</option><option value="top">Highest share in testis</option><option value="fail">Below one or more cut-offs</option><option value="na">No matched transcript</option></select></label>
+<label>Search within group<input id="query" type="search" placeholder="Gene or Ensembl ID"></label><button id="reset">Reset</button></div>
+<p id="narrative"></p>
+<div class="cards" id="summary"></div>
+<div class="row"><span id="total" aria-live="polite"></span><small>Choose a row to inspect the tissue measurements. Scores in the other tabs do not change these groups.</small></div>
+<div class="grid"><div class="box scroll">
+<table><thead><tr><th>Gene</th><th>GTEx share</th><th>HPA share</th><th>HPA criteria</th><th>Sperm TPM</th></tr></thead><tbody id="list"></tbody></table></div>
+<div id="detail" class="box"></div></div>
+<details class="box" style="padding:15px"><summary>How to read this comparison</summary>
+<p>Transcript usage is the percentage of a gene’s RNA contributed by one transcript in a sample. We compare the median percentage in the testis with the largest median across all other tissues. For example, 30% in the testis and a maximum of 6% elsewhere gives a fivefold contrast. A transcript can have high usage even in a gene expressed more strongly elsewhere.</p>
+<p>The gene core requires both public sperm measurements and the highest median gene expression in the testis. We also estimated the gene total by adding transcript abundances within each sample. The narrowest comparison includes candidates for which neither measure peaks in the testis. The cards refer to the full comparison at the selected threshold, before search and HPA filters. The all-transcript and peptide groups are fixed independently of the sperm RNA cut-off.</p>
+<p>We looked for the same gene and transcript IDs in 186 HPA samples across 40 tissues. The four expression criteria are a median testis abundance of at least 1 transcript per million (TPM), a median share of at least 25%, at least twice the largest other tissue share and a rank in the first three for the gene. The ratio calculation includes 10⁻⁸ in each term. This check concerns RNA in tissue. Protein evidence is separate. All 16 distinguishing peptide sequences were also searched against GENCODE v47, including a search treating I and L as equivalent. Sequence matches alone cannot confirm an intact protein.</p>
+<p>All analysis runs on your device. Gene and transcript exports include the active ranking weights. The comparison export contains the filtered rows with the comparison settings. Missing values are blank. Public sources include GTEx v11, GSE40181, PXD037531, GENCODE v43 and v47, and the <a target="_blank" rel="noopener" href="https://www.proteinatlas.org/humanproteome/tissue/data#hpa_tissue_samples_rna">Human Protein Atlas v26 tissue series</a> (TPM subset and derived summaries, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>). Uhlén et al. (2015), <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1260419">Science 347, 1260419</a>.</p></details>
+</article></main>
+@@ATLAS_HTML@@
+<script id="atlasData" type="application/octet-stream">@@ATLAS_DATA@@</script>
+<noscript>Open this file in a current browser with JavaScript enabled.</noscript>
+<script>
+"use strict";
+const data=@@STUDY@@, $=id=>document.getElementById(id), rows=data.items;
+const html={genes:@@genes@@,tx:@@tx@@};
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=x=>x==null?"—":(+x*100).toFixed(1)+"%";
+const num=x=>x==null?"—":(+x).toLocaleString("en-GB",{maximumSignificantDigits:4});
+const selectedTabs=[...document.querySelectorAll("button[data-tab]")];
+let active=rows.find(r=>r.symbol==="CAPZB").gene_id, visible=[];
+@@ATLAS_JS@@
+let currentTab="genes";
+function switchTab(tab,id){
+  if(tab==="genome"||tab==="iso"){
+    if(!id){
+      if(["genome","iso"].includes(currentTab))id=atlas.id(currentTab);
+      else if(currentTab==="compare")id=active;
+      else id=$(currentTab).contentWindow.studySelection?.();
+    }
+    atlas.open(tab,id);
+  }
+  currentTab=tab;
+  for(const b of selectedTabs){const on=b.dataset.tab===tab;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);$(b.dataset.tab).hidden=!on}
+  if(tab==="compare"){draw();return}
+  if(tab==="genome"||tab==="iso")return;
+  const frame=$(tab);
+  if(!frame.hasAttribute("srcdoc"))frame.srcdoc=html[tab];
+  if(id){
+    const open=()=>frame.contentWindow.locateGene(id);
+    if(frame.contentWindow.locateGene)open();else frame.addEventListener("load",open,{once:true});
+  }
+  requestAnimationFrame(()=>frame.contentWindow.dispatchEvent(new Event("resize")));
+}
+function compareGene(id){
+  if(!rows.some(r=>r.gene_id===id))return;
+  active=id;$("rule").value="";$("group").value="all";$("query").value="";switchTab("compare");
+  $("compare").scrollTop=0;$("list").parentNode.parentNode.scrollTop=0;
+}
+function draw(){
+  const limit=+$("limit").value, group=$("group").value, rule=$("rule").value;
+  const q=$("query").value.trim().toUpperCase(), dual=rows.filter(r=>r.pxd037531&&+r.sperm_tpm>limit);
+  const groups={dual,all:rows,pep:rows.filter(r=>+r.within_gene_peptides>0),in:dual.filter(r=>r.in_core),
+    out:dual.filter(r=>!r.in_core),same:dual.filter(r=>r.concordant_missed),mixed:dual.filter(r=>r.sum_top!==r.gtex_top)};
+  const cut=data.sensitivity.find(r=>+r.sperm_tpm_gt===limit);
+  $("narrative").textContent="At this cut-off "+cut.core+" genes meet the gene screen. Of the "+dual.length+" transcript candidates with both sperm signals, "+groups.in.length+" are already in that core.";
+  $("summary").innerHTML=[["dual","with both sperm signals"],["out","outside the gene core"],["same","with both gene estimates peaking elsewhere"]].map(([key,label])=>'<button data-group="'+key+'" class="'+(group===key?"on":"")+'"><b>'+groups[key].length+'</b>'+label+'</button>').join("");
+  visible=groups[group].filter(r=>(!rule||({pass:r.hpa_pass,top:r.hpa_testis_has_max_share,fail:r.hpa_pass===false,na:!r.hpa_matched})[rule])&&[r.symbol,r.transcript,r.gene_id].join(" ").toUpperCase().includes(q)).sort((a,b)=>a.symbol.localeCompare(b.symbol,"en"));
+  if(!visible.some(r=>r.gene_id===active))active=visible[0]?.gene_id;
+  $("export").disabled=!visible.length;
+  const tested=visible.filter(r=>r.hpa_matched);
+  $("total").textContent=visible.length+" shown  ·  "+tested.filter(r=>r.hpa_pass).length+" of "+tested.length+" assessed meet all HPA criteria";
+  $("list").innerHTML=visible.map(r=>'<tr class="'+(r.gene_id===active?"selected":"")+'" data-id="'+esc(r.gene_id)+'"><td><button>'+esc(r.symbol)+'</button></td><td>'+pct(r.gtex_share)+'</td><td>'+pct(r.hpa_testis_share)+'</td><td>'+(r.hpa_matched?r.hpa_pass?"Met":"Below":"Unassessed")+'</td><td>'+num(r.sperm_tpm)+'</td></tr>').join("");
+  detail();
+}
+function detail(){
+  const r=visible.find(v=>v.gene_id===active), box=$("detail");
+  if(!r){box.innerHTML="<h2>No matches</h2><p>Choose a broader group or reset the comparison.</p>";return}
+  const profile=data.profile[active]||[], tests=data.peptides.filter(p=>p.transcript===r.transcript);
+  const gene=r.gtex_testis==null?"No whole-gene median is available.":"Whole-gene expression in testis was "+num(r.gtex_testis)+" TPM. The highest value elsewhere was "+num(r.gtex_other)+" TPM ("+esc(r.gtex_other_name)+").";
+  const line=(label,val,focus=false)=>'<div class="line"><span>'+esc(label)+'</span><div><i class="'+(focus?"focus":"")+'" style="width:'+100*val+'%"></i></div><strong>'+pct(val)+'</strong></div>';
+  const status=!r.hpa_matched?"No matched transcript in HPA.":(r.hpa_pass?"Met all four RNA criteria.":"Below one or more RNA thresholds.")+" "+(r.identical_exons?"The annotated exon boundaries agree across releases.":"The exon models differ across releases.");
+  box.innerHTML='<div class="label">Selected transcript</div><div class="row"><h2>'+esc(r.symbol)+'</h2><small>'+esc(r.transcript)+'</small></div><p>'+gene+' The corresponding sums of transcript TPM were '+num(r.sum_testis)+' and '+num(r.sum_other)+'.</p><div class="jump"><button id="jumpG" '+(!(r.rna||r.pxd037531)?"disabled":"")+'>Open gene</button><button id="jumpT">Open transcript</button><button id="jumpL">Genome</button><button class="primary" id="jumpI">Isoforms</button></div><div class="block"><h3>Median share of the gene’s RNA</h3>'+line("GTEx testis",r.gtex_share,true)+line("GTEx highest other",r.gtex_other_share)+(r.hpa_matched?line("HPA testis",r.hpa_testis_share,true)+line("HPA highest other",r.hpa_other_max_share):"")+'<p>'+status+'</p></div>'+(r.hpa_matched?'<div class="row block"><h3>Human Protein Atlas · tissue RNA</h3><button id="profile">Tissues TSV</button></div><p>Abundance in testis was '+num(r.hpa_testis_tpm)+' TPM. This transcript ranked '+r.hpa_rank+' for usage. The number in brackets is the sample count.</p><div id="bars">'+[...profile].sort((a,b)=>b[2]-a[2]).map(p=>line(p[0]+" ("+p[1]+")",p[2],p[0]==="testis")).join("")+'</div>':"")+(tests.length?'<details><summary>Distinguishing peptide sequences ('+tests.length+')</summary>'+tests.map(t=>'<p style="overflow-wrap:anywhere">'+esc(t.peptide)+' · '+t.il_transcripts+' matching translation in v47 with I/L treated alike</p>').join("")+'</details>':"");
+  const notes={
+    CAPZB:["The predicted 301 amino acids match RefSeq NP_001269091.1 exactly. Soda and colleagues described this form of actin capping protein β3 in human sperm. The two peptides are adjacent. The sperm RNA value falls below the 0.5 TPM threshold.","10.1093/humrep/dew353","Soda et al. (2017)"],
+    PPP1CC:["The selected transcript encodes PP1γ2. Its human and mouse sequences agree at 335 of 337 positions. The single distinguishing peptide spans one difference. The mouse replacement experiment tested motility and fertility.","10.1530/REP-24-0256","Dey et al. (2025)"],
+    PRDX4:["The 185 residues match the start of a 257-residue prediction. All five peptides occur in both forms, so they cannot resolve the full protein length. The mouse and human observations are distinct.","10.1074/jbc.M111.257220","Yim et al. (2011)"],
+    PFKP:["The HPA testis share was highest, but the ratio to pancreas was 1.98. This falls just below the twofold rule. Use the tissue profile to inspect the values."]};
+  if(notes[r.symbol]){
+    const [message,doi,citation]=notes[r.symbol];
+    const note=document.createElement("p");note.id="sequence-note";
+    note.innerHTML='<strong>Interpretation</strong> '+esc(message)+(doi?' <a href="https://doi.org/'+doi+'" target="_blank" rel="noopener noreferrer">'+citation+'</a>':'');
+    box.append(note);
+  }
+  $("jumpL").onclick=()=>switchTab("genome",active);$("jumpI").onclick=()=>switchTab("iso",active);
+  $("jumpG").onclick=()=>switchTab("genes",active);$("jumpT").onclick=()=>switchTab("tx",active);
+  if($("profile"))$("profile").onclick=()=>download(r.symbol+"_HPA.tsv",profile.map(a=>({transcript:r.transcript,tissue:a[0],samples:a[1],median_share:a[2],median_tpm:a[3]})));
+}
+function download(name,items){
+  if(!items.length)return;
+  const cols=Object.keys(items[0]),text=[cols.join("\t"),...items.map(x=>cols.map(k=>x[k]??"").join("\t"))].join("\n")+"\n";
+  const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([text],{type:"text/tab-separated-values;charset=utf-8"}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+selectedTabs.forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$("examples").onchange=e=>{const r=rows.find(r=>r.symbol===e.target.value);if(r){if(["genome","iso"].includes(currentTab))switchTab(currentTab,r.gene_id);else compareGene(r.gene_id)}e.target.value=""};
+$("summary").onclick=e=>{const b=e.target.closest("[data-group]");if(b){$("group").value=b.dataset.group;$("rule").value="";$("query").value="";draw()}};
+$("list").onclick=e=>{const tr=e.target.closest("tr");if(tr){active=tr.dataset.id;for(const cell of $("list").children)cell.classList.toggle("selected",cell===tr);detail();if(innerWidth<=950)$("detail").scrollIntoView({block:"start"})}};
+["limit","group","rule","query"].forEach(id=>$(id).oninput=()=>{draw();document.querySelector(".scroll").scrollTop=0});
+$("reset").onclick=()=>{for(const id of ["limit","group","rule"])$(id).selectedIndex=0;$("query").value="";active=rows.find(r=>r.symbol==="CAPZB").gene_id;draw()};
+$("export").onclick=()=>download("sperm_comparison.tsv",visible.map(r=>({...r,selected_cutoff_gt:$("limit").value,comparison_group:$("group").value,hpa_filter:$("rule").value,dual_at_cutoff:r.pxd037531&&+r.sperm_tpm>+$("limit").value,core_at_cutoff:r.in_core&&+r.sperm_tpm>+$("limit").value})));
+switchTab("genes");
+</script></body></html>

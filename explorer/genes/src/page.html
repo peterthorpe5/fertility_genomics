@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6f7">
+<title>Sperm genomics | Target explorer</title>
+<link rel="icon" href="data:,">
+<style>@@CSS@@</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-row">
+  <div class="wordmark"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true">
+    <rect width="40" height="40" rx="12" fill="#103e47"/>
+    <path d="M7 28C12 33 18 25 17 20S22 11 26 12" fill="none" stroke="#7de1bb" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="28" cy="11" rx="5.9" ry="3.7" transform="rotate(-24 28 11)" fill="#7de1bb"/>
+    <path d="M11 14C17 7 22 20 22 24S28 30 33 26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="11" cy="14" rx="4.7" ry="3.3" transform="rotate(-46 11 14)" fill="#fff"/>
+  </svg>Sperm genomics</div>
+  <nav aria-label="Dataset">
+    <button id="genes" aria-pressed="true">Genes</button>
+    <button id="transcripts" aria-pressed="false">Transcripts</button>
+  </nav>
+  <div class="actions">
+    <button class="plain" id="guide" title="How to use the explorer"><span data-icon="help"></span><span>Guide</span></button>
+    <button class="weightBtn" id="adjust" aria-controls="sidebar"><span data-icon="weights"></span>Score weights<span class="editFlag" hidden>Edited</span></button>
+    <button class="primary" id="export" title="Export all matching results, scores, settings and expression to Excel"><span data-icon="download"></span><span id="exportLabel">Export Excel</span></button>
+  </div>
+</div></header>
+<noscript>This interactive file needs JavaScript. Open the downloaded HTML in a browser with JavaScript enabled.</noscript>
+<div id="notice" role="alert" hidden></div>
+<main class="wrap">
+  <div class="intro">
+    <h1>Sperm genes</h1>
+    <div class="controls">
+      <label class="selector"><span class="sr">Candidate set</span><select id="cohort"></select></label>
+      <label class="search"><span data-icon="search"></span><input id="query" type="search" aria-label="Search the selected set" placeholder="Search gene, name or ID" autocomplete="off" spellcheck="false"></label>
+      <button id="filters" class="border"><span data-icon="filter"></span><span id="filterCount">Filters</span></button>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="card" tabindex="-1" id="sidebar" aria-label="Scoring options">
+      <div class="side-title"><h2><span data-icon="weights"></span>Score weights</h2><button class="link" id="reset" title="Restore manuscript weights"><span data-icon="undo"></span>Reset</button></div>
+      <div class="wtExplain" id="wtExplain">Move a slider to change the ranking. Your candidate set stays the same.</div>
+      <div id="locationSetting">
+        <div class="wh-switch"><label for="useLocation">Use localisation</label><span id="localisationTip"></span>
+          <label class="toggle"><input type="checkbox" role="switch" id="useLocation" aria-label="Use localisation" checked><span></span></label>
+        </div>
+        <p id="locationHelp"></p>
+      </div>
+      <div id="sliders"></div>
+      <div class="aside-foot"><button id="methods" class="link"><span data-icon="info"></span>How the score works</button></div>
+    </aside>
+    <div id="workspace">
+      <div class="grid">
+        <section class="card plot">
+          <div class="plot-head"><h2 id="plotHeading">Expression</h2>
+            <div class="plot-tools"><select id="plotMode" class="compact" aria-label="Plot type"></select>
+            <button id="savePlot" class="icon" title="Save plot as PNG" aria-label="Save plot as PNG"><span data-icon="download"></span></button></div>
+          </div>
+          <div class="legend" id="legend"></div>
+          <div id="canvasBox"><canvas id="scatter" aria-label="Expression plot. Use the candidate table for keyboard selection."></canvas><div id="tip" hidden></div></div>
+          <div class="plot-caption"><span id="plotNote"></span><span id="plotted"></span></div>
+        </section>
+        <section class="card detail" aria-label="Selected candidate">
+          <div id="geneHead"></div>
+          <div class="subtabs" id="tabs">
+            <button data-tab="expression" aria-pressed="true">Expression</button>
+            <button data-tab="points" aria-pressed="false">Score breakdown</button>
+            <button data-tab="evidence" aria-pressed="false">Evidence</button>
+          </div>
+          <div id="profile"></div>
+        </section>
+      </div>
+      <div class="card ranking">
+        <div class="table-head">
+          <div><h2>Candidate ranking <span id="total" aria-live="polite"></span></h2>
+            <p id="rankNote"></p></div>
+          <div class="rank-actions"><button id="clear" class="link" hidden>Clear filters</button><button id="heat" class="border small" title="Compare tissue expression for the first ten matching genes"><span data-icon="grid"></span>Heatmap</button><button id="locate" class="border small" title="Show the selected candidate in the table"><span data-icon="locate"></span><span id="locateName">Find row</span></button></div>
+        </div>
+        <div class="table-holder"><table id="rankTable"><thead></thead><tbody></tbody></table></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+      <footer><span>GTEx v11 &nbsp; / &nbsp; GSE40181 &nbsp; / &nbsp; PXD037531</span>
+        <button class="link" id="sourceInfo"><span data-icon="info"></span>Data and scoring</button>
+      </footer>
+    </div>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="modalHeading">
+  <div class="dialogHead"><h2 id="modalHeading"></h2><button class="icon" id="close" aria-label="Close"><span data-icon="close"></span></button></div>
+  <div id="modalContent"></div>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<!-- @@FONT_LICENSE@@ -->
+<script type="application/json" id="data">@@CATALOGUE@@</script>
+<script type="application/json" id="spreadsheet">@@TEMPLATE@@</script>
+<script>
+@@CODE@@
+</script>
+</body>
+</html>

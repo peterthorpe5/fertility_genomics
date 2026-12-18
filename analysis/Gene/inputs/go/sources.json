@@ -1,0 +1,23 @@
+[
+  {
+    "library": "GO_Biological_Process_2025",
+    "url": "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=GO_Biological_Process_2025",
+    "downloaded_utc": "2026-11-06",
+    "sha256_uncompressed": "0fc02458765cfce6c9348dce9f7a9397c6caf7c09ba318f468135d7ac60342ee",
+    "n_terms": 5343
+  },
+  {
+    "library": "GO_Molecular_Function_2025",
+    "url": "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=GO_Molecular_Function_2025",
+    "downloaded_utc": "2026-11-06",
+    "sha256_uncompressed": "65827a5546361dc77717495b11490dfd2ceff3a8dc34884ad4dfe2df1f04fe23",
+    "n_terms": 1174
+  },
+  {
+    "library": "GO_Cellular_Component_2025",
+    "url": "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=GO_Cellular_Component_2025",
+    "downloaded_utc": "2026-11-06",
+    "sha256_uncompressed": "bd066ee0594b70c254f592f6fc482f4fcbbdf2cac289488d99819716eef0eeb3",
+    "n_terms": 468
+  }
+]

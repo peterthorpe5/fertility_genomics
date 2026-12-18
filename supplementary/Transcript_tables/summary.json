@@ -1,0 +1,85 @@
+{
+  "representatives": 4458,
+  "strict": 371,
+  "public_sperm_support": 207,
+  "review": 198,
+  "different_cds": 159,
+  "same_cds_exon_difference": 38,
+  "same_intervals_distinct": 0,
+  "no_distinct_comparator": 1,
+  "distinct_comparator": 197,
+  "any_peptide": 143,
+  "distinguishing_candidates": 8,
+  "peptide_rows": 1857,
+  "distinguishing_rows": 16,
+  "rna_only_in_review": 54,
+  "protein_only_in_review": 66,
+  "both_assays_in_review": 78,
+  "cds_classes": {
+    "cds_partial_overlap_change": 75,
+    "candidate_cds_subset_of_reference": 70,
+    "identical_cds_intervals": 38,
+    "candidate_cds_superset_of_reference": 14,
+    "no_distinct_comparator": 1
+  },
+  "no_distinct_genes": [
+    "ERICH6B"
+  ],
+  "top20": [
+    "CLEC3B",
+    "IQGAP2",
+    "SPATA20",
+    "EIF4H",
+    "ANO1",
+    "RETREG1",
+    "RIOK3",
+    "GFRA2",
+    "HK1",
+    "SYNJ2",
+    "IL4I1",
+    "ATL3",
+    "FAM8A1",
+    "CALM3",
+    "PSMA6",
+    "BZW1",
+    "MAGI1",
+    "TUBA4A",
+    "WDR1",
+    "LASP1"
+  ],
+  "top20_distinguishing": [],
+  "distinguishing": [
+    [
+      "PPP1CC",
+      1
+    ],
+    [
+      "NDRG3",
+      1
+    ],
+    [
+      "C2orf74",
+      1
+    ],
+    [
+      "PRDX4",
+      5
+    ],
+    [
+      "BRD8",
+      2
+    ],
+    [
+      "PFKP",
+      1
+    ],
+    [
+      "CAPZB",
+      2
+    ],
+    [
+      "NXT2",
+      3
+    ]
+  ]
+}

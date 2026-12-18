@@ -1,82 +1,75 @@
-# Sperm genomics
+# Fertility genomics
 
-We identified **770 genes** with both RNA and protein evidence in human sperm and their highest median expression in the testis. The **Target explorer** lets you examine the evidence for each gene and rank candidates for studies of male infertility or non-hormonal contraception.
+A gene can be active in many tissues while one of its transcripts is used preferentially in the testis. Which candidates would we miss if we looked only at total gene expression? This repository brings together the gene and transcript screens, the comparison between them and an independent check using tissue RNA sequencing from the Human Protein Atlas.
 
-**[Download Sperm_Genomics.html](https://github.com/peterthorpe5/fertility_genomics/blob/main/Sperm_Genomics.html?raw=true)** and open the saved file in a browser on macOS, Windows or Linux. It works offline. You only need the HTML file.
+**[Download the offline explorer](https://github.com/peterthorpe5/fertility_genomics/blob/main/index.html?raw=true)** · [Browse the results](supplementary/) · [Reproduce the analyses](analysis/README.md) · [Find an original script](original/README.md)
 
-If GitHub displays a preview, open the [file page](./Sperm_Genomics.html) and select **Download raw file**.
+## Try it with CAPZB
 
-## Explore a gene
+Save [index.html](index.html) and open the downloaded file in a current browser on macOS, Windows or Linux. If GitHub shows a file preview, choose **Download raw file**. The single HTML file includes the data. You can use it offline without installing Python.
 
-1. In **Genes**, start with the 770 **Core candidates** or choose **All sperm genes** to search all 8,171 genes.
-2. Search for a gene symbol such as `CATSPERZ`. Select a point or a row, then choose **View all 68 tissues** to see its expression profile. **Evidence** shows the annotations and **Score breakdown** shows how each contributed to the ranking.
-3. Use **Filters** to set a minimum testis expression or tissue specificity, or choose a sperm RNA cut-off. **Heatmap** compares the first ten matching genes in the current table order.
-4. Select **Export Excel** to save all matching rows, including those on other pages. The workbook contains the ranking, your settings, the points awarded for each component and the expression measurements.
+Select **Try an example → CAPZB**. In GTEx the gene’s median expression is highest in whole blood. Open **Isoforms** and compare the selected transcript with the other forms of the same gene. In the independent tissue series, it accounts for 27.0% of *CAPZB* RNA in testis and 2.9% in thymus, the next highest tissue. The transcript with the largest share of *CAPZB* RNA is a different one. A transcript can therefore be particularly favoured in testis even when another transcript is more abundant there.
 
-**Filters change which rows you see and export. The sliders change the ranking.** Ranks always refer to the full candidate set you selected.
+![The CAPZB isoform view, with exon diagrams, transcript abundance and the proportion of the gene’s RNA in testis and thymus](analysis/Explorer/Isoforms.png)
 
-## How much should protein localisation count?
+- **Genes** shows expression across 68 GTEx tissue categories for the 8,171 genes detected in either sperm dataset. Start with the 770 core candidates or search the full list.
+- **Transcripts** shows the 371 selected coding transcripts. Look up *PPP1CC* to inspect its coding intervals and peptide matches.
+- **Comparison** lets you keep the sperm evidence requirement the same, vary the sperm RNA threshold and examine the independent tissue measurements.
+- **Genome** highlights the selected gene on a circular chromosome plot. Zoom in to see nearby genes, select a neighbour or export the graphic as SVG and the intervals as TSV.
+- **Isoforms** compares annotated transcript structures with their shares of the gene’s RNA. The [explorer guide](explorer/README.md) explains the two annotation releases and how missing measurements are displayed.
 
-A researcher looking for an antibody that binds to intact sperm might prioritise proteins exposed on the cell surface. Someone studying intracellular enzymes involved in sperm motility might give more weight to tissue specificity.
+### Choose the evidence that matters for your experiment
 
-**A transmembrane annotation is optional.** Of the 770 core genes, 115 encode proteins with an explicit UniProt transmembrane (TM) feature. The broader membrane annotation covers 264, including those 115. Neither annotation alone establishes that an antibody can reach the protein on an intact sperm cell.
+A researcher studying intracellular enzymes may care little about whether a protein is on the sperm surface. Choose **Score weights** in Genes or Transcripts and switch off **Use localisation** to see how the ranking changes. For an antibody study, try giving more weight to cell-surface annotations. A transmembrane feature is optional. Select **?** beside any weight to see how the points are calculated. **Export Excel** saves the filtered results and settings. **Reset** restores the study weights.
 
-To see how these choices affect the ranking, start with **Genes → Core candidates** and clear any filters.
+The two rankings have separate controls. Moving the sliders leaves the published groups unchanged. A protein annotation alone cannot show that an antibody can reach the protein on intact sperm.
 
-- Switch off **Use localisation** and choose **Rank changes** above the plot. All 770 genes remain in the comparison. Removing location points changes 283 scores, and 13 of the original top 20 genes remain in the top 20. Protein class and Open Targets weights still apply.
-- To use an explicit TM feature as the only evidence of localisation, switch localisation back on. Set **Cell surface**, **Secreted** and **Membrane** to zero, then increase **Extra points for a TM feature**. This extra weight starts at zero.
-- Select **Reset** to restore the study weights. A positive **Rank gain** means the gene moved closer to first place. Tied gene scores are ordered by gene symbol.
+## What did the transcript screen add?
 
-## How the gene sets were defined
+We detected 4,306 genes in the processed sperm RNA library and 5,893 in the public sperm proteome. The 2,028 detected in both included **770** whose median expression was highest in testis. Of these core genes, 199 met the stricter tissue criteria, 609 carried an Open Targets tractability flag and 106 met both conditions.
 
-The public sperm RNA and protein datasets contained 4,306 and 5,893 genes respectively. They shared 2,028 genes, giving 8,171 distinct genes in total. **All sperm protein detections and peptide evidence in the two studies and the explorer come from the public proteome [PXD037531](https://www.ebi.ac.uk/pride/archive/projects/PXD037531).**
+We selected **371** testis-preferred coding transcripts, one per gene, before considering sperm evidence. Of their parent genes, 207 had RNA or protein evidence in sperm. Of those, 198 also had a qualifying tractability or localisation annotation. This is the review set used for structural and peptide comparisons. A gene-level protein detection alone cannot identify the transcript that produced it.
 
-| Gene set | Genes | Selection criteria |
-| --- | ---: | --- |
-| Core candidates | 770 | Both RNA and protein detected in sperm, with the highest median tissue expression in the testis |
-| Strict candidates | 199 | Core genes with tissue specificity (τ) ≥ 0.99 and a log₂ ratio of testis expression to the highest other tissue ≥ 5 |
-| Tractable candidates | 609 | Core genes with an Open Targets flag for small molecules, antibodies or targeted protein degradation |
-| Strict and tractable | 106 | Genes meeting both criteria |
-| Testis-enriched RNA | 901 | Sperm RNA detected, highest expression in testis, τ ≥ 0.95 and median testis expression ≥ 5 TPM, regardless of protein detection |
-| Additional candidates | 90 | Genes meeting the strict, tractable and testis-enriched RNA criteria that fell outside the reproductive reference |
+For a direct comparison with the core gene set, we required **both** sperm measurements. Of the 79 transcript candidates that met this requirement, 14 were already in the core and [65 fell outside it](supplementary/Comparison_tables/outside_core.tsv). For [49 of these genes](supplementary/Comparison_tables/concordant_49.tsv), peak expression lay outside testis whichever gene estimate we used, the GTEx gene matrix or the sum of a gene’s transcript abundances.
 
-The reproductive reference combines the Human Phenotype Ontology (HPO), ClinVar and selected publications. We used it to assess how often the candidate sets recovered known reproductive associations. Some genes outside the reference already have published evidence of a role in reproduction.
+We could match 46 of the 49 selected transcripts in the **Human Protein Atlas (HPA)** tissue RNA series. For 43, the transcript’s share of its gene’s RNA was highest in testis. **[Twenty-one met all four criteria again](supplementary/Comparison_tables/replicated_usage_21.tsv)**. In testis their median abundance was at least 1 transcript per million (TPM), their median share was at least 25%, that share was at least twice the highest median in any other tissue, and they ranked among the three most used transcripts of their gene.
 
-### Expression data
+HPA contributed **186 RNA samples from 40 tissues, including 10 testis samples**. The only sperm proteome used for the study, peptide searches and explorer is [PXD037531](https://www.ebi.ac.uk/pride/archive/projects/PXD037531). The sperm RNA analysis uses one processed [GSE40181 library, GSM987942](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM987942). Changing its cut-off from >0.1 to >0.5 or >1 TPM reduces the core set from 770 to 304 or 177 genes, respectively. See the [sensitivity results](supplementary/Comparison_tables/sensitivity.tsv).
 
-- **[GTEx v11](https://www.gtexportal.org/home/downloads/adult-gtex/overview)** supplies the median gene expression values for all 68 tissue categories. Higher values of τ indicate expression concentrated in fewer tissues.
-- **[GSE40181](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40181)** supplies the processed sperm RNA measurements from a single donor library, [GSM987942](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM987942). We counted RNA as detected when its abundance exceeded 0.1 transcripts per million (TPM). Within the core set, 304 genes exceed 0.5 TPM and 177 exceed 1 TPM.
+## Where to find the code and data
 
-### Transcript view
-
-A gene expressed in several tissues may produce a different mix of transcripts in the testis. The **Transcripts** view contains 371 testis-preferred protein-coding transcripts, one per gene. Of these genes, 207 had sperm RNA or protein evidence and 198 also had a qualifying tractability or localisation annotation.
-
-Choose **Any sperm evidence** and switch off **Use localisation** to explore all 207 without using localisation to select or rank them. Transcript usage is the fraction of a gene's RNA accounted for by that transcript. The transcript view shows the leading tissues and testis for each measure. Sperm detection of the parent gene alone cannot tell us which protein isoform is present.
-
-## Data, code and reproducibility
-
-| Where to look | What you will find |
+| Question | Start here |
 | --- | --- |
-| [Gene table](./sperm-targets/data/genes.tsv) · [Transcript table](./sperm-targets/data/transcripts.tsv) | Measurements, annotations, candidate membership and original scores |
-| [Gene expression matrix](./sperm-targets/data/gene_medians.tsv.gz) · [Source checksums](./sperm-targets/data/sources.tsv) | Gene medians by tissue and SHA-256 checksums of the study inputs |
-| [Explorer guide](./sperm-targets/README.md) · [Scoring code](./sperm-targets/src/model.js) · [Tests](./sperm-targets/tests/) | Full scoring rules, tie handling, build instructions and checks against the study results |
-| [RNA analysis](./RNAseq/) · [Phenotype and variant analysis](./find_male_phenotypic_disease/) · [Genomic analysis](./Genomic_interogation/) · [Figures](./figures/) | Earlier project scripts retained for reference |
+| How were the gene sets, enrichment tests and chromosome plots produced? | [Gene analysis](analysis/Gene/) · [Data S1–S6, six Excel workbooks](supplementary/Gene_tables/) |
+| How were transcripts selected, scored and compared with other transcripts of the same gene? | [Transcript analysis](analysis/Transcript/) · [Data S7, tables T1–T13](supplementary/Transcript_tables/README.md) |
+| How was the comparison made and which transcripts met the criteria in HPA? | [Comparison code](analysis/Comparison/) · [Data S8, results and column definitions](supplementary/Comparison_tables/README.md) · [Sample list](analysis/Comparison/inputs/samples.tsv) |
+| How were the human and mouse sequences compared? | [PPP1CC and PRDX4](analysis/Sequence_check/README.md) · [Reference sequences and peptide checks](analysis/Comparison/reference/) |
+| Where are the methods and figures? | [Methods](supplementary/Supplementary_methods.pdf) · [Supplementary figures](supplementary/Supplementary_figures.pdf) · [Figure numbering and regeneration](analysis/README.md#figure-numbering-and-editing) |
+| How does the explorer work? | [Build and tests](explorer/README.md) · [Gene scoring](explorer/genes/src/model.js) · [Transcript scoring](explorer/tx/src/model.js) · [Genome and isoform views](explorer/atlas.js) |
+| Where are the earlier repositories’ scripts? | [Original gene workflow](original/gene/) · [Original transcript workflow](original/transcript/) · [File-by-file inventory](original/SCRIPTS.tsv) |
+| Which sources should I cite? | [Dataset provenance](analysis/Comparison/SOURCES.md) · [Zotero RIS](refs/Fertility_references.ris) · [Citation notes](refs/Citation_checks.tsv) |
 
-To reproduce the gene-level paper's full analyses and figures, use the accompanying **version 2.0.0 reproducibility package**. The earlier project scripts have different inputs and defaults. The commands below rebuild the explorer from the supplied study tables.
+## Reproduce the combined study
 
-### Rebuild and test the explorer
+Use [analysis/](analysis/README.md) for the paper. The supplied inputs start at the processed measurements. You can rebuild the public candidate lists, rankings, comparisons, tissue profiles and figures offline from those files. The original genome-wide GTEx screen requires full sample matrices. The peptide checks start from reported sequences and do not repeat the mass-spectrometry search.
 
-From the repository root, use Python 3.10 or later for the build and Python tests. The JavaScript tests use Node.js 20 or later. Neither step requires additional packages.
+For a quick check, run these commands from the repository root with Python 3.12. The first command checks the release files, script inventory and study counts using the standard library. To test the checker itself, run `python3 -m unittest discover -s tools`. The last two commands rebuild the explorer and the comparison into a separate folder.
 
-```sh
-cd sperm-targets
-python3 build.py
-python3 -m unittest discover -s tests -v
-node --test tests/model.test.cjs
+```bash
+python3 tools/check_release.py
+mkdir -p rerun
+python3 explorer/build.py --output rerun/index.html
+python3 analysis/Comparison/analyse.py --inputs analysis/Comparison/inputs --output rerun/comparison
 ```
 
-The build writes `sperm-targets/index.html`. After checking a new build, copy it to `Sperm_Genomics.html` in the repository root to update the standalone download.
+For the complete analyses, dependencies, tests and 18 publication PDFs, follow the [analysis guide](analysis/README.md). The [explorer guide](explorer/README.md) covers browser tests and rebuilding the genome and transcript diagrams.
 
-## Licence
+### Moving from the two earlier repositories
 
-See the [MIT licence](./LICENSE) for the code and the [SIL Open Font Licence](./sperm-targets/assets/OFL.txt) for DM Sans. The source datasets retain their respective terms of use.
+All 83 scripts and workflow files from `fertility_genomics` and all 45 from `PT_fertility_genomics_transcript` are preserved in [original/](original/README.md). They include the cluster jobs, annotation and plotting tools, scoring code, launchers and tests. Their paths relative to each project are unchanged. The [inventory](original/SCRIPTS.tsv) records each source commit, path, file mode and SHA-256 digest.
+
+Use the archive to inspect the upstream methods. Earlier runs used different inputs, thresholds and selection rules. Their summary exports have been superseded by the [public study tables](supplementary/). The older `RUN_ALL.sh` is a cluster workflow and cannot reproduce the combined paper from this download. The original `Sperm_Genomics.html` download address now serves an identical copy of the combined [index.html](index.html).
+
+## Data reuse and attribution
+
+See the [MIT licence](LICENSE), the [original transcript licence](original/transcript/LICENSE) and the [DM Sans font licence](explorer/genes/assets/OFL.txt). Please cite the primary datasets and respect their terms of use. The [HPA v26.0 tissue RNA series](https://www.proteinatlas.org/humanproteome/tissue/data#hpa_tissue_samples_rna) was adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We selected the relevant genes, calculated each transcript’s share within each sample and summarised the measurements by tissue. [Source records and checksums](analysis/Comparison/inputs/sources.tsv) identify the versions used.

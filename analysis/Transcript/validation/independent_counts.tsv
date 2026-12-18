@@ -1,0 +1,14 @@
+check	confirmed_count
+public_gene_background	8171
+strict_transcripts_and_scores	371
+with_public_molecular_evidence	207
+review_candidates_and_ranks	198
+distinct_same_gene_comparators	197
+different_coding_intervals	159
+same_coding_intervals_different_exons	38
+self_comparisons_excluded	1
+peptide_match_records	1857
+candidates_with_matching_peptides	143
+within_gene_distinguishing_records	16
+candidates_with_distinguishing_peptides	8
+plotted_ranked_candidates	20

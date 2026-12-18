@@ -1,0 +1,116 @@
+header .head{gap:clamp(10px,2.3vw,42px)}
+header nav{gap:6px}
+header nav button{white-space:nowrap}
+.atlas article{width:min(96%,1430px);margin:22px auto 46px}
+.page-top{margin-bottom:17px}
+.page-top p{margin-top:5px;font-size:15px}
+.look{position:relative;min-width:270px;max-width:100%;z-index:3}
+.look input{width:100%;font-size:15px}
+.look label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.found{position:absolute;top:100%;right:0;min-width:min(330px,84vw);border-radius:7px;background:white;box-shadow:0 10px 40px #16334833;padding:6px;max-height:330px;overflow:auto}
+.found button{display:flex;align-items:center;width:100%;justify-content:space-between;text-align:left;gap:8px;border:none}
+.found small{font-weight:400}
+.locusHeader{background:#14384a;color:white;display:flex;justify-content:space-between;gap:10px;padding:13px 21px;flex-wrap:wrap;align-items:center}
+.within{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;overflow-wrap:anywhere}
+.within h2{font-size:27px;letter-spacing:-.65px}
+.within span{font-size:14px;color:#d9f0f2}
+.locusHeader button{color:white;background:transparent;border-color:#6d919d;font-size:14px;min-height:33px;padding:6px 11px}
+.locusHeader button:hover{background:#305567}
+.locusHeader button.hot{background:#a1efd6;border-color:#a1efd6;color:#113e44}
+.genomeGrid{display:grid;grid-template-columns:38% 62%}
+.wheel{padding:10px 12px 14px;border-right:1px solid #dbe5e9;display:flex;align-items:center;justify-content:center;flex-flow:column}
+#circle{max-width:490px;width:100%}
+.atlas svg{display:block;width:100%;height:auto;overflow:visible}
+.atlas [data-pick],.atlas [data-chr]{cursor:pointer}
+.atlas [data-pick]:hover,.atlas [data-chr]:hover{filter:brightness(.78)}
+.atlas [data-pick]:focus-visible{outline:2px solid #149887}
+.ringKey,.isoFoot span{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px}
+.ringKey,.isoFoot,.local p,.base p{font-size:13px;color:#456374}
+.ringKey i,.isoFoot i{display:inline-block;width:11px;height:11px;border-radius:2px;background:#078679;margin-right:5px}
+.ringKey .chipT{background:#7461ad}
+.ringKey .chipA{background:#c85320}
+.local{min-width:0;padding:20px 22px 15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.local .row{gap:8px}
+.local button,.local select,.isoFoot button{min-height:34px;padding:6px 11px}
+#range{font-size:16px;letter-spacing:-.2px}
+#chrBand{cursor:crosshair}
+#neighbours{cursor:grab;user-select:none;touch-action:pan-y}
+#neighbours:active{cursor:grabbing}
+#zoom{width:clamp(110px,14vw,230px);min-height:35px;accent-color:#047969;cursor:pointer;padding:0}
+.zoomRow{border-top:1px solid #deeaeb;padding-top:11px}
+.zoomRow .jump button{font-size:20px;line-height:1;padding:4px 10px}
+#span{font-size:15px;color:#076d65}
+.base{margin:14px 0 16px;gap:10px}
+.explain,.detailBelow{padding:16px 20px}
+.explain p,.detailBelow p{margin:8px 0 0}
+.atlas details p{max-width:100ch}
+#iState,#gState{color:#784519;font-size:15px;margin-bottom:8px}
+.isoControls,.isoFoot{padding:13px 20px;gap:8px}
+.isoControls label,.squeeze{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.isoControls select{font-weight:bold;color:#164458;max-width:100%}
+.isoControls .jump{gap:15px}
+.squeeze input{width:17px;height:17px;accent-color:#047969;min-height:18px}
+#iNote{color:#704415;background:#fff4dc;padding:9px 21px}
+#modelArea{overflow:auto}
+#models{min-width:820px}
+.isoFoot{border-top:1px solid #dce9ec}
+.isoFoot span{gap:5px}
+.isoFoot .jump{gap:20px}
+.isoFoot i{width:20px;background:#34576c;height:15px}
+.isoFoot i.thin{height:7px}
+.isoFoot i.wire{height:1.5px}
+.detailBelow{font-size:15px}
+.detailBelow .signal{color:#076e66;font-weight:700}
+@media(max-width:1140px){
+ header .head{gap:10px}
+ header nav button{padding-inline:8px;font-size:14px}
+ .atlas article{width:99%}
+ .local{padding:15px;gap:8px}
+ .within span{font-size:13px}
+ .locusHeader{padding:10px 15px}
+ .locusHeader button{font-size:13px}
+ .isoControls{padding:12px}
+ .local .jump{gap:4px}
+ .wheel{padding-inline:6px}
+}
+@media(max-width:1020px){
+ header .head{flex-wrap:wrap;padding-top:8px;gap:5px}
+ header nav{order:3;flex-basis:100%;justify-content:space-between;min-width:0;gap:2px}
+ header nav button{min-height:38px}
+ .local button,.local select{padding:5px 8px}
+ .look{min-width:215px}
+ .page-top p{font-size:13px}
+ .page-top h1{font-size:24px}
+ .within h2{font-size:23px}
+}
+@media(max-width:850px){
+ .genomeGrid{grid-template-columns:100%}
+ .wheel{border-right:none;border-bottom:1px solid #dce9ec}
+ #circle{max-width:390px}
+ .page-top{gap:8px}
+ .look{width:100%}
+ .found{left:0}
+ .isoControls .jump{gap:8px}
+ .isoControls,.isoFoot{padding:10px}
+ .atlas article{margin-top:14px}
+ .local{padding:12px}
+ #neighbours{overflow-x:auto}
+ #neighbours svg{min-width:530px}
+}
+@media(max-width:540px){
+ header nav button{font-size:12px;padding-inline:3px;white-space:normal}
+ header .brand{font-size:17px}
+ header #examples{font-size:12px;padding:4px;max-width:115px}
+ .base button,.isoControls select,.locusHeader button{font-size:12px;padding:6px}
+ .isoFoot .jump{gap:10px}
+ .within{gap:5px}
+ .within h2{font-size:22px}
+ #range{font-size:14px}
+ .locusHeader{padding:10px 12px}
+ .explain,.detailBelow{padding:13px}
+}
+
+.mobileCue{display:none;font-size:12px;color:#4e6575;margin:5px 14px}
+@media(max-width:855px){#iBoard .mobileCue{display:block}}
+@media(max-width:580px){#gBoard .mobileCue{display:block}}
+@media(max-width:620px){.local .jump{gap:6px} .genomeGrid{overflow:hidden}}

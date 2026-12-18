@@ -1,0 +1,8 @@
+comparison	first_accession	second_accession	first_length	second_length	aligned_columns	paired_residues	identical	identity_pct_all_columns	identity_pct_paired
+PP1gamma2_human_mouse	NP_001231903.1	XP_006530263.1	337	337	337	337	335	99.41	99.41
+PP1gamma1_human_mouse	NP_002701.1	NP_038664.2	323	323	323	323	322	99.69	99.69
+PRDX4_alternative_257_human_mouse	XP_005274495.1	XP_011246146.1	257	257	257	257	231	89.88	89.88
+PRDX4_conventional_human_mouse	NP_006397.1	NP_058044.1	271	274	274	271	245	89.42	90.41
+PPP1CC_GENCODE_vs_mouse_gamma2	ENSP00000341779.5	XP_006530263.1	337	337	337	337	335	99.41	99.41
+PRDX4_GENCODE_vs_mouse_alternative	ENSP00000368654.1	XP_011246146.1	185	257	257	185	160	62.26	86.49
+PRDX4_GENCODE_vs_human_257	ENSP00000368654.1	XP_005274495.1	185	257	257	185	185	71.98	100.00

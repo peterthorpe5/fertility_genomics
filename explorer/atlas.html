@@ -1,0 +1,44 @@
+<main id="genome" class="atlas" hidden><article>
+<div class="row page-top"><div><h1>Genome neighbourhood</h1><p>Select a gene or a chromosome. Zoom in to see neighbouring genes on either strand.</p></div>
+<div class="look"><label for="gSearch">Find a gene</label><input id="gSearch" type="search" placeholder="Symbol, ENSG or study ENST" autocomplete="off"><div class="found" id="gFound" hidden></div></div></div>
+<div id="gState" role="status">Loading the local genome index…</div>
+<div id="gBoard" class="box" hidden>
+<div class="locusHeader"><div class="within"><h2 id="gTitle"></h2><span id="gDesc"></span></div><div class="jump" id="gLinks"></div></div>
+<div class="genomeGrid">
+<div class="wheel"><div id="circle"></div>
+<div class="ringKey"><span><i class="chipC"></i>770 core genes</span><span><i class="chipT"></i>371 transcript loci</span><span><i class="chipA"></i>Selected gene</span></div></div>
+<section class="local">
+<div class="row ruler-head"><select id="chrom" aria-label="Chromosome"></select><strong id="range"></strong>
+<div class="jump"><button id="gPrev" title="Previous gene by genomic midpoint" aria-label="Previous gene">←</button><button id="home" title="Return to the selected gene">Centre</button><button id="gNext" title="Next gene by genomic midpoint" aria-label="Next gene">→</button></div></div>
+<div id="chrBand"></div><div id="neighbours"></div><div class="mobileCue">Swipe across the genes to see the whole region →</div>
+<div class="row zoomRow"><div class="jump"><button id="zoomOut" aria-label="Zoom out">−</button><input type="range" min="0" max="100" step="0.1" id="zoom" aria-label="Genome zoom"><button id="zoomIn" aria-label="Zoom in">+</button></div><b id="span"></b><button id="fit">Whole chromosome</button></div>
+<p id="gHint"></p></section></div>
+</div>
+<div class="row base"><div class="jump"><button id="saveCircle">Circle SVG</button><button id="saveWindow">Region SVG</button><button id="saveRegion" class="primary">Genes in view · TSV</button></div><p>GRCh38 · 1-based coordinates · arrows show strand</p></div>
+<details class="box explain"><summary>How to read the genome view</summary>
+<p>The outer sectors follow chromosome length. Teal marks show the 770 genes with both sperm signals and highest expression in testis. Purple marks show the 371 genes with a testis-preferred transcript. Each mark is at the midpoint of a gene. Labels that begin ENSG… use the final digits of the stable ID. Hover over them for the full identifier. Nearby marks can overlap. The two tracks use the paper’s original thresholds, irrespective of your score settings.</p>
+<p>Choose a mark to open its gene or click the chromosome rim, the overview strip or a position on the ruler. Drag the region sideways to pan. Use the zoom slider, the + and − buttons or the mouse wheel over the circle or region. At wide scales, bars count gene midpoints. At closer scales, gene arrows extend over the annotated interval, including introns. Click a name to select it. Very short genes have a minimum visible width. The download includes every interval overlapping the window.</p>
+<p>The background comprises the 76,558 GENCODE v49 features used in the chromosome analyses. Where a study identifier is absent from that set, the viewer adds 64 nuclear loci and 37 mitochondrial features from v47 for orientation only. The local window shows v49 features, plus the selected locus if it needs a v47 position. Two annotations of the same region can overlap. The separate MT view uses linear coordinates. Proximity alone gives no evidence of common function. Return to a ranking tab to see your own weights.</p>
+</details></article></main>
+<main id="iso" class="atlas" hidden><article>
+<div class="row page-top"><div><h1>Isoform usage</h1><p>Compare the transcripts of one gene and the proportion of its RNA each contributes.</p></div>
+<div class="look"><label for="iSearch">Find a study transcript</label><input type="search" id="iSearch" placeholder="Symbol, ENSG or ENST" autocomplete="off"><div class="found" id="iFound" hidden></div></div></div>
+<div id="iState" role="status">Loading the transcript models…</div>
+<div class="box" id="iBoard" hidden>
+<div class="locusHeader"><div class="within"><h2 id="iTitle"></h2><span id="iDesc"></span></div><div class="jump" id="iLinks"></div></div>
+<div class="isoControls row"><div class="jump"><select id="model" aria-label="Annotation and dataset"><option value="hpa">HPA tissue RNA · v43</option><option value="study">Study models · v47</option></select>
+<label id="withTissue">Compare testis with <select id="tissue"></select></label></div>
+<label class="squeeze"><input type="checkbox" id="compress" checked>Shorten long introns</label></div>
+<p id="iNote" hidden></p>
+<div class="mobileCue">Swipe across the diagram to see both tissues →</div><div id="modelArea"><div id="models"></div></div>
+<div class="row isoFoot"><div class="jump"><span><i class="fat"></i>Coding sequence</span><span><i class="thin"></i>Other exon sequence</span><span><i class="wire"></i>Intron</span></div>
+<button id="expand"></button></div>
+</div>
+<div class="base row"><div class="jump"><button id="saveIso">Diagram SVG</button><button id="saveExon">Exons TSV</button><button id="saveUsage" class="primary">All tissues · TSV</button></div><p id="iMeta"></p></div>
+<section class="box detailBelow" id="iMore"></section>
+<details class="box explain"><summary>What do the two views measure?</summary>
+<p>Each HPA bar is a median percentage. We divide each transcript’s TPM by the sum for the gene in that sample, adding 10⁻⁸ to the denominator, then take the tissue median. The denominator includes all available transcripts. Medians can add to more or less than 100%. When gene TPM is zero, the calculated share is zero. Expand the rows to inspect every transcript in this HPA snapshot. The TSV also reports absolute abundance in transcripts per million (TPM).</p>
+<p>The highlighted RNA was selected using GTEx v11. HPA is a second collection of tissue RNA measurements. Its GENCODE v43 models may differ from the v47 models used in the study. We match by parent gene and stable transcript ID. A missing match is unassessed. The study view shows the selected v47 transcript and its distinct comparator where available. These diagrams describe annotated RNA structures. Protein detection in sperm is a separate measurement.</p>
+<p>Coordinates increase from left to right. The 5′ end lies on the right on the minus strand. The diagrams share one horizontal axis within a view. The compressed axis shortens long intervening gaps and keeps exon positions aligned. Hover over a segment for its exact genomic coordinates. Very short segments have a minimum visible width.</p>
+<p>RNA values adapted from the <a href="https://www.proteinatlas.org/humanproteome/tissue/data#hpa_tissue_samples_rna" target="_blank" rel="noopener">Human Protein Atlas v26.0</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Only the HPA tissue series is used here. Uhlén et al. (2015), <a target="_blank" rel="noopener" href="https://doi.org/10.1126/science.1260419">Science</a>.</p></details>
+</article></main>
