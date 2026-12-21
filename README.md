@@ -1,10 +1,14 @@
 # Fertility genomics
 
+**[Open the Sperm multi-omics explorer](https://peterthorpe5.github.io/fertility_genomics/)** · [Download the offline explorer (ZIP, 5.9 MB)](https://github.com/peterthorpe5/fertility_genomics/raw/refs/heads/main/Fertility_explorer.zip)
+
 A gene can be active in many tissues while one of its transcripts is used preferentially in the testis. Which candidates would we miss if we looked only at total gene expression? This repository brings together the gene and transcript screens, the comparison between them and an independent check using tissue RNA sequencing from the Human Protein Atlas.
 
 ## Open the explorer
 
-**[Download the offline explorer (ZIP, 5.9 MB)](https://github.com/peterthorpe5/fertility_genomics/raw/refs/heads/main/Fertility_explorer.zip)**
+The explorer runs in your browser without registration or installation. Start with **Genes** to see where a gene is expressed, or **Transcripts** to compare the forms of RNA it produces. Adjust the score weights to suit your experiment and export your shortlist to Excel.
+
+### Offline use
 
 1. Save the ZIP file. It contains a single file named `index.html`, with the data for both the gene and transcript analyses.
 2. On a **Mac**, double-click the ZIP if Safari has not already unpacked it. On **Windows**, right-click the ZIP and choose **Extract All**. On **Linux**, choose **Extract Here**.
@@ -18,7 +22,7 @@ If the small download is blocked, use **Code → Download ZIP** at the top of th
 
 ## Try it with CAPZB
 
-Select **Try an example → CAPZB**. In GTEx the gene’s median expression is highest in whole blood. Open **Isoforms** and compare the selected transcript with the other forms of the same gene. In the independent tissue series, it accounts for 27.0% of *CAPZB* RNA in testis and 2.9% in thymus, the next highest tissue. The transcript with the largest share of *CAPZB* RNA is a different one. A transcript can therefore be particularly favoured in testis even when another transcript is more abundant there.
+Choose **CAPZB** from **Try an example**, then select **Isoforms**. In GTEx the gene’s median expression is highest in whole blood. Compare the selected transcript with the other forms of the same gene. In the independent tissue series, it accounts for 27.0% of *CAPZB* RNA in testis and 2.9% in thymus, the next highest tissue. The transcript with the largest share of *CAPZB* RNA is a different one. A transcript can therefore be particularly favoured in testis even when another transcript is more abundant there.
 
 ![The CAPZB isoform view, with exon diagrams, transcript abundance and the proportion of the gene’s RNA in testis and thymus](analysis/Explorer/Isoforms.png)
 
