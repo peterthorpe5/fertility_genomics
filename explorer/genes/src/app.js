@@ -2,6 +2,7 @@
 (()=>{
   const $=id=>document.getElementById(id);
   const escape=Plots.clean;
+  document.body.classList.toggle("integrated",window!==parent);
   const fmt=n=>n.toLocaleString("en-GB");
   const points=n=>n.toLocaleString("en-GB",{maximumFractionDigits:6});
   const iconPaths={
@@ -30,7 +31,7 @@
   const tx=()=>mode==="transcripts";
   const setup=(key,cohort,id,plot)=>({weights:Model.defaults(key),useLocation:true,cohort,
     selected:id,plot,filters:{},query:"",sort:"rank",direction:1,page:0,tab:"expression",
-    log:true,usage:false,expanded:new Set()});
+    log:false,usage:false,expanded:new Set()});
   const state={
     genes:setup("genes","core","ENSG00000219435","tissue"),
     transcripts:setup("transcripts","review","ENSG00000186298","usage")
@@ -73,6 +74,10 @@
       <p>Transcripts opens on all 371 testis-preferred transcripts. The review set contains 198. Choose Sperm evidence to see all 207 supported genes, including the nine without a qualifying tractability or localisation flag. All strict transcripts includes the full set of 371.</p>
       <p>To remove the influence of localisation on both selection and scoring in the transcript view, choose <b>Sperm evidence</b> and switch off <b>Use localisation</b>.</p>
       <h3>Change the ranking</h3>
+      <p>Rank 1 has the highest score. Clicking a column heading changes the display order. The first row can therefore be the lowest-scoring candidate. Use <b>Show top hit</b> to restore rank order and select the leader. With filters, <b>Show best match</b> selects the best remaining rank.</p>
+      <p><b>Compare scores</b> puts any two matching candidates side by side. Bars show the points earned from each feature. A slider can change every score by the same amount without changing a single rank.</p>
+      <p><b>Tissue weights only</b> gives τ and testis preference 10 points each and sets the other weights to zero. For the clearest comparison start with Core candidates. In the broader sets a high τ can reflect expression in a different tissue. Use <b>Set cut-offs</b> to require the highest expression in testis, a minimum fold difference or a limit on expression elsewhere. Reset restores weights and rank order. Clear filters removes cut-offs and searches.</p>
+      <p><b>Tissue scores</b> plots each gene’s potential to earn the two tissue scores. A dashed line marks combinations earning the same tissue points as the selected gene. Slide the weights to change the line. Each point represents a gene, and points can coincide at the scoring cap.</p>
       <p>Select the <b>?</b> beside a weight or a row in <b>Score breakdown</b>. The box explains the term, shows the original and current weights and gives the points for the selected candidate. Click elsewhere or press Escape to close it.</p>
       <p>Neither screen requires a transmembrane (TM) feature. Switch off Use localisation to remove the points for cell surface, secretion and membrane evidence. The protein class and Open Targets weights still apply. For transcripts, the joint protein and modality bonus has its own control.</p>
       <p>To use TM as the only localisation term, keep localisation on, set the first three sliders to zero and raise the extra TM points. This optional bonus adds the value shown for each explicitly annotated gene. Both study scores set the bonus to zero.</p>
@@ -90,7 +95,7 @@
       <h3>Gene ranking</h3>
       <p>The default score awards one point each for sperm RNA and protein, four for small molecules, two for antibodies and two for degradation. Location and protein class each supply a separate term multiplied by 3/8.</p>
       <p>The first supported location counts in this order — cell surface (5), secreted (4), then membrane (2). This order still applies when you set a weight to zero. A channel, transporter or receptor gains 3 class points and an enzyme gains 2. The fixed scale stays the same when weights change. Tied scores are ordered by gene symbol.</p>
-      <p>The optional tissue terms use τ on a scale of 0 to 1 and the gene’s log₂ testis-to-highest-other ratio divided by 5, bounded between 0 and 1. Both weights start at zero.</p>
+      <p>The optional tissue terms use τ on a scale of 0 to 1 and the gene’s log₂ testis-to-highest-other ratio divided by 5, bounded between 0 and 1. Both weights start at zero. The stored log₂ ratio adds 10⁻⁸ TPM to each median to handle zero values. The fold filter uses the unadjusted medians. A positive testis value passes any minimum fold cut-off if all other medians are zero.</p>
       <p>The testis-enriched RNA set requires sperm RNA, highest expression in testis, τ of at least 0.95 and median testis expression of at least 5 TPM. The additional candidates meet the strict, tractable and testis-enriched RNA criteria and fall outside the reproductive reference.</p>
       <h3>Transcript ranking</h3>
       <p>The default score adds the study’s transcript priority score to gene evidence points. RNA, protein and reproductive evidence contribute 3, 4 and 3. Small molecules, antibodies and degradation contribute 4, 3 and 3. Cell surface, secretion and membrane evidence contribute 3, 2 and 2 independently. Protein detection together with any Open Targets modality adds 5.</p>
@@ -163,6 +168,18 @@
     syncControls();updateScores();
     info("Study weights restored.");
   };
+  $("tissueOnly").onclick=()=>{
+    if(tx()) return;
+    s.weights=Model.tissueWeights();
+    s.useLocation=false;
+    s.sort="rank";s.direction=1;
+    s.plot="specificity";$("plotMode").value=s.plot;
+    for(const el of $("sliders").querySelectorAll("details"))
+      el.open=el.dataset.label==="Tissue expression";
+    syncControls();updateScores();
+    info("Only τ and testis preference earn points. Your filters still apply.");
+  };
+  $("tissueFilters").onclick=()=>openFilters();
   $("useLocation").onchange=()=>{
     s.useLocation=$("useLocation").checked;
     syncControls();updateScores();
@@ -172,13 +189,19 @@
   function filterSpecs() {
     const classes=[...new Set(records[mode].map(r=>r.class).filter(Boolean))].sort();
     return [
+      ...(!tx()?[
+        ["dominant","Highest expression in testis",yesNo],
+        ["fold","Minimum testis fold difference",null],
+        ["tau","Minimum specificity (τ)",null,1],
+        ["outside","Maximum TPM outside testis",null]
+      ]:[]),
       ["tm","Transmembrane feature",[["yes","Annotated"],["no","No annotation"],...(tx()?[["unknown","Unassessed"]]:[])]],
       ["protein","Sperm protein detected",yesNo],
       ["kind","Protein class",classes.map(k=>[k,Model.titles[k]])],
       ["reference",tx()?"Reproductive evidence":"In reproductive reference",yesNo],
       ["assay","Sperm RNA (TPM)",[["0.1","> 0.1"],["0.5","> 0.5"],["1","> 1"],["5","> 5"]]],
       ["testis","Minimum testis TPM",null],
-      tx()?["usage","Minimum testis usage (%)",null,100]:["tau","Minimum specificity (τ)",null,1]
+      ...(tx()?[["usage","Minimum testis usage (%)",null,100]]:[])
     ];
   }
   const options=(list,value)=>list.map(([key,name])=>`<option value="${escape(key)}" ${key===value?"selected":""}>${escape(name)}</option>`).join("");
@@ -187,12 +210,20 @@
     const fields=specs.map(([key,label,choices,max])=>{
       const value=s.filters[key]||"";
       const field=choices?`<select name="${key}">${options([["","Any"],...choices],value)}</select>`:
-        `<input name="${key}" type="number" min="0" ${max?`max="${max}"`:""} step="any" value="${escape(value)}" placeholder="Any">`;
+        `<input name="${key}" type="number" min="${key==="fold"?1:0}" ${max?`max="${max}"`:""} step="any" value="${escape(value)}" placeholder="Any">`;
       return `<label>${label}${field}</label>`;
     });
     modal("Filter candidates",`<p>Filters narrow the visible results and the Excel export. Ranks refer to the entire selected set.</p>
+      ${tx()?"":`<p>Fold difference compares testis with the highest of 67 other medians. A minimum of 2 requires at least twice as much RNA in testis. Use the maximum TPM to limit expression elsewhere.</p>
+       <button type="button" class="link" id="applyStrict">Fill in the strict tissue cut-offs (τ ≥ 0.99 and ≥32×)</button>`}
       <form id="filtersForm"><div class="inputs">${fields.join("")}</div>
       <div class="dialogEnd"><button type="button" id="clearModal" class="link">Clear filters</button><button class="primary" type="submit">Apply filters</button></div></form>`);
+    if(!tx()) $("applyStrict").onclick=()=>{
+      const fields=$("filtersForm").elements;
+      fields.namedItem("tau").value="0.99";
+      fields.namedItem("fold").value="32";
+      fields.namedItem("dominant").value="yes";
+    };
     $("clearModal").onclick=()=>{for(const el of $("filtersForm").elements)if(el.name)el.value="";};
     $("filtersForm").onsubmit=e=>{
       e.preventDefault();
@@ -201,6 +232,11 @@
     };
   }
   $("filters").onclick=openFilters;
+  $("activeFilters").onclick=e=>{
+    const chip=e.target.closest("[data-remove]");
+    if(!chip) return;
+    delete s.filters[chip.dataset.remove];refresh(true);
+  };
   $("query").oninput=()=>{s.query=$("query").value;refresh(true);};
   $("clear").onclick=()=>{s.query="";s.filters={};$("query").value="";refresh(true);};
   $("cohort").onchange=()=>{s.cohort=$("cohort").value;startSet();};
@@ -235,6 +271,12 @@
     selected=rows.find(item=>item.row.id===s.selected)||rows[0];
     if(selected) s.selected=selected.row.id;
     const count=Object.keys(s.filters).length;
+    $("activeFilters").hidden=!count;
+    $("activeFilters").innerHTML=filterSpecs().filter(([k])=>Object.hasOwn(s.filters,k))
+      .map(([k,label,choices])=>{
+        const value=choices?choices.find(([code])=>code===s.filters[k])[1]:s.filters[k];
+        return `<button data-remove="${k}" title="Remove this cut-off">${escape(label)} · ${escape(value)} &nbsp; ✕</button>`;
+      }).join("");
     $("filterCount").textContent=count?`Filters (${count})`:"Filters";
     $("filters").classList.toggle("active",!!count);
     $("clear").hidden=!(count||s.query);
@@ -246,11 +288,21 @@
     const changedScores=ranked.filter(a=>a.score!==a.row.original_score).length;
     const top=Math.min(20,pool.length);
     const retained=ranked.slice(0,top).filter(a=>a.baseline<=top).length;
+    $("tissueTools").hidden=tx();
+    if(!tx()) {
+      const isolated=Object.entries(Model.tissueWeights()).every(([k,v])=>active()[k]===v);
+      $("tissueOnly").classList.toggle("active",isolated);
+      $("tissueOnly").setAttribute("aria-pressed",String(isolated));
+      const both=pool.every(({row})=>row.rna&&row.protein);
+      $("box-rna").parentNode.querySelector(".section-hint").textContent=both?
+        "Every candidate here has both signals. These two weights add the same points to every score and cannot change the ranking.":
+        "Each positive assay adds its weight. Only differences between candidates can change their order.";
+    }
     $("adjust").querySelector(".editFlag").hidden=!changed();
     $("sidebar").classList.toggle("changedWeights",changed());
     $("wtExplain").textContent=changed()?
-      "Your weights · "+fmt(moved)+" of "+fmt(pool.length)+" ranks changed. Reset restores the study weights.":
-      "Move a slider to change the ranking. Your candidate set stays the same.";
+      "Your weights · "+fmt(moved)+" of "+fmt(pool.length)+" ranks changed. Rank 1 has the highest score.":
+      "Weights change scores. Cut-offs narrow the list. Rank 1 has the highest score.";
     $("rankNote").textContent=changed()?
       `${fmt(changedScores)} scores changed · ${fmt(moved)} of ${fmt(pool.length)} ranks changed · ${retained} of the original top ${top} remain in the top ${top}.`:
       "Study weights · Rank gain compares positions in the full set.";
@@ -260,7 +312,26 @@
   function changeBadge(n) {
     return n?`<span class="change ${n>0?"up":"down"}">${n>0?"↑":"↓"} ${fmt(Math.abs(n))}</span>`:'<span class="muted">—</span>';
   }
+  function openPair({leader,selected}) {
+    Ranking.open({rows,leader,selected, name:mode, show:(title,html)=>modal(title,html,true),
+      tieRule:tx()?"Ties use transcript score and identifiers.":"Ties are ordered by gene symbol.",
+      notes:"Features with the biggest differences come first. Both bars share one scale. A feature is hidden if neither candidate earns points for it.",
+      save:({text,filename})=>download(new Blob([text],{type:"text/tab-separated-values;charset=utf-8"}),filename),
+      detail:item=>{
+        const r=item.row;
+        const per=Model.contributions(r,mode,active());
+        return {
+          profile:tx()?r.transcript:`Testis ${Plots.num(r.testis)} TPM · ${r.other>0?`${Plots.foldText(r.testis/r.other)} vs ${r.other_tissue} (${Plots.num(r.other)} TPM)`:"Zero in every other tissue"} · τ ${Math.min(1,r.tau).toFixed(4)}`,
+          points:Object.fromEntries(Model.controls(mode).map(([key,label])=>[label,per[key]]))
+        };
+      }});
+  }
   function renderTable() {
+    Ranking.render({rows,sort:s.sort,direction:s.direction,selected,size:pool.length,
+      label:columns().find(c=>c[0]===s.sort)[1], compare:openPair, go:leader=>{
+        Object.assign(s,{sort:"rank",direction:1,selected:leader.row.id,tab:"expression"});
+        refresh(true);$("geneHead").scrollIntoView({block:"nearest"});
+      }});
     const headers=columns();
     const start=s.page*pageSize;
     const shown=rows.slice(start,start+pageSize);
@@ -342,7 +413,7 @@
     $("locateName").textContent="Find "+r.symbol;
     const sub=tx()?r.transcript+(r.name?" · "+r.name:""):r.name||r.id;
     $("geneHead").innerHTML=`<div class="detail-head">
-      <div class="head-identity"><h2 title="${escape(r.symbol)}">${escape(r.symbol)}</h2><span class="tag">#${fmt(selected.rank)}</span></div>
+      <div class="head-identity"><h2 title="${escape(r.symbol)}">${escape(r.symbol)}</h2><span class="tag rankTag" title="Rank in the full set, before filters">Rank ${fmt(selected.rank)} / ${fmt(pool.length)}</span></div>
       <div class="summary-num">Score <strong>${points(selected.score)}</strong></div></div>
       <p class="subname" title="${escape(sub)}">${escape(sub)}</p>`;
     if(parent!==window){
@@ -392,6 +463,8 @@
     const unit=tx()?"Transcript": "Gene";
     $("profile").innerHTML=`<div class="profile-title"><span>GTEx v11 · ${unit} ${usage?"usage":"median TPM"}</span>
       <div class="mini-tools">${menu}<button class="icon" id="bigProfile" title="View tissue values" aria-label="Expand tissue values">${icon("expand",14)}</button></div></div>
+      ${tx()?"":`<div class="tissueSummary"><b>τ ${Math.min(1,r.tau).toFixed(3)}</b>
+      <span title="Testis TPM divided by the highest other tissue median">${r.other===0?"Zero in every other tissue":`<b>${Plots.foldText(r.testis/r.other)}</b> vs ${escape(r.other_tissue)}`}</span></div>`}
       <div class="bars">${Plots.bars(entries,s.log,usage)}</div>
       <div class="bar-foot">${usage?"<span>Within-gene share</span>":`<label title="Use log₁₀(TPM + 1) for bar lengths. Values remain in TPM."><input id="log" type="checkbox" ${s.log?"checked":""}>Log scale</label>`}
         <button class="link" id="allTissues">${tx()?"Top tissues and testis":"View all 68 tissues"} ${icon("right",13)}</button></div>`;
@@ -406,11 +479,11 @@
     };
   }
   function plotArgs() {
-    return {items:rows,kind:s.plot,selected:s.selected,tx:tx(),maximum:pool.length};
+    return {items:rows,kind:s.plot,selected:s.selected,tx:tx(),maximum:pool.length,weights:active()};
   }
   function plot() {
     $("tip").hidden=true;
-    $("plotHeading").textContent=s.plot==="ranks"?"Ranking":"Expression";
+    $("plotHeading").textContent=s.plot==="ranks"?"Ranking":s.plot==="specificity"?"Tissue scores":"Expression";
     const groups=new Set(rows.map(item=>Plots.mark(item.row)));
     $("legend").innerHTML=["no","yes","unknown"].filter(k=>groups.has(k)).map(k=>
       `<span><i class="dot" style="--colour:${Plots.colours[k]}"></i>${Plots.labels[k]}</span>`).join("");
@@ -428,7 +501,7 @@
     if(!p)return;
     const d=hover.desc;
     tip.innerHTML=`<b>${escape(p.item.row.symbol)}</b> &nbsp; #${fmt(p.item.rank)}<br>
-      ${d.y} &nbsp; ${d.fmt(p.b)}<br>${d.x} &nbsp; ${d.fmt(p.a)}<br>Score &nbsp; ${points(p.item.score)}`;
+      ${d.tip?d.tip(p.item):`${d.y} &nbsp; ${d.fmt(p.b)}<br>${d.x} &nbsp; ${d.fmt(p.a)}`}<br>Score &nbsp; ${points(p.item.score)}`;
     tip.style.left=Math.max(0,Math.min(e.offsetX+12,$("canvasBox").clientWidth-tip.offsetWidth-4))+"px";
     tip.style.top=Math.max(0,Math.min(e.offsetY+12,$("canvasBox").clientHeight-tip.offsetHeight-4))+"px";
   };
@@ -479,6 +552,7 @@
   function switchMode(next) {
     if (s) s.expanded=new Set([...document.querySelectorAll("details[open]")].map(el=>el.dataset.label));
     mode=next;s=state[mode];
+    document.querySelector(".intro h1").textContent=tx()?"Testis transcripts":"Sperm genes";
     for(const el of document.querySelectorAll("nav button")) el.setAttribute("aria-pressed",String(el.id===mode));
     $("cohort").innerHTML=options(Model.sets[mode].map(([id,name,keep])=>[id,name+" ("+fmt(records[mode].filter(keep).length)+")"]),s.cohort);
     $("query").placeholder=tx()?"Search gene or transcript ID":"Search gene, name or ID";

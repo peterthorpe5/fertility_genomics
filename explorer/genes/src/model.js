@@ -15,9 +15,9 @@ const Model = (() => {
       {label:"Open Targets", controls:common},
       {label:"Protein class", hint:"Class weights count at 3/8 of their value, even when localisation is off.",
         controls:[["channel","Channel, transporter or receptor",3,8], ["enzyme","Enzyme",2,8]]},
-      {label:"Sperm evidence", hint:"All core genes have both signals. These weights can change the order in broader sets.",
+      {label:"Sperm evidence", hint:"A weight shared by every candidate adds the same points to all scores. It cannot change their order.",
         controls:[["rna","RNA detected",1,8],["protein","Protein detected",1,8]]},
-      {label:"Tissue expression", hint:"Points scale with τ (0–1) or with the log₂ ratio of testis to the highest other tissue (0–5, capped at 5).",
+      {label:"Tissue expression", hint:"τ measures specificity to any tissue. Testis preference rewards each doubling over the strongest other tissue, up to 32×. Use filters to require a minimum.",
         controls:[["tau","Tissue specificity (τ)",0,10],["contrast","Testis preference",0,10]]}
     ],
     transcripts: [
@@ -100,6 +100,12 @@ const Model = (() => {
       tau:Math.max(0,Math.min(1,row.tau)), contrast:Math.max(0,Math.min(1,row.log2/5))};
   }
 
+  /** Isolate the two tissue terms without changing any cohort or filter. */
+  function tissueWeights() {
+    return Object.fromEntries(controls("genes").map(([key]) =>
+      [key, key === "tau" || key === "contrast" ? 10 : 0]));
+  }
+
   function applied(weights, useLocation) {
     if (useLocation) return {...weights};
     return {...weights, surface:0, secreted:0, membrane:0, tm_bonus:0};
@@ -153,10 +159,13 @@ const Model = (() => {
       if (filters.testis && r.testis<Number(filters.testis)) return false;
       if (filters.usage && r.usage<Number(filters.usage)/100) return false;
       if (filters.tau && r.tau<Number(filters.tau)) return false;
+      if (filters.dominant && !match(r.dominant, filters.dominant)) return false;
+      if (filters.fold && !(r.testis > 0 && r.testis >= Number(filters.fold) * r.other)) return false;
+      if (filters.outside != null && filters.outside !== "" && r.other > Number(filters.outside)) return false;
       return true;
     });
   }
   return {groups, sets, titles, cds, controls, defaults, locationKeys, textOrder, hydrate, factors,
-          applied, contributions, score, compare, cohort, rank, filter};
+          tissueWeights, applied, contributions, score, compare, cohort, rank, filter};
 })();
 if (typeof module!=="undefined") module.exports = Model;

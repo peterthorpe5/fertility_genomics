@@ -318,6 +318,7 @@ def build(*, output: Path) -> None:
     text = (src / "index.html").read_text(encoding="utf-8")
     style = (src / "style.css").read_text(encoding="utf-8")
     style += "\n" + (src / "weight-help.css").read_text(encoding="utf-8")
+    style += "\n" + (ROOT.parent / "ranking.css").read_text(encoding="utf-8")
     for token, suffix in (("REG", "400Regular"), ("BOLD", "700Bold")):
         font = (assets / f"DMSans_{suffix}.ttf").read_bytes()
         style = style.replace(f"@@{token}@@", base64.b64encode(font).decode("ascii"))
@@ -325,7 +326,7 @@ def build(*, output: Path) -> None:
         parts = {name: book.read(name).decode("utf-8")
                  for name in book.namelist() if not name.endswith("/")}
     scripts = ("model.js", "report.js", "workbook.js", "plots.js", "help.js",
-               "weight-help.js", "views.js", "app.js")
+               "weight-help.js", "views.js", "../../ranking.js", "app.js")
     bundle = "\n".join((src / name).read_text(encoding="utf-8") for name in scripts)
     for tag, value in (("STYLE", style), ("SCRIPT", bundle), ("LICENCE", (assets / "OFL.txt")
                        .read_text(encoding="utf-8")), ("TEMPLATE", encode(data=parts)),

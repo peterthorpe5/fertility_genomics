@@ -27,8 +27,8 @@ const Views=(()=>{
   const support=r=>r.rna?(r.protein?"RNA + protein":"RNA only"):(r.protein?"Protein only":"Neither");
   const strip=(fraction,col)=>`<span class="strip"><i style="--pct:${Math.min(100,100*fraction)}%;--bar:${col}"></i></span>`;
   const heading=(title,key)=>`<div class="flex rowTitle"><h3>${esc(title)}</h3>${hint(key)}</div>`;
-  const title=a=>`<div class="row"><div class="flex"><h2 title="${esc(a.r.name||a.r.symbol)}">${esc(a.r.symbol)}</h2>
-    <span class="badge">Rank ${a.rank}</span></div>
+  const title=(a,total)=>`<div class="row"><div class="flex"><h2 title="${esc(a.r.name||a.r.symbol)}">${esc(a.r.symbol)}</h2>
+    <span class="badge" title="Rank in the full set before filtering">Rank ${a.rank}${total?" / "+total:""}</span></div>
     <button class="scoretext" data-tab="points" title="How the score was calculated">Score <strong>${a.score.toFixed(2)}</strong>${icon("right",13)}</button></div>
     <p class="minor" title="${esc(a.r.name)}">${esc(a.r.tx)} &nbsp;·&nbsp; ${esc(a.r.label||a.r.chr)} &nbsp;·&nbsp; ${esc(a.r.name||a.r.id)}</p>`;
 

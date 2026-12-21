@@ -38,10 +38,15 @@
       <button id="filters" class="border"><span data-icon="filter"></span><span id="filterCount">Filters</span></button>
     </div>
   </div>
+  <div id="activeFilters" hidden></div>
   <div class="layout">
     <aside class="card" tabindex="-1" id="sidebar" aria-label="Scoring options">
       <div class="side-title"><h2><span data-icon="weights"></span>Score weights</h2><button class="link" id="reset" title="Restore manuscript weights"><span data-icon="undo"></span>Reset</button></div>
       <div class="wtExplain" id="wtExplain">Move a slider to change the ranking. Your candidate set stays the same.</div>
+      <div id="tissueTools" class="geneOnly">
+        <button id="tissueOnly" type="button" title="Set both tissue weights to 10 and all other weights to zero">Tissue weights only</button>
+        <button id="tissueFilters" type="button">Set cut-offs</button>
+      </div>
       <div id="locationSetting">
         <div class="wh-switch"><label for="useLocation">Use localisation</label><span id="localisationTip"></span>
           <label class="toggle"><input type="checkbox" role="switch" id="useLocation" aria-label="Use localisation" checked><span></span></label>
@@ -78,6 +83,7 @@
             <p id="rankNote"></p></div>
           <div class="rank-actions"><button id="clear" class="link" hidden>Clear filters</button><button id="heat" class="border small" title="Compare tissue expression for the first ten matching genes"><span data-icon="grid"></span>Heatmap</button><button id="locate" class="border small" title="Show the selected candidate in the table"><span data-icon="locate"></span><span id="locateName">Find row</span></button></div>
         </div>
+        <div id="rankOrder" class="rankOrder" aria-live="polite" hidden></div>
         <div class="table-holder"><table id="rankTable"><thead></thead><tbody></tbody></table></div>
         <div class="pagination" id="pagination"></div>
       </div>

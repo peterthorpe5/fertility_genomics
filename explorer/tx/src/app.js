@@ -76,7 +76,7 @@
       return;
     }
     const r=current.r;
-    $("identity").innerHTML=Views.title(current);
+    $("identity").innerHTML=Views.title(current,pool.length);
     if(parent!==window){
       for(const [to,label] of [["genome","Genome"],["iso","Isoforms"]]){
         const item=document.createElement("button");item.className="mapbtn";item.textContent=label;
@@ -95,7 +95,27 @@
     $("detail").scrollTop=offset;
   }
   const retained=()=>ranked.filter(a=>a.old<=20&&a.rank<=20).length;
+  function openPair({leader,selected}) {
+    const w=weights();
+    Ranking.open({rows,leader,selected,name:"transcript",show:(title,html)=>show(title,html,"wide"),
+      tieRule:"Ties use the weighted transcript subtotal and then the stable identifiers.",
+      notes:`Both candidates receive ${Tx.round(65*w.mult,5)} fixed points (65 × ${w.mult}), included in the totals and omitted from the bars. Transcript bars include the multiplier. The score rounds the transcript subtotal before multiplication. Features scoring zero for both are hidden.`,
+      save:({text,filename})=>save(filename,text,"text/tab-separated-values;charset=utf-8"),
+      detail:({r,parts})=>({
+        profile:`Testis share ${pct(r.use)} · Highest other share ${pct(r.otherUse)} · Testis ${num(r.tpm)} TPM`,
+        fixed:Tx.round(65*w.mult,5),
+        points:Object.fromEntries([
+          ...Tx.txKeys.map(k=>[Tx.labels[k],Tx.round(parts.transcript[k]*w.mult,6)]),
+          ...Tx.geneKeys.map(k=>[Tx.labels[k],parts.evidence[k]])
+        ])
+      })});
+  }
   function table(){
+    Ranking.render({rows,sort:s.sort,direction:s.direction,selected:current,size:pool.length,
+      label:columns.find(c=>c[0]===s.sort)[1],compare:openPair,go:leader=>{
+        Object.assign(s,{sort:"rank",direction:1,selected:leader.r.tx,tab:"profile"});
+        refresh();$("identity").scrollIntoView({block:"nearest"});
+      }});
     const first=s.page*pageSize,last=Math.min(first+pageSize,rows.length);
     const headers=columns.map(([k,label,left])=>{
       const chosen=s.sort===k,order=chosen?(s.direction===1?"ascending":"descending"):"none";
@@ -206,7 +226,8 @@
       for(const [key] of Tx.controls){
         for(const prefix of ["w-","num-"]){
           const field=$(prefix+key);
-          field.value=w[key];field.disabled=Tx.locKeys.includes(key)&&!cfg.location;
+          field.value=w[key];field.disabled=(Tx.locKeys.includes(key)&&!cfg.location) ||
+            (Tx.txKeys.includes(key) && w.mult===0);
         }
         $("slider-"+key).classList.toggle("dirty",w[key]!==original[key]);
       }
@@ -215,6 +236,7 @@
         <span>${ranked.filter(a=>a.gain).length} ranks changed</span></div>
         <div class="row"><span>${retained()} of top ${top} retained</span>
         <b>${current?esc(current.r.symbol)+" &nbsp; "+current.old+" → "+current.rank:""}</b></div>
+        ${w.mult===0?"<div>Transcript score is off. Raise the multiplier to use transcript weights.</div>":""}
         ${!cfg.location&&s.set==="review"?'<div>Review membership stays fixed. Use Sperm evidence for all 207 supported genes.</div>':""}`;
     };
     const update=()=>{refresh({score:true});sync();weightHelp.refresh();};
@@ -231,9 +253,9 @@
       $("num-"+key).onchange=e=>change(e.target);
     }
     $("preset").onchange=e=>{cfg=Tx.preset(e.target.value);update();};
-    $("reset").onclick=()=>{cfg=Tx.preset("study");update();};
+    $("reset").onclick=()=>{cfg=Tx.preset("study");s.sort="rank";s.direction=1;update();};
     $("useLocation").onchange=e=>{cfg.location=e.target.checked;update();};
-    $("movement").onclick=()=>{s.kind="ranks";plot();modal.close();};
+    $("movement").onclick=()=>{s.kind="ranks";$("plotMode").value=s.kind;plot();modal.close();};
     sync();
   }
   function save(name,content,type){

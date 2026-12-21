@@ -7,9 +7,28 @@ const Plots = (()=>{
   const showPct = n=>(n*100).toFixed(1)+"%";
   const clean = value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;")
     .replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+  /** Report the raw fold difference without inventing a denominator. */
+  const foldText = fold => {
+    if(!Number.isFinite(fold)) return "No other signal";
+    if(fold===1) return "1.00×";
+    if(fold>1 && fold<1.005) return ">1.00×";
+    if(fold<1 && fold>.995) return "<1.00×";
+    if(fold>0 && fold<.01) return "<0.01×";
+    return (fold>=100 ? num(fold) : fold.toFixed(2))+"×";
+  };
+  /** Endpoints on the unit square for the selected gene's equal-points line. */
+  function isoline({tau,contrast,x,y}) {
+    if(!(tau>0 || contrast>0)) return [];
+    if(!tau) return [[x,0],[x,1]];
+    if(!contrast) return [[0,y],[1,y]];
+    const total=tau*y+contrast*x;
+    const clamp=v=>Math.min(1,Math.max(0,v));
+    return [[clamp((total-tau)/contrast),clamp(total/tau)],
+            [clamp(total/contrast),clamp((total-contrast)/tau)]];
+  }
   const options = tx=>[
     ...(tx?[["usage","Transcript usage"]]:[]),
-    ["tissue","Testis vs other"],["sperm","Testis vs sperm RNA"],["ranks","Rank changes"]
+    ["tissue","Testis vs other"],...(!tx?[["specificity","Tissue scores"]]:[]),["sperm","Testis vs sperm RNA"],["ranks","Rank changes"]
   ];
 
   function axis(values,kind,maximum) {
@@ -19,6 +38,9 @@ const Plots = (()=>{
       return {at:x=>(x-1)/(high-1),ticks:[...new Set([1,.25,.5,.75,1].map((v,i)=>i===0?1:Math.max(1,Math.round(v*high))))],
         format:x=>x.toLocaleString("en-GB")};
     }
+    if (kind==="specificity") return {at:v=>v,ticks:[0,.2,.4,.6,.8,1],format:v=>v.toFixed(1)};
+    if (kind==="fold") return {at:v=>v,ticks:[0,.2,.4,.6,.8,1],
+      format:v=>["≤1×","2×","4×","8×","16×","≥32×"][Math.round(v*5)]};
     if (kind==="usage") return {at:x=>x,ticks:[0,.25,.5,.75,1],format:x=>Math.round(x*100)+"%"};
     const limit=Math.max(1,Math.log10(1+peak)*1.04);
     const ticks=[0,1,10,100,1000,10000,100000,1000000].filter(x=>Math.log10(x+1)<=limit);
@@ -28,6 +50,10 @@ const Plots = (()=>{
   function describe(kind,tx) {
     if (kind==="ranks") return {x:"Original rank",y:"Current rank",value:a=>[a.baseline,a.rank],
       note:"Above the line = higher priority",fmt:num};
+    if (kind==="specificity") return {x:"Testis / highest other tissue",y:"Tissue specificity (τ)",
+      value:item=>[Math.max(0, Math.min(1,item.row.log2/5)),Math.max(0,Math.min(1,item.row.tau))],
+      note:"Sliders at zero · no tissue points",fmt:num,
+      tip:item=>`Specificity τ &nbsp; ${Math.min(1,item.row.tau).toFixed(4)}<br>Testis / highest other &nbsp; ${foldText(item.row.testis/item.row.other)}`};
     if (kind==="usage") return {x:"Highest other usage",y:"Testis usage",value:a=>[a.row.other_usage,a.row.usage],
       note:"Median share of the gene’s RNA",fmt:showPct};
     const other=kind==="tissue";
@@ -37,7 +63,7 @@ const Plots = (()=>{
   }
 
   /** Draw on a high-resolution canvas, retaining per-point hit coordinates. */
-  function draw({canvas,items,kind,selected,tx,maximum,exporting=false}) {
+  function draw({canvas,items,kind,selected,tx,maximum,weights={},exporting=false}) {
     const width=exporting?1000:Math.max(250,Math.round(canvas.clientWidth));
     const height=exporting?680:Math.max(140,Math.round(canvas.clientHeight));
     const dpr=exporting?2:Math.max(1,window.devicePixelRatio||1);
@@ -56,7 +82,7 @@ const Plots = (()=>{
       const [a,b]=desc.value(item);
       if (Number.isFinite(a)&&Number.isFinite(b)) points.push({item,a,b});
     }
-    const x=axis(points.map(p=>p.a),kind,maximum);
+    const x=axis(points.map(p=>p.a),kind==="specificity"?"fold":kind,maximum);
     const y=axis(points.map(p=>p.b),kind,maximum);
     const rank=kind==="ranks";
     const xa=v=>pad.l+w*x.at(v);
@@ -81,7 +107,7 @@ const Plots = (()=>{
         g.fillText(labels[key],offset+19,66);
         offset+=g.measureText(labels[key]).width+53;
       }
-      g.fillText(desc.note,offset+20,66);
+      if(kind!=="specificity") g.fillText(desc.note,offset+20,66);
     }
     g.font=`${11*large}px "DM Sans", Arial`;
     g.strokeStyle="#e1e9ed";g.lineWidth=1;
@@ -106,7 +132,26 @@ const Plots = (()=>{
     g.fillText(desc.x,pad.l+w/2,height-5*large);
     g.save();g.translate(13*large,pad.t+h/2);g.rotate(-Math.PI/2);
     g.fillText(desc.y,0,0);g.restore();
-    if(kind!=="sperm"){
+    if(kind==="specificity") {
+      const chosen=points.find(p=>p.item.row.id===selected);
+      if(chosen && (weights.tau||weights.contrast)) {
+        const path=isoline({tau:weights.tau,contrast:weights.contrast,x:chosen.a,y:chosen.b});
+        const parts=Model.contributions(chosen.item.row,"genes",weights);
+        const total=Number((parts.tau+parts.contrast).toFixed(4));
+        const equal=Math.abs(path[0][0]-path[1][0])+Math.abs(path[0][1]-path[1][1]);
+        desc.note=`${chosen.item.row.symbol} · ${total} / ${weights.tau+weights.contrast} tissue points`;
+        if(equal>.055){
+          g.setLineDash([5,3]);g.strokeStyle="#674da3";g.lineWidth=1.65*large;
+          line(xa(path[0][0]),ya(path[0][1]),xa(path[1][0]),ya(path[1][1]));
+          g.setLineDash([]);
+          desc.note+=" · dashed line = same points";
+        }
+      }
+      if(exporting) {
+        g.fillStyle="#455065";g.font='14px "DM Sans", Arial';g.textAlign="left";
+        g.fillText(desc.note,pad.l+374,65,width-pad.l-405);
+      }
+    } else if(kind!=="sperm"){
       g.setLineDash([4,4]);g.strokeStyle="#9aafbb";
       if(rank) line(pad.l,pad.t,pad.l+w,pad.t+h);
       else {
@@ -201,5 +246,5 @@ const Plots = (()=>{
       <div class="heat-wrap"><table class="heat-grid"><thead><tr><th>Tissue</th>${first.map(r=>"<th>"+clean(r.symbol)+"</th>").join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
-  return {draw,nearest,num,clean,profile,bars,heatmap,showPct,options,colours,labels,mark,describe,axis};
+  return {draw,nearest,num,clean,foldText,isoline,profile,bars,heatmap,showPct,options,colours,labels,mark,describe,axis};
 })();

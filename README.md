@@ -24,7 +24,7 @@ Select **Try an example → CAPZB**. In GTEx the gene’s median expression is h
 
 - **Genes** shows expression across 68 GTEx tissue categories for the 8,171 genes detected in either sperm dataset. Start with the 770 core candidates or search the full list.
 - **Transcripts** shows the 371 selected coding transcripts. Look up *PPP1CC* to inspect its coding intervals and peptide matches.
-- **Comparison** lets you keep the sperm evidence requirement the same, vary the sperm RNA threshold and examine the independent tissue measurements.
+- **Compare evidence** lets you keep the sperm evidence requirement the same, vary the sperm RNA threshold and examine the independent tissue measurements.
 - **Genome** highlights the selected gene on a circular chromosome plot. Zoom in to see nearby genes, select a neighbour or export the graphic as SVG and the intervals as TSV.
 - **Isoforms** compares annotated transcript structures with their shares of the gene’s RNA. The [explorer guide](explorer/README.md) explains the two annotation releases and how missing measurements are displayed.
 
@@ -33,6 +33,15 @@ Select **Try an example → CAPZB**. In GTEx the gene’s median expression is h
 A researcher studying intracellular enzymes may care little about whether a protein is on the sperm surface. Choose **Score weights** in Genes or Transcripts and switch off **Use localisation** to see how the ranking changes. For an antibody study, try giving more weight to cell-surface annotations. A transmembrane feature is optional. Select **?** beside any weight to see how the points are calculated. **Export Excel** saves the filtered results and settings. **Reset** restores the study weights.
 
 The two rankings have separate controls. Moving the sliders leaves the published groups unchanged. A protein annotation alone cannot show that an antibody can reach the protein on intact sperm.
+
+Rank 1 has the highest score. Look at the strip above the table to check
+which end of the list is showing. **Show top hit** restores rank order.
+**Compare scores** shows why two candidates differ, feature by feature.
+
+To select genes by expression, try **Tissue weights only** under **Genes**.
+For a minimum fold difference or a maximum level in other tissues, use
+**Set cut-offs**. See the [ACR and NUDC example](explorer/README.md#try-acr-and-nudc)
+for the effect of each slider.
 
 ## What did the transcript screen add?
 

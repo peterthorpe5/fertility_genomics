@@ -237,10 +237,10 @@ dialog::backdrop{background:rgba(19,43,56,.37)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .top-row{height:auto!important;min-height:55px;gap:12px!important;flex-wrap:wrap}
-.top-row .wordmark,.top-row nav{display:none!important}
-.top-row::before{content:'Gene ranking';font-weight:700;font-size:16px}
+.integrated .top-row .wordmark,.integrated .top-row nav{display:none!important}
+.integrated .top-row::before{content:'Gene ranking';font-weight:700;font-size:16px}
 .top-row .actions{margin-left:auto}
-@media(max-width:650px){.top-row::before{display:none}.top-row .actions{justify-content:space-between;width:100%}}
+@media(max-width:650px){.integrated .top-row::before{display:none}.top-row .actions{justify-content:space-between;width:100%}}
 
 .top button.weightBtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#432c0d;background:#ffcd76;border:1px solid #dea144;border-radius:8px;height:38px;padding:0 14px;font-weight:700;font-size:14px}
 .top button.weightBtn:hover,.top button.weightBtn:focus-visible{color:#38250b;background:#ffbc4e;box-shadow:0 0 0 3px #ffcd764f}
@@ -265,3 +265,21 @@ button.mapbtn:hover{background:#c0eddf}
 #geneHead{flex-shrink:0}
 @media(max-width:420px){#guide span:last-child{display:inline}}
 #geneHead .link{font-size:12px}
+#tissueTools{display:flex;gap:6px;padding:0 15px 15px;background:#fff1d3;flex-wrap:wrap}
+#tissueTools button,#activeFilters button{display:flex;justify-content:center;align-items:center;min-height:32px;background:#fff;border:1px solid #e2ca95;border-radius:7px;color:#67440d;font-size:12px;font-weight:700;line-height:1.32;padding:6px 8px;flex:1 0 auto}
+#tissueTools button.active,#tissueTools button:hover{background:#66470e;color:white}
+#activeFilters:not([hidden]){display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+#activeFilters button{flex:none;border-color:#c1d8d5;background:#effaf7;color:#075f53}
+#activeFilters button:hover{background:#d8f4eb}
+#applyStrict{margin-bottom:14px;text-align:left;white-space:normal;line-height:1.45}
+.tissueSummary{display:flex;flex-wrap:wrap;gap:2px 0;background:#eef6f8;color:#274a5e;padding:6px 10px;border-radius:7px;font-size:12px;line-height:1.35;margin:2px 0 3px}
+.tissueSummary>b{padding-right:10px;border-right:1px solid #bfd4dc;margin-right:10px}
+.tissueSummary span{overflow-wrap:anywhere}
+.rankTag{white-space:nowrap;flex:none}
+#profile{overflow:auto;scrollbar-width:thin}
+.grid .plot,.grid .detail{height:466px}
+@media(min-width:1500px){.grid .plot,.grid .detail{height:486px}}
+@media(max-width:1280px){#tissueTools{padding:0 12px 12px;gap:5px}#tissueTools button{padding:5px 6px;font-size:11.5px}}
+@media(max-width:1090px){.grid .plot{height:390px}.grid .detail{height:450px}}
+@media(max-width:630px){.grid .plot{height:367px}.grid .detail{height:446px}.detail-head{flex-wrap:wrap}#geneHead .rankTag{font-size:11px}.summary-num strong{font-size:15px}.head-identity{min-width:165px}.plot-tools select{max-width:136px}}
+@media(max-width:380px){.grid .detail{height:485px}#tissueTools button{font-size:12px}.plot-tools select{max-width:116px}}
